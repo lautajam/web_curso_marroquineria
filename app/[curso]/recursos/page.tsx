@@ -11,12 +11,10 @@ export default async function Pagina({ params }: Params) {
   return (
     <>
       <Portada titulo="Recursos">
-        <a className="boton boton-sobre" href={CUADERNILLO[slug]} download>
-          Descargar el cuadernillo
-        </a>
+        <p>Para consultar cuando haga falta.</p>
       </Portada>
-      <div className="contenedor pt-8">
-        <Recursos />
+      <div className="contenedor pt-4">
+        <Recursos cuadernillo={CUADERNILLO[slug]} />
       </div>
     </>
   );

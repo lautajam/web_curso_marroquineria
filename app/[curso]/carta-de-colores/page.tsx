@@ -12,7 +12,7 @@ export default async function Pagina({ params }: Params) {
       <Portada titulo="Carta de colores">
         <p>Una muestra por tintura, con su foto.</p>
       </Portada>
-      <div className="contenedor pt-8">
+      <div className="contenedor pt-4">
         <CartaDeColores />
       </div>
     </>

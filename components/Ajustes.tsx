@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { ElegirDias } from "./Hoy";
-import { fecha } from "@/lib/estado";
+import { CURSOS, NIVEL, SLUGS } from "@/lib/curso";
+import { fecha, resumenCurso } from "@/lib/estado";
 import { useFotos } from "@/lib/fotos";
 import { actualizarPreferencias, usePreferencias, vacio, type Tema } from "@/lib/progreso";
 import { useAvances } from "./Candado";
@@ -32,10 +33,10 @@ export function Ajustes() {
   }
 
   return (
-    <fieldset className="min-w-0 space-y-5" disabled={!avances}>
+    <fieldset className="grid min-w-0 gap-4 lg:grid-cols-2" disabled={!avances}>
       <Grupo titulo="Preferencias">
         <Fila titulo="Tu nombre" ayuda="Sale en la constancia." para="nombre">
-          <input id="nombre" className="campo sm:w-80" autoComplete="name" value={p.nombre} onChange={(e) => {
+          <input id="nombre" className="campo sm:w-72" autoComplete="name" value={p.nombre} onChange={(e) => {
             const v = e.target.value;
             actualizarPreferencias((x) => {
               x.nombre = v;
@@ -43,12 +44,12 @@ export function Ajustes() {
           }} />
         </Fila>
         <Fila titulo="Días de clase" ayuda="Son dos por semana.">
-          <div className="sm:w-80">
+          <div className="sm:w-72">
             <ElegirDias dias={p.dias} />
           </div>
         </Fila>
         <Fila titulo="Tema">
-          <fieldset className="flex rounded-xl border border-linea bg-fondo p-1 sm:w-80">
+          <fieldset className="flex rounded-xl border border-linea bg-fondo p-1 sm:w-72">
             <legend className="sr-only">Tema</legend>
             {(["sistema", "claro", "oscuro"] as Tema[]).map((t) => (
               <label key={t} className="flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-lg px-3 text-suave has-checked:bg-cuero has-checked:font-bold has-checked:text-sobre-cuero has-focus-visible:outline-2 has-focus-visible:outline-hilo">
@@ -69,6 +70,23 @@ export function Ajustes() {
       </Grupo>
 
       <Grupo titulo="Tu avance">
+        <ul className="space-y-3 px-5 py-3">
+          {SLUGS.map((s) => {
+            const curso = CURSOS[s];
+            const r = avances ? resumenCurso(curso, avances[s]) : null;
+            return (
+              <li key={s} data-curso={s} className="max-w-none">
+                <p className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span className="font-bold text-cuero-texto">Nivel {NIVEL[s].toLowerCase()}</span>
+                  <span className="text-sm text-suave">
+                    {r?.clases ?? 0} de {curso.clases.length} clases · {r?.puntuados ?? 0} de {curso.proyectos.length} proyectos
+                  </span>
+                </p>
+                <progress className="mt-1 block h-2 w-full" max={curso.clases.length} value={r?.clases ?? 0} aria-label={`Clases hechas, nivel ${NIVEL[s].toLowerCase()}`} />
+              </li>
+            );
+          })}
+        </ul>
         <Fila titulo="Copia de seguridad" ayuda="Tu avance vive solo en este navegador. Exportalo cada tanto.">
           <div className="flex flex-wrap gap-2">
             <button type="button" className="boton boton-lleno" onClick={() => void descargar()} disabled={!fotos}>
@@ -161,7 +179,7 @@ export function Ajustes() {
           </div>
         )}
       </Grupo>
-      <p className="font-bold empty:mt-0!" role="status">
+      <p className="font-bold empty:hidden lg:col-span-2" role="status">
         {aviso}
       </p>
     </fieldset>
@@ -170,9 +188,9 @@ export function Ajustes() {
 
 function Grupo({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
-    <section aria-label={titulo}>
-      <h2 className="mb-2">{titulo}</h2>
-      <div className="panel divide-y divide-linea overflow-hidden p-0!">{children}</div>
+    <section aria-label={titulo} className="flex flex-col">
+      <h2 className="mb-2 text-xl!">{titulo}</h2>
+      <div className="panel flex flex-1 flex-col divide-y divide-linea overflow-hidden p-0! *:flex-auto">{children}</div>
     </section>
   );
 }
@@ -181,7 +199,7 @@ function Grupo({ titulo, children }: { titulo: string; children: React.ReactNode
 function Fila({ titulo, ayuda, para, children }: { titulo: string; ayuda?: string; para?: string; children: React.ReactNode }) {
   const Etiqueta = para ? "label" : "p";
   return (
-    <div className="flex flex-col gap-2 px-4 py-2.5 sm:min-h-16 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+    <div className="flex flex-col justify-center gap-2 px-4 py-2.5 sm:min-h-16 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
       <div className="min-w-0">
         <Etiqueta htmlFor={para} className="block font-bold">
           {titulo}

@@ -24,7 +24,7 @@ function Banda({ avances }: { avances: Record<Slug, Progreso> | null }) {
   const k = n ? curso.clases[n - 1] : null;
   const fin = !!p && !k;
   return (
-    <section className="banda py-5!" aria-busy={!avances}>
+    <section className="banda py-4!" aria-busy={!avances}>
       <div className="contenedor grid items-center gap-8 lg:grid-cols-[3fr_2fr]">
         <div>
           <p className="text-sm font-bold text-cuero-texto">{curso.titulo}</p>
@@ -32,7 +32,7 @@ function Banda({ avances }: { avances: Record<Slug, Progreso> | null }) {
             {k ? k.titulo : fin ? "Hiciste todas las clases" : "Buscando tu próxima clase"}
           </h1>
           <p className="mt-3 text-suave">{k ? `Clase ${k.n} de ${curso.clases.length} · ${k.objetivo}` : "Tres cursos, uno después del otro."}</p>
-          <Link href={`/${slug}${k ? `/clase/${k.n}/` : fin ? "/portfolio/" : "/"}`} className="boton boton-grande boton-sobre mt-5 max-sm:w-full">
+          <Link href={`/${slug}${k ? `/clase/${k.n}/` : fin ? "/portfolio/" : "/"}`} className="boton boton-sobre mt-3 max-sm:w-full">
             {fin ? "Ver portfolio" : !p || !k ? "Entrar al curso" : estadoClase(p, k.n) === "en curso" ? "Seguir clase" : "Empezar clase"}
           </Link>
         </div>
@@ -58,8 +58,8 @@ function Tarjeta({ slug, avances }: { slug: Slug; avances: Record<Slug, Progreso
         </p>
         <h2>{curso.titulo}</h2>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4 pt-3">
-        <div className={`rounded-xl bg-papel px-[30%] py-1 ${previo ? "opacity-50 grayscale" : ""}`}>
+      <div className="flex flex-1 flex-col gap-1.5 px-4 pt-2 pb-3">
+        <div className={`rounded-xl bg-papel px-[35%] py-0.5 ${previo ? "opacity-50 grayscale" : ""}`}>
           <Ilustracion curso={slug} id={PORTADA[slug]} />
         </div>
         <p>
@@ -71,7 +71,7 @@ function Tarjeta({ slug, avances }: { slug: Slug; avances: Record<Slug, Progreso
           </p>
           <progress className="h-1.5 w-full" max={curso.clases.length} value={r?.clases ?? 0} aria-label={`Clases hechas de ${curso.titulo}`} />
         </div>
-        {!previo && curso.requisitos && <p>Requisito: {curso.requisitos}</p>}
+        {!previo && curso.requisitos && <p className="text-sm text-suave">Requisito: {curso.requisitos}</p>}
         {previo ? (
           avances && <QueFalta titulo={curso.titulo} pendientes={pendientesDe(slug, avances)} avances={avances} />
         ) : (
@@ -91,7 +91,7 @@ export function Inicio() {
       <div data-curso={avances ? actual(avances) : "cuero1"}>
         <Banda avances={avances} />
       </div>
-      <section className="contenedor pt-5" aria-labelledby="cursos">
+      <section className="contenedor pt-3" aria-labelledby="cursos">
         <h2 id="cursos">Los tres cursos</h2>
         <ol className="mt-3 grid gap-4 md:grid-cols-3">
           {SLUGS.map((s) => (

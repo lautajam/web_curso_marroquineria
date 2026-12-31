@@ -8,16 +8,16 @@ import { useAcciones, useProgreso } from "@/lib/progreso";
 
 const { numero } = F;
 
-type Campo = { id: string; texto: string; unidad?: string; min: number; max: number };
+/** `ayuda` dice qué medir; `ejemplo` se muestra en el casillero vacío (los largos, en mm). */
+type Campo = { id: string; texto: string; unidad?: string; min: number; max: number; ayuda?: string; ejemplo?: number };
 type Salida = { titulo: React.ReactNode; cuenta: string; extra?: React.ReactNode; error?: string };
 type Def = {
   campos: Campo[];
-  /** Medidas de las guías del curso, para probar. Nunca precios ni factores. */
-  ejemplos?: Record<string, number>[];
-  regla: string;
+  regla: string | ((u: F.Unidad) => string);
   espera: string;
-  calcular: (v: Record<string, number>) => Salida;
-  dibujo: (v: Record<string, number> | null) => React.ReactNode;
+  /** Las medidas llegan siempre en mm; `u` es la unidad en la que se muestran. */
+  calcular: (v: Record<string, number>, u: F.Unidad) => Salida;
+  dibujo: (v: Record<string, number> | null, u: F.Unidad) => React.ReactNode;
   alCambiar?: (id: string, valor: string) => void;
 };
 
@@ -28,10 +28,19 @@ const redondo = (x: number) => Math.round(x * 100) / 100;
 /** Una sola tarjeta: se escribe, el resultado sale ahí mismo y al lado queda el dibujo. */
 function Calculadora({ prefijo, def, iniciales = {} }: { prefijo: string; def: Def; iniciales?: Record<string, string> }) {
   const [textos, setTextos] = useState(iniciales);
-  const lecturas = def.campos.map((c) => ({ c, t: textos[c.id] ?? "", r: F.leerNumero(textos[c.id] ?? "", c.min, c.max, c.unidad ?? "") }));
+  const [u, setU] = useState<F.Unidad>("mm");
+  // Los largos se pueden escribir en mm, cm o m: se validan en la unidad elegida y se calculan en mm.
+  const primerLargo = def.campos.find((c) => c.unidad === "mm")?.id;
+  const lecturas = def.campos.map((c) => {
+    const t = textos[c.id] ?? "";
+    if (c.unidad !== "mm") return { c, t, r: F.leerNumero(t, c.min, c.max, c.unidad ?? "") };
+    const f = F.UNIDADES[u];
+    const r = F.leerNumero(t, c.min / f, c.max / f, u);
+    return { c, t, r: r.ok ? { ok: true as const, valor: Math.round(r.valor * f * 10000) / 10000 } : r };
+  });
   const completo = lecturas.every((l) => l.r.ok);
   const valores = completo ? Object.fromEntries(lecturas.map((l) => [l.c.id, l.r.ok ? l.r.valor : 0])) : null;
-  const salida = valores ? def.calcular(valores) : null;
+  const salida = valores ? def.calcular(valores, u) : null;
   const poner = (id: string, valor: string) => {
     setTextos((x) => ({ ...x, [id]: valor }));
     def.alCambiar?.(id, valor);
@@ -39,7 +48,7 @@ function Calculadora({ prefijo, def, iniciales = {} }: { prefijo: string; def: D
   return (
     <div className="panel grid gap-5 md:grid-cols-2 md:gap-8">
       <div>
-        <div className="grid gap-3">
+        <div className={`grid content-start gap-3 ${def.campos.length > 2 ? "sm:grid-cols-2" : ""}`}>
           {lecturas.map(({ c, t, r }) => {
             const mal = t.trim() !== "" && !r.ok;
             const id = `${prefijo}-${c.id}`;
@@ -48,9 +57,26 @@ function Calculadora({ prefijo, def, iniciales = {} }: { prefijo: string; def: D
                 <label htmlFor={id} className="block text-sm font-bold">
                   {c.texto}
                 </label>
+                {c.ayuda && (
+                  <p id={`${id}-ayuda`} className="text-sm text-suave">
+                    {c.ayuda}
+                  </p>
+                )}
                 <div className="mt-1 flex items-center gap-2">
-                  <input id={id} className="campo max-w-48 min-w-0 text-xl font-bold tabular-nums" inputMode="decimal" autoComplete="off" placeholder="0" value={t} onChange={(e) => poner(c.id, e.target.value)} aria-invalid={mal} aria-describedby={mal ? `${id}-error` : undefined} />
-                  <span className="text-suave">{c.unidad}</span>
+                  <input id={id} className="campo max-w-48 min-w-0 text-xl font-bold tabular-nums" inputMode="decimal" autoComplete="off" placeholder={c.ejemplo === undefined ? "0" : `Ej.: ${c.unidad === "mm" ? F.en(c.ejemplo, u).split(" ")[0] : numero(c.ejemplo)}`} value={t} onChange={(e) => poner(c.id, e.target.value)} aria-invalid={mal} aria-describedby={[c.ayuda && `${id}-ayuda`, mal && `${id}-error`].filter(Boolean).join(" ") || undefined} />
+                  {c.id === primerLargo ? (
+                    <fieldset className="flex gap-0.5 rounded-xl bg-papel p-1">
+                      <legend className="sr-only">Unidad de las medidas</legend>
+                      {(Object.keys(F.UNIDADES) as F.Unidad[]).map((x) => (
+                        <label key={x} className="grid min-h-9 min-w-11 cursor-pointer place-items-center rounded-lg px-2 text-sm font-bold has-checked:bg-cuero has-checked:text-sobre-cuero has-focus-visible:outline-2 has-focus-visible:outline-hilo">
+                          <input type="radio" className="sr-only" name={`${prefijo}-unidad`} checked={u === x} onChange={() => setU(x)} />
+                          {x}
+                        </label>
+                      ))}
+                    </fieldset>
+                  ) : (
+                    <span className="text-suave">{c.unidad === "mm" ? u : c.unidad}</span>
+                  )}
                 </div>
                 {mal && !r.ok && (
                   <p id={`${id}-error`} role="alert" className="mt-1 text-sm font-bold">
@@ -61,16 +87,6 @@ function Calculadora({ prefijo, def, iniciales = {} }: { prefijo: string; def: D
             );
           })}
         </div>
-        {def.ejemplos && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-suave">
-            <span>Probar con</span>
-            {def.ejemplos.map((e, i) => (
-              <button key={i} type="button" className="boton" onClick={() => setTextos(Object.fromEntries(Object.entries(e).map(([k, v]) => [k, numero(v).replace(/\./g, "")])))}>
-                {Object.values(e).map(numero).join(" / ")}
-              </button>
-            ))}
-          </div>
-        )}
         <div className="mt-5 border-t border-linea pt-4" aria-live="polite">
           {salida?.error ? (
             <p className="font-bold">{salida.error}</p>
@@ -83,17 +99,20 @@ function Calculadora({ prefijo, def, iniciales = {} }: { prefijo: string; def: D
           ) : (
             <>
               <p>{def.espera}</p>
-              <p className="mt-1 text-sm text-suave">{def.regla}</p>
+              <p className="mt-1 text-sm text-suave">{typeof def.regla === "function" ? def.regla(u) : def.regla}</p>
             </>
           )}
         </div>
       </div>
-      <div className="tapete flex min-h-56 flex-col items-center justify-center self-stretch p-2 sm:p-5">{def.dibujo(salida && !salida.error ? valores : null)}</div>
+      {/* El dibujo no empuja el alto: la tarjeta mide lo que miden los datos y el resultado. */}
+      <div className="tapete relative min-h-44 md:min-h-0">
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-3">{def.dibujo(salida && !salida.error ? valores : null, u)}</div>
+      </div>
     </div>
   );
 }
 
-const svg = "h-auto w-full max-w-md";
+const svg = "h-full min-h-0 w-full max-w-md";
 
 function Carretel({ dos }: { dos: boolean }) {
   return (
@@ -125,14 +144,15 @@ function Costurita({ cantidad }: { cantidad: number }) {
 }
 
 /** Plano sin escala: hebilla, pasador, doblez, los cinco agujeros y la cota M. */
-function Tira({ m, agujeros }: { m?: number; agujeros?: number[] }) {
+function Tira({ m, agujeros, u }: { m?: number; agujeros?: number[]; u: F.Unidad }) {
+  const corto = (x: number) => F.en(x, u).split(" ")[0];
   const xs = [220, 260, 300, 340, 380];
   return (
     <svg
       viewBox="0 0 460 170"
-      className="h-auto w-full max-w-xl"
+      className="h-full min-h-0 w-full max-w-xl"
       role="img"
-      aria-label={agujeros ? `Cinturón con cinco agujeros a ${agujeros.map(numero).join(", ")} milímetros del doblez` : "Plano del cinturón: hebilla, doblez y cinco agujeros"}
+      aria-label={agujeros ? `Cinturón con cinco agujeros a ${agujeros.map((x) => F.en(x, u)).join(", ")} de la hebilla` : "Plano del cinturón: la hebilla y cinco agujeros"}
     >
       <rect x="62" y="56" width="340" height="42" fill="#a8622f" />
       <path d="M402 56l40 21-40 21z" fill="#a8622f" />
@@ -145,7 +165,7 @@ function Tira({ m, agujeros }: { m?: number; agujeros?: number[] }) {
           <circle cx={x} cy="77" r={i === 2 ? 7 : 5} fill="#1c1210" />
           {agujeros && (
             <text x={x} y="38" textAnchor="middle" fontSize="19" fontWeight={i === 2 ? 700 : 400} fill="currentColor">
-              {numero(agujeros[i])}
+              {corto(agujeros[i])}
             </text>
           )}
         </g>
@@ -155,10 +175,10 @@ function Tira({ m, agujeros }: { m?: number; agujeros?: number[] }) {
         <path d="M78 136H300M84 131l-6 5 6 5M294 131l6 5-6 5" fill="none" />
       </g>
       <text x="189" y="128" textAnchor="middle" fontSize="18" fill="currentColor">
-        {m === undefined ? "M" : `M = ${numero(m)} mm`}
+        {m === undefined ? "tu medida" : F.en(m, u)}
       </text>
       <text x="78" y="162" textAnchor="middle" fontSize="18" fill="currentColor">
-        doblez
+        hebilla
       </text>
       <text x="300" y="162" textAnchor="middle" fontSize="18" fill="currentColor">
         agujero que usás
@@ -245,23 +265,21 @@ function useDefinicion(id: string, alPrecio: (costo: number) => void): Def {
 
   const defs: Record<string, () => Def> = {
     hilo: () => ({
-      campos: [mm("largo", "Largo de la costura", ...F.RANGOS.hilo)],
-      ejemplos: [{ largo: 200 }, { largo: 348 }],
-      regla: "Costura × 5 + 200 mm",
+      campos: [{ ...mm("largo", "Largo de la costura", ...F.RANGOS.hilo), ayuda: "Medí la línea que vas a coser, de punta a punta.", ejemplo: 200 }],
+      regla: (u) => `Costura × 5 + ${F.en(200, u)}`,
       espera: "Acá aparece cuánto hilo cortar.",
-      calcular: (v) => {
-        const r = F.hilo(v.largo);
-        return { titulo: `Cortá ${F.medida(r.largo)} de hilo`, cuenta: r.cuenta, extra: r.dosTramos && <p className="rounded-lg bg-papel px-3 py-2 text-sm">Pasa de 150 cm: cosé en dos tramos.</p> };
+      calcular: (v, u) => {
+        const r = F.hilo(v.largo, u);
+        return { titulo: `Cortá ${F.largoEn(r.largo, u)} de hilo`, cuenta: r.cuenta, extra: r.dosTramos && <p className="rounded-lg bg-papel px-3 py-2 text-sm">Pasa de 150 cm: cosé en dos tramos.</p> };
       },
       dibujo: (v) => <Carretel dos={!!v && F.hilo(v.largo).dosTramos} />,
     }),
     puntadas: () => ({
-      campos: [mm("largo", "Largo de la costura", ...F.RANGOS.puntadas)],
-      ejemplos: [{ largo: 92 }, { largo: 90 }],
-      regla: "Costura ÷ 4",
+      campos: [{ ...mm("largo", "Largo de la costura", ...F.RANGOS.puntadas), ayuda: "Medí la línea que vas a perforar, de punta a punta.", ejemplo: 92 }],
+      regla: (u) => (u === "mm" ? "Costura ÷ 4" : `Costura ÷ ${F.en(4, u)}`),
       espera: "Acá aparece cuántas puntadas entran.",
-      calcular: (v) => {
-        const r = F.puntadas(v.largo);
+      calcular: (v, u) => {
+        const r = F.puntadas(v.largo, u);
         return {
           titulo: r.exacto ? `${numero(r.cantidad)} puntadas` : "No da un número entero",
           cuenta: r.cuenta,
@@ -269,7 +287,7 @@ function useDefinicion(id: string, alPrecio: (costo: number) => void): Def {
             <ul className="space-y-1">
               {r.opciones.map((o) => (
                 <li key={o.costura} className="rounded-lg bg-papel px-3 py-2 text-sm">
-                  Con {numero(o.costura)} mm son {o.puntadas} puntadas ({o.costura} ÷ 4)
+                  Con {F.en(o.costura, u)} son {o.puntadas} puntadas
                 </li>
               ))}
             </ul>
@@ -279,62 +297,59 @@ function useDefinicion(id: string, alPrecio: (costo: number) => void): Def {
       dibujo: (v) => <Costurita cantidad={v ? v.largo / 4 : 0} />,
     }),
     cinturon: () => ({
-      campos: [mm("m", "M: del doblez al agujero que usás", ...F.RANGOS.cinturon)],
-      ejemplos: [{ m: 900 }],
-      regla: "M + 210 mm",
+      campos: [{ ...mm("m", "Medida de un cinturón que uses", ...F.RANGOS.cinturon), ayuda: "Desde la hebilla hasta el agujero en el que lo abrochás.", ejemplo: 900 }],
+      regla: (u) => `Tu medida + ${F.en(210, u)}`,
       espera: "Acá aparecen el largo de la tira y los cinco agujeros.",
-      calcular: (v) => {
-        const r = F.cinturon(v.m);
+      calcular: (v, u) => {
+        const r = F.cinturon(v.m, u);
         return {
-          titulo: `La tira mide ${F.medida(r.largo)}`,
+          titulo: `La tira mide ${F.largoEn(r.largo, u)}`,
           cuenta: r.cuenta,
           extra: (
             <>
-              <p>Agujeros desde el doblez: {r.agujeros.map(numero).join(", ")} mm.</p>
+              <p>Agujeros desde la hebilla: {r.agujeros.map((x) => F.en(x, u)).join(" · ")}.</p>
               <p>{nota}</p>
             </>
           ),
         };
       },
-      dibujo: (v) => <Tira m={v?.m} agujeros={v ? F.cinturon(v.m).agujeros : undefined} />,
+      dibujo: (v, u) => <Tira m={v?.m} u={u} agujeros={v ? F.cinturon(v.m).agujeros : undefined} />,
     }),
     tachas: () => ({
-      campos: [mm("largo", "De la primera a la última tacha", 1, 3000), mm("sep", "Separación que querés", 1, 3000)],
-      ejemplos: [{ largo: 300, sep: 25 }, { largo: 310, sep: 25 }],
+      campos: [{ ...mm("largo", "De la primera a la última tacha", 1, 3000), ayuda: "De centro a centro.", ejemplo: 300 }, { ...mm("sep", "Separación que querés", 1, 3000), ayuda: "Cada cuánto va una tacha.", ejemplo: 25 }],
       regla: "Espacios = largo ÷ separación, redondeado. Tachas = espacios + 1.",
       espera: "Acá aparece cuántas tachas van y a qué distancia.",
-      calcular: (v) => {
+      calcular: (v, u) => {
         if (v.sep > v.largo) return { titulo: "", cuenta: "", error: "La separación no puede ser mayor que el largo." };
-        const r = F.tachas(v.largo, v.sep);
-        return { titulo: `${r.cantidad} tachas cada ${numero(r.real)} mm`, cuenta: r.cuenta, extra: <p>{nota}</p> };
+        const r = F.tachas(v.largo, v.sep, u);
+        return { titulo: `${r.cantidad} tachas cada ${F.en(Math.round(r.real * 100) / 100, u)}`, cuenta: r.cuenta, extra: <p>{nota}</p> };
       },
       dibujo: (v) => <TiraTachas cantidad={v ? F.tachas(v.largo, v.sep).cantidad : 0} />,
     }),
     fuelle: () => ({
-      campos: [mm("alto", "Alto", 1, 2000), mm("ancho", "Ancho", 1, 2000), mm("radio", "Radio de las esquinas", 1, 1000)],
-      ejemplos: [{ alto: 100, ancho: 120, radio: 20 }],
+      campos: [{ ...mm("alto", "Alto", 1, 2000), ayuda: "Del panel, sobre la costura.", ejemplo: 100 }, { ...mm("ancho", "Ancho", 1, 2000), ayuda: "Del panel, sobre la costura.", ejemplo: 120 }, { ...mm("radio", "Radio de las esquinas", 1, 1000), ayuda: "De la curva de abajo.", ejemplo: 20 }],
       regla: "Las medidas van sobre la línea de costura.",
       espera: "Acá aparece el largo del fuelle.",
-      calcular: (v) => {
+      calcular: (v, u) => {
         if (v.radio > v.alto || v.radio > v.ancho / 2) return { titulo: "", cuenta: "", error: "El radio no puede ser mayor que el alto ni que la mitad del ancho." };
-        const r = F.fuelle(v.alto, v.ancho, v.radio);
-        return { titulo: `Cortá ${F.medida(Math.round(r.cortar * 10) / 10)}`, cuenta: `${r.cuenta}; se cortan 20 mm de más`, extra: <p>{nota}</p> };
+        const r = F.fuelle(v.alto, v.ancho, v.radio, u);
+        return { titulo: `Cortá ${F.largoEn(Math.round(r.cortar * 10) / 10, u)}`, cuenta: `${r.cuenta}; se cortan ${F.en(20, u)} de más`, extra: <p>{nota}</p> };
       },
       dibujo: (v) => <PanelFuelle v={v} />,
     }),
     trenza: () => ({
-      campos: [mm("largo", "Largo de la trenza terminada", 1, 5000), { id: "factor", texto: "Tu factor de trenza", min: 0.5, max: 5 }, { id: "puntas", texto: "Puntas", min: 1, max: 24 }],
-      regla: "Largo × factor + 100 mm por punta",
+      campos: [{ ...mm("largo", "Largo de la trenza terminada", 1, 5000), ayuda: "Cuánto querés que mida ya trenzada.", ejemplo: 200 }, { id: "factor", texto: "Tu factor de trenza", min: 0.5, max: 5 }, { id: "puntas", texto: "Puntas", min: 1, max: 24 }],
+      regla: (u) => `Largo × factor + ${F.en(100, u)} por punta`,
       espera: "Medí tu factor en la clase 10 y cargalo acá: no hay un valor por defecto.",
       alCambiar: (campo, valor) => campo === "factor" && actualizar((p) => void (p.factor = valor)),
-      calcular: (v) => {
-        const r = F.trenza(v.largo, v.factor, v.puntas);
-        return { titulo: `Cortá tientos de ${F.medida(r.tiento)}`, cuenta: r.cuenta };
+      calcular: (v, u) => {
+        const r = F.trenza(v.largo, v.factor, v.puntas, u);
+        return { titulo: `Cortá tientos de ${F.largoEn(r.tiento, u)}`, cuenta: r.cuenta };
       },
       dibujo: () => <Madeja />,
     }),
     superficie: () => ({
-      campos: [{ id: "dm2", texto: "Superficie de las piezas", unidad: "dm²", min: 0.01, max: 10000 }, { id: "pct", texto: "Desperdicio", unidad: "%", min: 0, max: 200 }],
+      campos: [{ id: "dm2", texto: "Superficie de las piezas", unidad: "dm²", min: 0.01, max: 10000, ayuda: "Sumá todas. Un cuadrado de 10 × 10 cm es 1 dm²." }, { id: "pct", texto: "Desperdicio", unidad: "%", min: 0, max: 200 }],
       regla: "Superficie × (1 + desperdicio ÷ 100). 100 × 100 mm es 1 dm².",
       espera: "Acá aparece cuánto cuero comprar.",
       calcular: (v) => {
@@ -379,7 +394,7 @@ function useDefinicion(id: string, alPrecio: (costo: number) => void): Def {
         return { titulo: `Precio: $${numero(r.valor)}`, cuenta: r.cuenta, extra: <p>{nota}</p> };
       },
       dibujo: () => (
-        <span className="block w-full max-w-xs">
+        <span className="block w-full max-w-40">
           <Ilustracion curso={slug} id="P6" />
         </span>
       ),

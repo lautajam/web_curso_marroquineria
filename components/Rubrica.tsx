@@ -25,12 +25,12 @@ export function Rubrica({ id }: { id: string }) {
   return (
     <section aria-labelledby="rubrica">
       <h2 id="rubrica">Rúbrica</h2>
-      <p>{curso.aprobacion}</p>
+      <p className="max-w-none text-sm text-suave">{curso.aprobacion}</p>
 
       {ultimo && !editando && (
-        <div className="panel mt-3">
+        <div className="mt-2">
           <p className="text-2xl font-bold">{veredicto(total(ultimo))}</p>
-          <ul className="mt-2">
+          <ul className="mt-2 space-y-1 text-sm">
             {curso.rubrica.map((r, i) => (
               <li key={r.criterio}>
                 <strong>
@@ -57,34 +57,38 @@ export function Rubrica({ id }: { id: string }) {
             setBorrador(null);
           }}
         >
-          <div className="grid gap-x-6 lg:grid-cols-2">
           {curso.rubrica.map((r, i) => (
-            <fieldset key={r.criterio} className="mt-4">
-              <legend className="titulo-item">{r.criterio}</legend>
-              {r.niveles.map((nivel, j) => (
-                <label key={j} className="opcion mt-2">
-                  <input
-                    type="radio"
-                    name={`${id}-${i}`}
-                    checked={puntos[i] === j + 1}
-                    onChange={() => {
-                      const nuevo = [...puntos];
-                      nuevo[i] = j + 1;
-                      setBorrador(nuevo);
-                    }}
-                  />
-                  <span>
-                    {j + 1}. {nivel}
-                  </span>
-                </label>
-              ))}
+            <fieldset key={r.criterio} className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-linea pb-2">
+              <legend className="sr-only">{r.criterio}</legend>
+              <span aria-hidden="true" className="w-32 flex-none font-bold">
+                {r.criterio}
+              </span>
+              <span className="flex gap-1">
+                {r.niveles.map((nivel, j) => (
+                  <label key={j} title={nivel} className="grid h-9 w-9 cursor-pointer place-items-center rounded-lg border border-linea-fuerte font-bold has-checked:border-cuero has-checked:bg-cuero has-checked:text-sobre-cuero has-focus-visible:outline-2 has-focus-visible:outline-hilo">
+                    <input
+                      type="radio"
+                      className="sr-only"
+                      name={`${id}-${i}`}
+                      aria-label={`${j + 1}: ${nivel}`}
+                      checked={puntos[i] === j + 1}
+                      onChange={() => {
+                        const nuevo = [...puntos];
+                        nuevo[i] = j + 1;
+                        setBorrador(nuevo);
+                      }}
+                    />
+                    {j + 1}
+                  </label>
+                ))}
+              </span>
+              <span className="min-w-40 flex-1 text-sm text-suave">{puntos[i] ? r.niveles[puntos[i] - 1] : `1: ${r.niveles[0]} · 4: ${r.niveles[3]}`}</span>
             </fieldset>
           ))}
-          </div>
-          <p className="mt-4 text-xl font-bold" role="status">
-            {completos ? veredicto(suma) : `Total por ahora: ${suma} de 20`}
-          </p>
-          <div className="mt-2 flex flex-wrap gap-3">
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <p className="mr-auto text-lg font-bold" role="status">
+              {completos ? veredicto(suma) : `Total por ahora: ${suma} de 20`}
+            </p>
             <button type="submit" className="boton boton-lleno" disabled={!completos}>
               Guardar puntaje
             </button>

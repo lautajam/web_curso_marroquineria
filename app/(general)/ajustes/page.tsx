@@ -7,8 +7,10 @@ export const metadata: Metadata = { title: "Ajustes" };
 export default function Pagina() {
   return (
     <>
-      <Portada angosta titulo="Ajustes" />
-      <div className="contenedor max-w-3xl pt-4">
+      <Portada titulo="Ajustes">
+        <p>Todo se guarda solo, en este navegador.</p>
+      </Portada>
+      <div className="contenedor pt-4">
         <Ajustes />
       </div>
     </>

@@ -106,11 +106,12 @@ export function ModoTaller({ clase, paso, crono, irA, salir, terminar }: Props) 
       )}
       </div>
 
-      <div className="contenedor flex min-h-0 flex-1 flex-col justify-center overflow-y-auto py-4">
+      <div className="contenedor flex min-h-0 flex-1 flex-col py-4">
+      <div className="panel flex min-h-0 flex-1 flex-col items-center overflow-y-auto text-center">
         {avisando ? (
           <div className="my-auto">
             <h2>Antes de empezar</h2>
-            <ul className="mt-4 list-disc space-y-3 pl-6 text-2xl">
+            <ul className="mt-4 list-disc space-y-3 pl-6 text-left text-2xl">
               {reglas.map((i) => (
                 <li key={i}>{curso.seguridad[i]}</li>
               ))}
@@ -119,12 +120,12 @@ export function ModoTaller({ clase, paso, crono, irA, salir, terminar }: Props) 
         ) : final ? (
           <div className="my-auto">
             <h2>Hiciste los {total} pasos</h2>
-            <p className="mt-4 text-2xl">
+            <p className="mx-auto mt-4 text-2xl">
               <strong>Listo cuando:</strong> {clase.listo}
             </p>
           </div>
         ) : (
-          <div className="my-auto flex flex-col items-start gap-5">
+          <div className="my-auto flex flex-col items-center gap-5">
             <Remache className="h-14! w-14! text-2xl sm:h-20! sm:w-20! sm:text-4xl">{paso + 1}</Remache>
             <p className="font-serif font-bold" style={{ fontSize: "clamp(1.75rem, 7.5vw, 3.75rem)", lineHeight: 1.2, maxWidth: "24ch" }} aria-live="polite">
               {clase.pasos[paso]}
@@ -132,10 +133,16 @@ export function ModoTaller({ clase, paso, crono, irA, salir, terminar }: Props) 
           </div>
         )}
       </div>
+      </div>
 
-      <div className="contenedor border-t-2 border-linea py-4">
-        {!avisando && <BarraPlan plan={clase.plan} crono={crono} compacta />}
-        <div className="mt-4 flex gap-3">
+      {/* Reloj a la izquierda y, a la derecha, los botones del paso: una sola franja. */}
+      <div className={`contenedor grid gap-4 pb-4 ${avisando ? "" : "lg:grid-cols-[22rem_minmax(0,1fr)]"}`}>
+        {!avisando && (
+          <div className="panel py-3!">
+            <BarraPlan plan={clase.plan} crono={crono} compacta />
+          </div>
+        )}
+        <div className="flex gap-3 *:h-full *:min-h-14 *:text-lg!">
           {avisando ? (
             <button ref={principal} type="button" className="boton boton-lleno boton-grande flex-1" onClick={() => setLeido(true)}>
               Entendido

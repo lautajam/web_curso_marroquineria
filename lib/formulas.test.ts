@@ -80,3 +80,16 @@ describe("contenido", () => {
     expect(() => cursoSchema.parse(json)).not.toThrow();
   });
 });
+
+import * as U from "./formulas";
+
+describe("unidades de largo", () => {
+  it("escribe la cuenta en la unidad elegida", () => {
+    expect(U.hilo(500, "m").cuenta).toBe("0,5 m × 5 + 0,2 m = 2,7 m");
+    expect(U.puntadas(92, "cm").cuenta).toBe("9,2 cm ÷ 0,4 cm = 23");
+    expect(U.cinturon(900, "cm").cuenta).toBe("90 cm + 21 cm = 111 cm");
+  });
+  it("no pierde los milímetros al escribirlos en metros", () => {
+    expect(U.en(92, "m")).toBe("0,092 m");
+  });
+});

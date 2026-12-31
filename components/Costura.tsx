@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useCurso } from "@/lib/contexto";
 
@@ -28,57 +27,36 @@ export function Puntada({ hecha, nueva = false }: { hecha: boolean; nueva?: bool
   );
 }
 
-export function CosturaChica({ hechas }: { hechas: number[] }) {
-  const { curso } = useCurso();
-  return (
-    <span className="flex h-3 w-full max-w-64 items-center" aria-hidden="true">
-      {curso.clases.map((c) => (
-        <span key={c.n} className="h-full flex-1">
-          <Puntada hecha={hechas.includes(c.n)} />
-        </span>
-      ))}
-    </span>
-  );
-}
-
-/** La costura grande: una correa por unidad en el celular, una sola en la computadora. */
-export function CosturaGrande({ hechas }: { hechas: number[] | null }) {
+/** Todas las clases numeradas: llena si está hecha, marcada la que sigue. */
+export function Avance({ hechas, proxima, className = "" }: { hechas: number[] | null; proxima: number | null; className?: string }) {
   const { curso, ruta } = useCurso();
   const total = curso.clases.length;
-  const [foco, setFoco] = useState<number | null>(null);
-  const c = foco ? curso.clases[foco - 1] : null;
   return (
-    <section aria-labelledby="costura">
+    <section aria-labelledby="avance" className={`panel flex flex-col ${className}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 id="costura">Tu avance</h2>
-        <p className="text-suave">{hechas ? `${hechas.length} de ${total} clases hechas` : " "}</p>
+        <h2 id="avance">Tu avance</h2>
+        <p className="text-sm text-suave">{hechas ? `${hechas.length} de ${total} clases` : " "}</p>
       </div>
-      <ol
-        className="mt-3 grid grid-cols-[repeat(var(--angosto),minmax(0,1fr))] rounded-xl border border-linea bg-superficie p-2 lg:grid-cols-[repeat(var(--ancho),minmax(0,1fr))]"
-        style={{ "--angosto": total === 28 ? 7 : 8, "--ancho": total > 24 ? Math.ceil(total / 2) : total } as React.CSSProperties}
-      >
-        {curso.clases.map((k) => (
-          <li key={k.n}>
-            <Link
-              href={ruta(`/clase/${k.n}/`)}
-              className="flex h-11 items-center justify-center rounded-md hover:bg-papel focus-visible:-outline-offset-2"
-              aria-label={`Clase ${k.n}: ${k.titulo}${hechas?.includes(k.n) ? " (hecha)" : ""}`}
-              title={`Clase ${k.n}: ${k.titulo}`}
-              onMouseEnter={() => setFoco(k.n)}
-              onMouseLeave={() => setFoco(null)}
-              onFocus={() => setFoco(k.n)}
-              onBlur={() => setFoco(null)}
-            >
-              <span className="block h-6 w-6">
-                <Puntada hecha={!!hechas?.includes(k.n)} />
-              </span>
-            </Link>
-          </li>
-        ))}
+      {/* Siempre cuatro filas, que se estiran hasta llenar la tarjeta. */}
+      <ol className="mt-3 grid flex-1 auto-rows-fr gap-1.5" style={{ gridTemplateColumns: `repeat(${Math.ceil(total / 4)}, minmax(0, 1fr))` }}>
+        {curso.clases.map((k) => {
+          const hecha = !!hechas?.includes(k.n);
+          return (
+            <li key={k.n}>
+              <Link
+                href={ruta(`/clase/${k.n}/`)}
+                aria-label={`Clase ${k.n}: ${k.titulo}${hecha ? " (hecha)" : ""}`}
+                title={`Clase ${k.n}: ${k.titulo}`}
+                className={`grid h-full min-h-11 place-items-center rounded-lg border text-lg font-bold tabular-nums hover:border-cuero ${
+                  hecha ? "border-cuero bg-cuero text-sobre-cuero" : k.n === proxima ? "border-2 border-cuero text-cuero-texto" : "border-linea bg-papel text-suave"
+                }`}
+              >
+                {k.n}
+              </Link>
+            </li>
+          );
+        })}
       </ol>
-      <p className="mt-2 min-h-7" aria-live="polite">
-        {c ? `Clase ${c.n}: ${c.titulo}` : ""}
-      </p>
     </section>
   );
 }

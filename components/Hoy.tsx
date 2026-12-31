@@ -2,11 +2,11 @@
 
 import { useCurso } from "@/lib/contexto";
 import Link from "next/link";
-import { CosturaGrande } from "./Costura";
+import { Avance } from "./Costura";
 import { Ilustracion } from "./Ilustraciones";
 import { Remache } from "./Taller";
 
-import { empezo, estadoClase, estadoKit, hechas, pesos, proximaClase, ultimaHecha } from "@/lib/estado";
+import { estadoClase, estadoKit, hechas, pesos, proximaClase, ultimaHecha } from "@/lib/estado";
 import { useAcciones, actualizarPreferencias, usePreferencias, useProgreso, type Progreso } from "@/lib/progreso";
 import { CUADERNILLO } from "@/lib/curso";
 
@@ -20,62 +20,57 @@ function cuando(dias: number[]) {
   return sig === undefined ? null : `Tu próximo día de clase es el ${DIAS[sig]}.`;
 }
 
-/** Siempre los mismos elementos: al cargar el avance solo cambia el texto, sin saltos. */
-function Banda({ p }: { p: Progreso | null }) {
-  const { curso, ruta, slug } = useCurso();
+/** La clase que toca, con sus dos horas. Antes de cargar el avance ocupa el mismo lugar, así no salta. */
+function ClaseDeHoy({ p }: { p: Progreso | null }) {
+  const { curso, ruta } = useCurso();
   const n = p ? proximaClase(curso, p) : null;
-  const k = n ? curso.clases[n - 1] : null;
-  const fin = !!p && !k;
+  const fin = !!p && !n;
+  const k = fin ? null : curso.clases[(n ?? 1) - 1];
   const dias = usePreferencias()?.dias ?? [];
-  const proy = curso.proyectos.find((x) => x.clase >= (k?.n ?? (fin ? curso.clases.length : 1))) ?? curso.proyectos[0];
   return (
-    <section className="banda" aria-busy={!p}>
-      <div className="contenedor grid items-center gap-5 sm:gap-8 lg:grid-cols-[3fr_2fr]">
-        <div>
-          <p className="text-sm font-bold text-cuero-texto">{k ? `Clase ${k.n} de ${curso.clases.length} · 2 horas` : curso.titulo}</p>
-          <h1 className="mt-2">
-            {k ? k.titulo : fin ? `Hiciste las ${curso.clases.length} clases` : "Buscando tu próxima clase"}
-          </h1>
-          <p className="mt-3 text-suave">{k ? k.objetivo : fin ? "Revisá tus puntajes y tu constancia." : curso.subtitulo}</p>
-          <Link href={ruta(k ? `/clase/${k.n}/` : fin ? "/portfolio/" : "/curso/")} className="boton boton-grande boton-sobre mt-5 max-sm:w-full">
-            {fin ? "Ver portfolio" : !p || !k ? "Ver el programa" : estadoClase(p, k.n) === "en curso" ? "Seguir clase" : "Empezar clase"}
-          </Link>
-          <p className="mt-3 min-h-7 font-bold sm:mt-4">{p && k ? cuando(dias) : ""}</p>
-        </div>
-        <Link
-          href={ruta(`/proyecto/${proy.id}/`)}
-          className="flex w-full items-center gap-3 rounded-xl bg-papel p-4 lg:block lg:max-w-xs lg:justify-self-end"
-        >
-          <span className="block w-24 flex-none sm:w-32 lg:w-full">
-            <Ilustracion curso={slug} id={proy.id} />
-          </span>
-          <span className="block">
-            <span className="titulo-item block lg:mt-2">{proy.titulo}</span>
-            <span className="block">Lo hacés en la clase {proy.clase}</span>
-          </span>
+    <section className={`panel flex flex-col sm:p-7! ${p ? "" : "invisible"}`} aria-busy={!p}>
+      <p className="text-sm font-bold text-cuero-texto">{k ? `Clase ${k.n} de ${curso.clases.length} · 2 horas` : curso.titulo}</p>
+      <h1 className="mt-1">{k ? k.titulo : `Hiciste las ${curso.clases.length} clases`}</h1>
+      <p className="mt-2 text-suave">{k ? k.objetivo : "Revisá tus puntajes y tu constancia."}</p>
+      {k && (
+        <ol aria-label="El plan de las dos horas" className="mt-4 divide-y divide-linea border-y border-linea">
+          {k.plan.map((b, i) => (
+            <li key={i} className="flex max-w-none items-baseline gap-3 py-1">
+              <span className="w-10 flex-none font-bold text-cuero-texto tabular-nums">{b.min}′</span>
+              <span>{b.actividad}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-4">
+        <Link href={ruta(k ? `/clase/${k.n}/` : "/portfolio/")} className="boton boton-grande boton-lleno max-sm:w-full">
+          {fin ? "Ver portfolio" : p && k && estadoClase(p, k.n) === "en curso" ? "Seguir clase" : "Empezar clase"}
         </Link>
+        <p className="font-bold">{p && k ? cuando(dias) : ""}</p>
       </div>
     </section>
   );
 }
 
-/** Las dos horas de hoy, bloque por bloque. */
-function PlanDeHoy({ p }: { p: Progreso }) {
-  const { curso } = useCurso();
-  const n = proximaClase(curso, p);
-  if (!n) return null;
+function ProximoProyecto({ p }: { p: Progreso | null }) {
+  const { curso, ruta, slug } = useCurso();
+  const n = p ? proximaClase(curso, p) : 1;
+  const proy = curso.proyectos.find((x) => x.clase >= (n ?? curso.clases.length)) ?? curso.proyectos[0];
+  const faltan = n ? proy.clase - n : 0;
   return (
-    <section aria-labelledby="plan-hoy">
-      <h2 id="plan-hoy">Tus dos horas</h2>
-      <ol className="mt-3 flex flex-col gap-2 md:flex-row">
-        {curso.clases[n - 1].plan.map((b, i) => (
-          <li key={i} style={{ flexGrow: b.min }} className="flex items-baseline gap-3 rounded-xl border border-linea bg-superficie p-3 md:basis-0 md:flex-col md:gap-1">
-            <span className="w-11 flex-none font-serif text-lg font-bold text-cuero-texto md:w-auto">{b.min}′</span>
-            <span>{b.actividad}</span>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <Link href={ruta(`/proyecto/${proy.id}/`)} className="panel flex items-center gap-4 p-3! hover:border-cuero">
+      <span className="tapete block w-28 flex-none p-2">
+        <Ilustracion curso={slug} id={proy.id} />
+      </span>
+      <span className="block">
+        <span className="block text-sm text-suave">Próximo proyecto</span>
+        <span className="titulo-item block">{proy.titulo}</span>
+        <span className="block text-sm">
+          Clase {proy.clase}
+          {faltan > 0 && ` · en ${faltan} ${faltan === 1 ? "clase" : "clases"}`}
+        </span>
+      </span>
+    </Link>
   );
 }
 
@@ -83,26 +78,43 @@ function PrimerosPasos({ p }: { p: Progreso }) {
   const { curso, ruta, slug } = useCurso();
   const { actualizar } = useAcciones();
   const dias = usePreferencias()?.dias ?? [];
-  const paso = "panel flex flex-col gap-3";
+  const paso = "panel flex flex-col gap-2 p-4!";
+  const primeras = curso.kit.filter((i) => i.etapa === 1);
+  const tengoKit = primeras.every((i) => estadoKit(p, i).estado === "lo tengo");
   return (
     <section aria-labelledby="arranque">
       <h2 id="arranque">Para arrancar</h2>
       {curso.requisitos && <p className="mt-1">Requisito: {curso.requisitos}</p>}
       <ol className="mt-3 grid gap-4 md:grid-cols-3">
         <li className={paso}>
-          <Remache>1</Remache>
-          <h3>Conseguí el kit</h3>
+          <div className="flex items-center gap-3">
+            <Remache>1</Remache>
+            <h3>Conseguí el kit</h3>
+          </div>
+          <label className="casilla min-h-0!">
+            <input
+              type="checkbox"
+              checked={tengoKit}
+              onChange={(e) => {
+                const v = e.target.checked;
+                actualizar((x) => {
+                  // Es lo mismo que marcar cada cosa en Materiales; al destildar vuelven a como venían.
+                  for (const i of primeras) x.kit[i.item] = { ...x.kit[i.item], estado: v ? "lo tengo" : undefined };
+                });
+              }}
+            />
+            Ya lo tengo
+          </label>
           <Link className="boton mt-auto" href={ruta("/kit/")}>
             Ver la lista de materiales
           </Link>
         </li>
         <li className={paso}>
-          <Remache>2</Remache>
-          <h3>Imprimí el cuadernillo</h3>
-          <a className="boton mt-auto" href={CUADERNILLO[slug]} download>
-            Descargar el PDF
-          </a>
-          <label className="casilla">
+          <div className="flex items-center gap-3">
+            <Remache>2</Remache>
+            <h3>Imprimí el cuadernillo</h3>
+          </div>
+          <label className="casilla min-h-0!">
             <input
               type="checkbox"
               checked={p.cuadernillo}
@@ -115,10 +127,15 @@ function PrimerosPasos({ p }: { p: Progreso }) {
             />
             Ya lo imprimí
           </label>
+          <a className="boton mt-auto" href={CUADERNILLO[slug]} download>
+            Descargar el PDF
+          </a>
         </li>
         <li className={paso}>
-          <Remache>3</Remache>
-          <h3>Elegí tus días</h3>
+          <div className="flex items-center gap-3">
+            <Remache>3</Remache>
+            <h3>Elegí tus días</h3>
+          </div>
           <p>Son dos clases por semana.</p>
           <ElegirDias dias={dias} />
         </li>
@@ -164,12 +181,14 @@ function Pendientes({ p }: { p: Progreso }) {
   const etapa = Math.min(...faltan.map((i) => i.etapa));
   const lista = n ? faltan.filter((i) => i.etapa === etapa) : [];
 
+  if (!k && !lista.length) return null;
+  const total = lista.map((i) => estadoKit(p, i)).filter((x) => x.estado !== "buscar en casa").reduce((t, x) => t + (x.precio ?? 0), 0);
   return (
-    <>
+    <div className="grid gap-4 lg:auto-cols-fr lg:grid-flow-col">
       {k && (
         <section className="panel" aria-labelledby="tarea">
           <h2 id="tarea">Tarea de la clase {k.n}</h2>
-          <label className="casilla mt-2 items-start">
+          <label className="casilla items-start">
             <input type="checkbox" className="mt-1" checked={false} onChange={() => actualizarClase(k.n, (c) => void (c.tareaHecha = true))} />
             <span>
               {k.tarea} ({k.tareaMinutos} min)
@@ -177,55 +196,26 @@ function Pendientes({ p }: { p: Progreso }) {
           </label>
         </section>
       )}
-      {!!lista.length && <Compras p={p} lista={lista} enlace={ruta("/kit/")} />}
-    </>
-  );
-}
-
-function Compras({ p, lista, enlace }: { p: Progreso; lista: ReturnType<typeof useCurso>["curso"]["kit"]; enlace: string }) {
-  const items = lista.map((i) => ({ nombre: i.item, ...estadoKit(p, i) }));
-  const comprar = items.filter((i) => i.estado !== "buscar en casa");
-  const casa = items.filter((i) => i.estado === "buscar en casa");
-  const total = comprar.reduce((s, i) => s + (i.precio ?? 0), 0);
-  return (
-    <section className="panel" aria-labelledby="compras">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 id="compras">Para conseguir: etapa {lista[0].etapa}</h2>
-        {total > 0 && (
-          <p className="text-suave">
-            Con precio: <strong className="text-tinta">{pesos(total)}</strong>
-          </p>
-        )}
-      </div>
-      {!!comprar.length && (
-        <>
-          <h3 className="mt-4 font-sans text-sm text-suave">Para comprar</h3>
-          <ul className="grid gap-x-10 md:grid-cols-2">
-            {comprar.map((i) => (
-              <li key={i.nombre} className="flex max-w-none items-baseline justify-between gap-4 border-b border-linea py-2">
-                <span>{i.nombre}</span>
-                <span className={`flex-none tabular-nums ${i.precio === null ? "text-sm text-suave" : "font-bold"}`}>{i.precio === null ? "sin precio" : pesos(i.precio)}</span>
-              </li>
-            ))}
-          </ul>
-        </>
+      {!!lista.length && (
+        <section className="panel flex flex-wrap items-center justify-between gap-3" aria-labelledby="compras">
+          <div>
+            <h2 id="compras">Para conseguir: etapa {lista[0].etapa}</h2>
+            <p>
+              {lista.length} {lista.length === 1 ? "cosa" : "cosas"}
+              {total > 0 && (
+                <>
+                  {" · "}
+                  <strong>{pesos(total)}</strong>
+                </>
+              )}
+            </p>
+          </div>
+          <Link className="boton" href={ruta("/kit/")}>
+            Ir a materiales
+          </Link>
+        </section>
       )}
-      {!!casa.length && (
-        <>
-          <h3 className="mt-4 font-sans text-sm text-suave">Para buscar en casa</h3>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {casa.map((i) => (
-              <li key={i.nombre} className="rounded-full bg-papel px-3 py-1 text-sm">
-                {i.nombre}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      <Link className="boton mt-4" href={enlace}>
-        Ir a materiales
-      </Link>
-    </section>
+    </div>
   );
 }
 
@@ -233,13 +223,16 @@ export function Hoy() {
   const { curso } = useCurso();
   const p = useProgreso();
   return (
-    <>
-      <Banda p={p} />
-      <div className="contenedor space-y-8 pt-6 sm:space-y-10 sm:pt-8">
-        <CosturaGrande hechas={p ? hechas(curso, p) : null} />
-        {p && <PlanDeHoy p={p} />}
-        {p && (empezo(p) ? <Pendientes p={p} /> : <PrimerosPasos p={p} />)}
+    <div className="contenedor space-y-4 pt-4">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <ClaseDeHoy p={p} />
+        <div className="flex flex-col gap-4">
+          <ProximoProyecto p={p} />
+          <Avance className="flex-1" hechas={p ? hechas(curso, p) : null} proxima={p ? proximaClase(curso, p) : null} />
+        </div>
       </div>
-    </>
+      {/* Los primeros pasos quedan hasta terminar una clase: abrirla no alcanza para sacarlos. */}
+      {p && (hechas(curso, p).length ? <Pendientes p={p} /> : <PrimerosPasos p={p} />)}
+    </div>
   );
 }

@@ -41,11 +41,12 @@ export function NotasDeDiseno({ id }: { id: string }) {
   return (
     <section aria-labelledby="plano">
       <h2 id="plano">Tu plano</h2>
+      <div className="grid gap-4 md:grid-cols-2">
       {(["notas", "medidas"] as const).map((campo) => (
         <label key={campo} className="mt-3 block">
           <span className="block font-bold">{campo === "notas" ? "Notas" : "Medidas"}</span>
           <textarea
-            rows={5}
+            rows={8}
             className="campo mt-1"
             disabled={!p}
             value={x?.[campo] ?? ""}
@@ -58,7 +59,8 @@ export function NotasDeDiseno({ id }: { id: string }) {
           />
         </label>
       ))}
-      <p>Se guarda sola.</p>
+      </div>
+      <p className="mt-2 text-sm text-suave">Se guarda sola.</p>
     </section>
   );
 }

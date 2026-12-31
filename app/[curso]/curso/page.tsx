@@ -14,7 +14,7 @@ export default async function Pagina({ params }: Params) {
           {curso.datos.semanas} semanas, {curso.datos.clases} clases, {curso.datos.proyectos} proyectos.
         </p>
       </Portada>
-      <div className="contenedor pt-10">
+      <div className="contenedor pt-4">
         <Programa />
       </div>
     </>

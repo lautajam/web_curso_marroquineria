@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CosturaChica } from "./Costura";
+import { Marca } from "./Taller";
 import { useCurso } from "@/lib/contexto";
 
 import { hechas } from "@/lib/estado";
@@ -12,12 +12,12 @@ const secciones = [
   { href: "/", texto: "Hoy", tambien: ["/clase"], icono: "M4 11 12 4l8 7v9h-5v-6H9v6H4z" },
   { href: "/curso/", texto: "Curso", tambien: [], icono: "M5 5h14M5 12h14M5 19h14" },
   { href: "/proyectos/", texto: "Proyectos", tambien: ["/proyecto"], icono: "M4 8h16v12H4zM9 8V4h6v4" },
-  { href: "/herramientas/", texto: "Herramientas", tambien: [], icono: "M4 18 18 4l2 2L6 20H4zM13 9l2 2M10 12l2 2" },
+  { href: "/herramientas/", texto: "Herramientas", tambien: [], icono: "M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01" },
   {
     href: "/mas/",
     texto: "Más",
     tambien: ["/kit", "/cuestionarios", "/portfolio", "/recursos", "/seguridad", "/carta-de-colores", "/tachas", "/fichas", "/maquina"],
-    icono: "M5 12h.1M12 12h.1M19 12h.1",
+    icono: "M12 5v14M5 12h14",
   },
 ];
 
@@ -27,44 +27,58 @@ function activa(ruta: string, s: (typeof secciones)[number]) {
   return s.tambien.some((t) => ruta === t || ruta.startsWith(t + "/"));
 }
 
+function Icono({ d, className = "" }: { d: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d={d} />
+    </svg>
+  );
+}
+
+const TODOS = "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z";
+
 export function Encabezado() {
   const { curso, slug, ruta: a } = useCurso();
   const ruta = usePathname().slice(slug.length + 1) || "/";
   const p = useProgreso();
   const lista = p ? hechas(curso, p) : [];
+  const [nombre, ...nivel] = curso.titulo.split(" ");
   return (
-    <header className="no-imprimir border-b border-linea bg-fondo">
-      <div className="contenedor flex min-h-14 items-center justify-between gap-4 py-1 sm:min-h-16 sm:py-2">
-        <Link href={a("/")} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center text-hilo md:flex-none md:w-44 lg:w-64">
-          <span className="mb-1 font-serif text-base font-bold text-tinta">{curso.titulo}</span>
-          <CosturaChica hechas={lista} />
-          <span className="sr-only">
-            {lista.length} de {curso.clases.length} clases hechas. Ir a Hoy
-          </span>
+    <header className="no-imprimir border-b border-linea bg-superficie shadow-sm">
+      <div className="contenedor flex min-h-18 items-center justify-between gap-3 py-2">
+        <Link href={a("/")} className="flex min-h-11 min-w-0 items-center">
+          <Marca arriba={nombre} abajo={nivel.join(" ")} />
         </Link>
-        <Link href="/" className="boton flex-none text-sm md:hidden">
-          Cursos
-        </Link>
-        <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex gap-1">
-            <li>
-              <Link href="/" className="flex min-h-12 items-center border-b-2 border-transparent px-2.5 text-base text-suave hover:text-tinta lg:px-3.5">
-                Cursos
-              </Link>
-            </li>
-            {secciones.map((s) => (
-              <li key={s.href}>
-                <Link
-                  href={a(s.href)}
-                  aria-current={activa(ruta, s) ? "page" : undefined}
-                  className="flex min-h-12 items-center border-b-2 border-transparent px-2.5 text-base text-suave hover:text-tinta aria-[current=page]:border-cuero aria-[current=page]:font-bold aria-[current=page]:text-tinta lg:px-3.5"
-                >
-                  {s.texto}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="flex items-center gap-3">
+          <nav aria-label="Principal" className="hidden md:block">
+            <ul className="flex gap-1">
+              {secciones.map((s) => (
+                <li key={s.href}>
+                  <Link
+                    href={a(s.href)}
+                    aria-current={activa(ruta, s) ? "page" : undefined}
+                    className="flex min-h-11 items-center gap-2 rounded-full px-3 text-base font-semibold text-suave hover:bg-papel hover:text-tinta aria-[current=page]:bg-cuero aria-[current=page]:text-sobre-cuero lg:px-4"
+                  >
+                    <Icono d={s.icono} className="max-lg:hidden" />
+                    {s.texto}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <span aria-hidden="true" className="hidden h-7 w-px bg-linea md:block" />
+          <Link href="/" className="boton flex-none text-sm">
+            <Icono d={TODOS} />
+            Cursos
+          </Link>
+        </div>
+      </div>
+      {/* El borde de abajo se va llenando con las clases hechas. */}
+      <div className="h-1 bg-linea">
+        <div className="h-full bg-cuero transition-[width]" style={{ width: `${(lista.length / curso.clases.length) * 100}%` }} />
+        <span className="sr-only">
+          {lista.length} de {curso.clases.length} clases hechas
+        </span>
       </div>
     </header>
   );

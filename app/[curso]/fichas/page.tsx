@@ -12,7 +12,7 @@ export default async function Pagina({ params }: Params) {
       <Portada titulo="Fichas técnicas">
         <p>Una ficha por modelo.</p>
       </Portada>
-      <div className="contenedor pt-8">
+      <div className="contenedor pt-4">
         <Fichas />
       </div>
     </>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Imagen } from "./Imagen";
+import { Icono } from "./Taller";
 import { useSlug } from "@/lib/contexto";
 import { agregarFoto, borrarFoto, claveFoto, MAX_FOTOS, useFotos } from "@/lib/fotos";
 
@@ -50,7 +51,12 @@ export function Fotos({ proyecto: id, titulo = "Fotos", max = MAX_FOTOS }: { pro
         {mias.length} de {max} fotos
       </p>
       {libres > 0 && !error && (
-        <label className="boton mt-2 has-focus-visible:outline-3 has-focus-visible:outline-hilo">
+        <label
+          className={`has-focus-visible:outline-3 has-focus-visible:outline-hilo ${
+            mias.length ? "boton mt-2" : "mt-2 flex h-44 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-linea-fuerte font-bold hover:border-cuero"
+          }`}
+        >
+          {!mias.length && <Icono d="M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" className="h-9 w-9 text-cuero-texto" />}
           {ocupado ? "Guardando…" : "Agregar fotos"}
           <input
             type="file"

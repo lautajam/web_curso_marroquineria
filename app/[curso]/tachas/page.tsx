@@ -12,7 +12,7 @@ export default async function Pagina({ params }: Params) {
       <Portada titulo="Diseñador de tachas">
         <p>El patrón, con la cantidad y la separación real.</p>
       </Portada>
-      <div className="contenedor pt-8">
+      <div className="contenedor pt-4">
         <DisenadorTachas />
       </div>
     </>

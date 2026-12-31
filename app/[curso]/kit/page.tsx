@@ -8,7 +8,7 @@ export default function Pagina() {
   return (
     <>
       <Portada titulo="Materiales" />
-      <div className="contenedor pt-8">
+      <div className="contenedor pt-4">
         <Kit />
       </div>
     </>
