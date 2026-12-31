@@ -1,26 +1,486 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fondo: #ffffff;
+  --tinta: #1f1714;
+  --cuero: #9c5a2e;
+  --cuero-claro: #f6ece3;
+  --hilo: #1d4f91;
+  --linea: #d9c8bb;
+  --sobre-cuero: #ffffff;
+  --sobre-hilo: #ffffff;
+  --cuero-hondo: #6b3a19;
+  --papel: #fbf5ee;
+  --sobre-boton: #6b3a19;
+  --cuero-texto: #9c5a2e;
+  --boton: #1d4f91;
+  --sobre-boton-lleno: #ffffff;
+  --crema: #ffffff;
+  --tapete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0v32' fill='none' stroke='%239c5a2e' stroke-opacity='.16'/%3E%3C/svg%3E");
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-tema="oscuro"] {
+  --fondo: #17110e;
+  --tinta: #f3ebe5;
+  --cuero: #6d3d1e;
+  --cuero-claro: #2a1e17;
+  --hilo: #8db8f2;
+  --linea: #46342a;
+  --sobre-cuero: #fbeee0;
+  --sobre-hilo: #17110e;
+  --cuero-hondo: #48270f;
+  --papel: #33251c;
+  --sobre-boton: #5a3015;
+  --cuero-texto: #d0915e;
+  --boton: #2d62a3;
+  --sobre-boton-lleno: #ffffff;
+  --crema: #fbeee0;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-tema="claro"]) {
+    --fondo: #17110e;
+    --tinta: #f3ebe5;
+    --cuero: #6d3d1e;
+    --cuero-claro: #2a1e17;
+    --hilo: #8db8f2;
+    --linea: #46342a;
+    --sobre-cuero: #fbeee0;
+    --sobre-hilo: #17110e;
+    --cuero-hondo: #48270f;
+    --papel: #33251c;
+    --sobre-boton: #5a3015;
+    --cuero-texto: #d0915e;
+    --boton: #2d62a3;
+    --sobre-boton-lleno: #ffffff;
+    --crema: #fbeee0;
+    color-scheme: dark;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Color de cada curso. El curso 1 también, para las tarjetas del Inicio. */
+[data-curso="cuero2"] {
+  --cuero: #7a2f33;
+  --cuero-hondo: #55191d;
+  --cuero-claro: #f7ecec;
+  --linea: #dcc6c7;
+  --tinta: #1f1517;
+  --papel: #fcf5f5;
+  --sobre-boton: #55191d;
+  --cuero-texto: #7a2f33;
+  --tapete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0v32' fill='none' stroke='%237a2f33' stroke-opacity='.16'/%3E%3C/svg%3E");
+}
+[data-curso="cuero3"] {
+  --cuero: #234d3f;
+  --cuero-hondo: #143027;
+  --cuero-claro: #e9f1ed;
+  --linea: #c3d3cb;
+  --tinta: #15201b;
+  --papel: #f4f9f7;
+  --sobre-boton: #143027;
+  --cuero-texto: #234d3f;
+  --tapete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0v32' fill='none' stroke='%23234d3f' stroke-opacity='.16'/%3E%3C/svg%3E");
+}
+[data-curso="cuero1"] {
+  --cuero: #9c5a2e;
+  --cuero-hondo: #6b3a19;
+  --cuero-claro: #f6ece3;
+  --linea: #d9c8bb;
+  --tinta: #1f1714;
+  --papel: #fbf5ee;
+  --sobre-boton: #6b3a19;
+  --cuero-texto: #9c5a2e;
+  --tapete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0v32' fill='none' stroke='%239c5a2e' stroke-opacity='.16'/%3E%3C/svg%3E");
+}
+:root[data-tema="oscuro"] [data-curso="cuero1"] {
+  --cuero: #6d3d1e;
+  --cuero-hondo: #48270f;
+  --fondo: #17110e;
+  --cuero-claro: #2a1e17;
+  --linea: #46342a;
+  --tinta: #f3ebe5;
+  --papel: #33251c;
+  --cuero-texto: #d0915e;
+  --sobre-boton: #5a3015;
+}
+:root[data-tema="oscuro"] [data-curso="cuero2"] {
+  --cuero: #5f2629;
+  --cuero-hondo: #3f181a;
+  --fondo: #160f10;
+  --cuero-claro: #2b191b;
+  --linea: #48302f;
+  --tinta: #f3ebe5;
+  --papel: #332123;
+  --cuero-texto: #e08a8f;
+  --sobre-boton: #55191d;
+}
+:root[data-tema="oscuro"] [data-curso="cuero3"] {
+  --cuero: #23503f;
+  --cuero-hondo: #163529;
+  --fondo: #0f1714;
+  --cuero-claro: #16251f;
+  --linea: #2f463d;
+  --tinta: #f3ebe5;
+  --papel: #1e3129;
+  --cuero-texto: #7fbfa8;
+  --sobre-boton: #143027;
+}
+
+@media (prefers-color-scheme: dark) {
+:root:not([data-tema="claro"]) [data-curso="cuero1"] {
+  --cuero: #6d3d1e;
+  --cuero-hondo: #48270f;
+  --fondo: #17110e;
+  --cuero-claro: #2a1e17;
+  --linea: #46342a;
+  --tinta: #f3ebe5;
+  --papel: #33251c;
+  --cuero-texto: #d0915e;
+  --sobre-boton: #5a3015;
+}
+:root:not([data-tema="claro"]) [data-curso="cuero2"] {
+  --cuero: #5f2629;
+  --cuero-hondo: #3f181a;
+  --fondo: #160f10;
+  --cuero-claro: #2b191b;
+  --linea: #48302f;
+  --tinta: #f3ebe5;
+  --papel: #332123;
+  --cuero-texto: #e08a8f;
+  --sobre-boton: #55191d;
+}
+:root:not([data-tema="claro"]) [data-curso="cuero3"] {
+  --cuero: #23503f;
+  --cuero-hondo: #163529;
+  --fondo: #0f1714;
+  --cuero-claro: #16251f;
+  --linea: #2f463d;
+  --tinta: #f3ebe5;
+  --papel: #1e3129;
+  --cuero-texto: #7fbfa8;
+  --sobre-boton: #143027;
+}
+}
+
+@media print {
+  :root [data-curso][data-curso] {
+    --fondo: #ffffff;
+    --tinta: #000000;
+  }
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-tinta: var(--tinta);
+  --color-cuero: var(--cuero);
+  --color-cuero-claro: var(--cuero-claro);
+  --color-hilo: var(--hilo);
+  --color-linea: var(--linea);
+  --color-sobre-cuero: var(--sobre-cuero);
+  --color-sobre-hilo: var(--sobre-hilo);
+  --color-cuero-hondo: var(--cuero-hondo);
+  --color-papel: var(--papel);
+  --color-cuero-texto: var(--cuero-texto);
+  --font-sans: var(--letra-texto), system-ui, sans-serif;
+  --font-serif: var(--letra-titulo), Georgia, serif;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.4;
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.4;
+}
+
+@layer base {
+  html {
+    font-size: 106.25%;
+  }
+  @media (min-width: 640px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  body {
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: 1.9rem;
+  }
+  h2 {
+    font-size: 1.35rem;
+  }
+  h3 {
+    font-size: 1.1rem;
+  }
+  p,
+  li {
+    max-width: 68ch;
+  }
+  :focus-visible {
+    outline: 3px solid var(--hilo);
+    outline-offset: 3px;
+  }
+  .banda :focus-visible {
+    outline-color: var(--sobre-cuero);
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    appearance: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    flex: none;
+    display: inline-grid;
+    place-content: center;
+    background: var(--fondo);
+    border: 2px solid var(--cuero-texto);
+    border-radius: 0.45rem;
+    cursor: pointer;
+  }
+  input[type="radio"] {
+    border-radius: 50%;
+  }
+  input[type="checkbox"]:checked {
+    background: var(--boton) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l5 5 9-11' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
+    border-color: var(--boton);
+  }
+  input[type="radio"]:checked {
+    border: 0.5rem solid var(--boton);
+  }
+  input:disabled {
+    cursor: default;
+  }
+  summary {
+    cursor: pointer;
+  }
+  progress {
+    appearance: none;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    background: var(--linea);
+  }
+  progress::-webkit-progress-bar {
+    background: var(--linea);
+  }
+  progress::-webkit-progress-value {
+    background: var(--cuero-texto);
+  }
+  progress::-moz-progress-bar {
+    background: var(--cuero-texto);
+  }
+}
+
+@layer components {
+  .contenedor {
+    width: 100%;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  /* Botones con canto: se hunden al apretar. */
+  .boton {
+    --canto: color-mix(in srgb, var(--hilo) 45%, transparent);
+    display: inline-flex;
+    min-height: 3rem;
+    min-width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.8rem;
+    border: 2px solid var(--hilo);
+    background: var(--fondo);
+    padding: 0.4rem 1.25rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--hilo);
+    box-shadow: 0 3px 0 var(--canto);
+    cursor: pointer;
+    transition: translate 80ms, box-shadow 80ms;
+  }
+  .boton:active:not(:disabled) {
+    translate: 0 3px;
+    box-shadow: 0 0 0 var(--canto);
+  }
+  .boton:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .boton-lleno {
+    --canto: color-mix(in srgb, var(--boton) 55%, #000);
+    border-color: var(--boton);
+    background: var(--boton);
+    color: var(--sobre-boton-lleno);
+  }
+  .boton-grande {
+    min-height: 4.25rem;
+    padding-inline: 2rem;
+    font-size: 1.3rem;
+  }
+  .boton-sobre {
+    --canto: color-mix(in srgb, var(--cuero-hondo) 80%, #000);
+    border-color: var(--crema);
+    background: var(--crema);
+    color: var(--sobre-boton);
+  }
+  .boton-hueco {
+    --canto: color-mix(in srgb, #000 30%, transparent);
+    border-color: var(--sobre-cuero);
+    background: transparent;
+    color: var(--sobre-cuero);
+  }
+
+  .enlace {
+    color: var(--hilo);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+  .campo {
+    min-height: 3rem;
+    width: 100%;
+    border: 2px solid var(--cuero-texto);
+    border-radius: 0.7rem;
+    background: var(--fondo);
+    padding: 0.5rem 0.9rem;
+  }
+
+  /* Pieza de cuero claro con costura en el borde. */
+  .panel {
+    position: relative;
+    isolation: isolate;
+    background: var(--cuero-claro);
+    border-radius: 1.1rem;
+    padding: 1.5rem;
+  }
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: 0.45rem;
+    z-index: -1;
+    border: 2px dashed color-mix(in srgb, var(--cuero-texto) 45%, transparent);
+    border-radius: 0.75rem;
+    pointer-events: none;
+  }
+
+  /* Banda de cuero de borde a borde, cosida arriba y abajo. */
+  .banda {
+    position: relative;
+    isolation: isolate;
+    background: var(--cuero);
+    color: var(--sobre-cuero);
+    padding-block: 2.75rem;
+    border-bottom: 0.45rem solid var(--cuero-hondo);
+  }
+  .banda::before,
+  .banda::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    border-top: 3px dashed color-mix(in srgb, var(--sobre-cuero) 65%, transparent);
+    pointer-events: none;
+  }
+  .banda::before {
+    top: 0.75rem;
+  }
+  .banda::after {
+    bottom: 0.75rem;
+  }
+
+  .tapete {
+    background-color: var(--papel);
+    background-image: var(--tapete);
+    border: 2px solid var(--linea);
+    border-radius: 1.1rem;
+  }
+
+  .casilla {
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.85rem;
+    cursor: pointer;
+  }
+  /* Fila tocable entera: materiales, niveles, opciones. */
+  .opcion {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    gap: 0.85rem;
+    border: 2px solid var(--linea);
+    border-radius: 0.8rem;
+    background: var(--fondo);
+    padding: 0.6rem 0.9rem;
+    cursor: pointer;
+  }
+  .opcion:has(:checked) {
+    border-color: var(--hilo);
+    background: color-mix(in srgb, var(--hilo) 9%, var(--fondo));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-tema] {
+    --fondo: #ffffff;
+    --tinta: #000000;
+  }
+  .no-imprimir {
+    display: none !important;
+  }
+}
+
+/* Celular: piezas más chicas; lo que se toca sigue midiendo 44 px o más. */
+@media (max-width: 639px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+  }
+  .banda {
+    padding-block: 1.5rem;
+  }
+  .banda::before {
+    top: 0.45rem;
+  }
+  .banda::after {
+    bottom: 0.45rem;
+  }
+  .panel {
+    padding: 1.1rem;
+  }
+  .panel::after {
+    inset: 0.35rem;
+  }
+  .boton {
+    padding-inline: 0.9rem;
+  }
+  .boton-grande {
+    min-height: 3.5rem;
+    padding-inline: 1.1rem;
+    font-size: 1.1rem;
+  }
 }

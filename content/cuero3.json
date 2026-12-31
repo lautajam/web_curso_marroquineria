@@ -1,0 +1,3124 @@
+{
+ "titulo": "Marroquinería avanzada",
+ "subtitulo": "Relieve, estructura, piezas grandes y serie, en 16 semanas",
+ "curso": 3,
+ "slug": "cuero3",
+ "datos": {
+  "minimo": 15,
+  "clases": 32,
+  "semanas": 16,
+  "horasClase": 64,
+  "horasPractica": 37.5,
+  "proyectos": 6,
+  "costoCurso": 0,
+  "fechaPrecios": null
+ },
+ "aprobacion": "Cada proyecto se puntúa sobre 20 y se aprueba con 15. Se aprueba el curso con los 6 proyectos hechos y un promedio de 15 o más.",
+ "requisitos": "Haber terminado el curso 2, en especial el bolso con fuelle.",
+ "unidades": [
+  {
+   "n": 1,
+   "titulo": "Cincelado: técnica",
+   "semanas": "1 y 2",
+   "resultado": "Cortás, biselás y sombreás."
+  },
+  {
+   "n": 2,
+   "titulo": "Panel cincelado",
+   "semanas": "3 y 4",
+   "resultado": "Terminás un relieve completo."
+  },
+  {
+   "n": 3,
+   "titulo": "Trenzado",
+   "semanas": "5 y 6",
+   "resultado": "Hacés trenzas parejas y bien terminadas."
+  },
+  {
+   "n": 4,
+   "titulo": "Estructura",
+   "semanas": "7 y 8",
+   "resultado": "Hacés un maletín firme."
+  },
+  {
+   "n": 5,
+   "titulo": "Costura a máquina",
+   "semanas": "9 y 10",
+   "resultado": "Sabés cuándo conviene y cómo ajustarla."
+  },
+  {
+   "n": 6,
+   "titulo": "Bolso grande",
+   "semanas": "11 y 12",
+   "resultado": "Terminás un bolso de uso diario."
+  },
+  {
+   "n": 7,
+   "titulo": "Mochila",
+   "semanas": "13 y 14",
+   "resultado": "Resolvés una pieza de muchas partes."
+  },
+  {
+   "n": 8,
+   "titulo": "Serie y costos",
+   "semanas": "15 y 16",
+   "resultado": "Hacés cinco iguales y sabés qué cuestan."
+  }
+ ],
+ "clases": [
+  {
+   "n": 1,
+   "semana": 1,
+   "unidad": 1,
+   "titulo": "Cuchilla giratoria y humedad",
+   "objetivo": "Cortar líneas curvas parejas sin atravesar el cuero.",
+   "materiales": [
+    "Vaqueta de 2,5 a 3,5 mm",
+    "Cuchilla giratoria y asentador",
+    "Esponja y agua",
+    "Base dura"
+   ],
+   "plan": [
+    {
+     "min": 30,
+     "actividad": "Mirar los videos"
+    },
+    {
+     "min": 15,
+     "actividad": "Asentar y humedecer"
+    },
+    {
+     "min": 50,
+     "actividad": "Líneas y curvas"
+    },
+    {
+     "min": 15,
+     "actividad": "Evaluar profundidad"
+    },
+    {
+     "min": 10,
+     "actividad": "Guardar"
+    }
+   ],
+   "claves": [
+    "La cuchilla corta hasta un tercio o la mitad del espesor, nunca más.",
+    "Va vertical y se trae hacia vos con pasadas cortas. La otra mano sostiene desde atrás, nunca en el camino de la hoja.",
+    "El cuero está a punto cuando volvió a su color pero sigue fresco."
+   ],
+   "pasos": [
+    "Asentá la cuchilla.",
+    "Humedecé y esperá.",
+    "Hacé diez líneas rectas.",
+    "Hacé diez curvas girando el vástago con los dedos.",
+    "Doblá la muestra: los cortes tienen que abrirse parejo."
+   ],
+   "errores": [
+    {
+     "error": "Arrastra",
+     "arreglo": "Falta filo o el cuero está seco."
+    },
+    {
+     "error": "Se cruza de más en las puntas",
+     "arreglo": "Aflojá la presión al llegar."
+    },
+    {
+     "error": "El corte se cierra solo",
+     "arreglo": "Estaba demasiado mojado."
+    }
+   ],
+   "videos": [
+    "cin1",
+    "cuchilla"
+   ],
+   "tarea": "Una página de curvas: 20 eses de 60 mm.",
+   "tareaMinutos": 60,
+   "listo": "Las curvas salen de una sola pasada.",
+   "proyecto": null
+  },
+  {
+   "n": 2,
+   "semana": 1,
+   "unidad": 1,
+   "titulo": "Biselar",
+   "objetivo": "Bajar un lado de la línea para que el otro parezca levantado.",
+   "materiales": [
+    "Muestras con cortes",
+    "Biselador liso",
+    "Maza de nylon",
+    "Base dura"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Repasar el video"
+    },
+    {
+     "min": 15,
+     "actividad": "Humedecer"
+    },
+    {
+     "min": 55,
+     "actividad": "Biselar"
+    },
+    {
+     "min": 20,
+     "actividad": "Corregir escalones"
+    },
+    {
+     "min": 10,
+     "actividad": "Evaluar"
+    }
+   ],
+   "claves": [
+    "El pie recto del biselador va pegado al corte.",
+    "Se avanza de a poco, con golpes livianos y seguidos: cada marca pisa la anterior.",
+    "Se baja siempre lo que queda atrás del dibujo."
+   ],
+   "pasos": [
+    "Cortá un círculo y un cuadrado.",
+    "Biselá el círculo por fuera.",
+    "Biselá el cuadrado por dentro y compará.",
+    "Repasá hasta borrar los escalones.",
+    "Miralo con luz de costado."
+   ],
+   "errores": [
+    {
+     "error": "Se ven los golpes",
+     "arreglo": "Avanzá menos entre uno y otro."
+    },
+    {
+     "error": "El borde se rompe",
+     "arreglo": "El biselador pisó del lado equivocado."
+    }
+   ],
+   "videos": [
+    "cin1",
+    "volumen"
+   ],
+   "tarea": "Biselá cuatro círculos y elegí el mejor.",
+   "tareaMinutos": 60,
+   "listo": "Con luz de costado no se ven escalones.",
+   "proyecto": null
+  },
+  {
+   "n": 3,
+   "semana": 2,
+   "unidad": 1,
+   "titulo": "Sombreado y fondo",
+   "objetivo": "Dar relieve adentro y hundir el fondo.",
+   "materiales": [
+    "Muestras biseladas",
+    "Sombreador",
+    "Levantapétalos o modelador",
+    "Sello de fondo"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Mirar los videos"
+    },
+    {
+     "min": 15,
+     "actividad": "Humedecer"
+    },
+    {
+     "min": 35,
+     "actividad": "Sombrear"
+    },
+    {
+     "min": 30,
+     "actividad": "Hacer fondos"
+    },
+    {
+     "min": 15,
+     "actividad": "Evaluar"
+    }
+   ],
+   "claves": [
+    "El sombreador se golpea más fuerte en el centro y más suave hacia afuera.",
+    "El fondo se hace al final y con golpes parejos: todo lo que se hunde hace subir el dibujo.",
+    "Rehumedecé en zonas chicas, no toda la pieza."
+   ],
+   "pasos": [
+    "Sombreá un pétalo del centro hacia afuera.",
+    "Levantá el borde con el modelador.",
+    "Hundí el fondo alrededor.",
+    "Repetí en tres pétalos.",
+    "Compará el primero con el último."
+   ],
+   "errores": [
+    {
+     "error": "Quedan lunares",
+     "arreglo": "No giraste ni moviste el sombreador."
+    },
+    {
+     "error": "El fondo quedó desparejo",
+     "arreglo": "Marcá el ritmo: misma altura de maza siempre."
+    }
+   ],
+   "videos": [
+    "cin2",
+    "cin3",
+    "volumen"
+   ],
+   "tarea": "Una hoja o un pétalo completo por día, tres días.",
+   "tareaMinutos": 60,
+   "listo": "El dibujo se despega del fondo a un metro de distancia.",
+   "proyecto": null
+  },
+  {
+   "n": 4,
+   "semana": 2,
+   "unidad": 1,
+   "titulo": "Muestra completa",
+   "objetivo": "Unir corte, bisel, sombra y fondo en un motivo.",
+   "materiales": [
+    "Vaqueta de 120 x 120 mm",
+    "Dibujo simple en papel",
+    "Papel vegetal y punta sin filo",
+    "Kit de cincelado"
+   ],
+   "plan": [
+    {
+     "min": 15,
+     "actividad": "Pasar el dibujo"
+    },
+    {
+     "min": 25,
+     "actividad": "Cortar"
+    },
+    {
+     "min": 35,
+     "actividad": "Biselar"
+    },
+    {
+     "min": 25,
+     "actividad": "Sombrear y fondo"
+    },
+    {
+     "min": 20,
+     "actividad": "Puntuar"
+    }
+   ],
+   "claves": [
+    "El orden no cambia: pasar, cortar, biselar, sombrear, fondo.",
+    "Elegí un dibujo con curvas grandes y pocos detalles.",
+    "Pegá cinta en la carne para que no se estire."
+   ],
+   "pasos": [
+    "Pasá el dibujo con la punta sin filo.",
+    "Cortá primero lo que está adelante.",
+    "Biselá.",
+    "Sombreá y hacé el fondo.",
+    "Dejá secar con peso y puntuá."
+   ],
+   "errores": [
+    {
+     "error": "Te perdiste en el dibujo",
+     "arreglo": "Marcá con una cruz el lado que baja."
+    },
+    {
+     "error": "Se secó a la mitad",
+     "arreglo": "Tapalo con film cada vez que pares."
+    }
+   ],
+   "videos": [
+    "cin1",
+    "cin2"
+   ],
+   "tarea": "Imprimí la mariposa en dos tamaños y elegí uno.",
+   "tareaMinutos": 45,
+   "listo": "Hiciste los cinco pasos en orden y sin video.",
+   "proyecto": null
+  },
+  {
+   "n": 5,
+   "semana": 3,
+   "unidad": 2,
+   "titulo": "Panel: pasar y cortar",
+   "objetivo": "Empezar el panel con un dibujo probado.",
+   "materiales": [
+    "Diseño de mariposa impreso",
+    "Vaqueta de 2,5 a 3,5 mm con 30 mm de sobrante",
+    "Papel vegetal",
+    "Cuchilla"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Preparar el cuero"
+    },
+    {
+     "min": 25,
+     "actividad": "Pasar el dibujo"
+    },
+    {
+     "min": 50,
+     "actividad": "Cortar"
+    },
+    {
+     "min": 15,
+     "actividad": "Controlar"
+    },
+    {
+     "min": 10,
+     "actividad": "Tapar con film"
+    }
+   ],
+   "claves": [
+    "La mariposa es la que el autor recomienda para empezar: curvas grandes y pocos detalles.",
+    "Viene en A4 y en dos tamaños. El grande es más fácil.",
+    "Levantá una punta del papel para controlar antes de sacarlo."
+   ],
+   "pasos": [
+    "Pegá cinta en la carne.",
+    "Humedecé y esperá.",
+    "Pasá todas las líneas.",
+    "Cortá de adelante hacia atrás.",
+    "Guardalo tapado si no seguís en el día."
+   ],
+   "errores": [
+    {
+     "error": "El papel se rompe",
+     "arreglo": "Trabajá rápido o usá vegetal."
+    },
+    {
+     "error": "Una línea se pasó",
+     "arreglo": "Biselala hacia el lado que la esconde."
+    }
+   ],
+   "videos": [
+    "cuchilla",
+    "cin1"
+   ],
+   "tarea": "Practicá en un retazo la parte que más te preocupa.",
+   "tareaMinutos": 45,
+   "listo": "Todas las líneas están cortadas a la misma profundidad.",
+   "proyecto": null
+  },
+  {
+   "n": 6,
+   "semana": 3,
+   "unidad": 2,
+   "titulo": "Panel: bisel y volumen",
+   "objetivo": "Dar profundidad a todo el dibujo.",
+   "materiales": [
+    "Panel cortado",
+    "Biseladores",
+    "Sombreador",
+    "Modelador"
+   ],
+   "plan": [
+    {
+     "min": 10,
+     "actividad": "Humedecer por zonas"
+    },
+    {
+     "min": 55,
+     "actividad": "Biselar"
+    },
+    {
+     "min": 35,
+     "actividad": "Sombrear"
+    },
+    {
+     "min": 20,
+     "actividad": "Revisar con luz de costado"
+    }
+   ],
+   "claves": [
+    "Terminá una zona antes de pasar a la otra.",
+    "Las alas de adelante se biselan antes que las de atrás.",
+    "Una lámpara baja, de costado, muestra todos los errores."
+   ],
+   "pasos": [
+    "Marcá qué va adelante y qué atrás.",
+    "Biselá por zonas.",
+    "Sombreá de más oscuro a más claro.",
+    "Repasá con el modelador.",
+    "Sacale una foto con luz de costado."
+   ],
+   "errores": [
+    {
+     "error": "Todo quedó a la misma altura",
+     "arreglo": "Falta diferencia: profundizá solo lo de atrás."
+    },
+    {
+     "error": "Aplastaste un borde",
+     "arreglo": "Humedecé y levantalo con el modelador."
+    }
+   ],
+   "videos": [
+    "cin2",
+    "volumen"
+   ],
+   "tarea": "Terminá el volumen.",
+   "tareaMinutos": 60,
+   "listo": "Se entiende qué está adelante sin color.",
+   "proyecto": null
+  },
+  {
+   "n": 7,
+   "semana": 4,
+   "unidad": 2,
+   "titulo": "Panel: fondo y color",
+   "objetivo": "Hundir el fondo y resaltar el dibujo con color.",
+   "materiales": [
+    "Panel con volumen",
+    "Sello de fondo",
+    "Tintura diluida o pasta de antigüedad",
+    "Sellador"
+   ],
+   "plan": [
+    {
+     "min": 40,
+     "actividad": "Fondo"
+    },
+    {
+     "min": 20,
+     "actividad": "Secar"
+    },
+    {
+     "min": 25,
+     "actividad": "Ensayo de color en la muestra"
+    },
+    {
+     "min": 25,
+     "actividad": "Color en el panel"
+    },
+    {
+     "min": 10,
+     "actividad": "Limpiar"
+    }
+   ],
+   "claves": [
+    "El color se prueba antes en la muestra de la clase 4.",
+    "La pasta de antigüedad se queda en los huecos y se limpia de arriba.",
+    "Primero una capa de sellador, así la pasta no tiñe todo."
+   ],
+   "pasos": [
+    "Hacé el fondo.",
+    "Dejá secar del todo.",
+    "Probá en la muestra.",
+    "Sellá, aplicá y retirá con trapo.",
+    "Sellá otra vez."
+   ],
+   "errores": [
+    {
+     "error": "Oscureció todo",
+     "arreglo": "Faltó la primera mano de sellador."
+    },
+    {
+     "error": "Se ve sucio",
+     "arreglo": "Quedó exceso en lo alto: retirá con trapo apenas húmedo."
+    }
+   ],
+   "videos": [
+    "sellar",
+    "cin3"
+   ],
+   "tarea": "Terminá el color y dejalo secar un día.",
+   "tareaMinutos": 45,
+   "listo": "El dibujo se lee desde el otro lado de la habitación.",
+   "proyecto": null
+  },
+  {
+   "n": 8,
+   "semana": 4,
+   "unidad": 2,
+   "titulo": "Proyecto 1: panel cincelado",
+   "objetivo": "Terminar y montar el panel.",
+   "materiales": [
+    "Panel terminado",
+    "Base de madera o cuero",
+    "Cemento de contacto",
+    "Kit de costura"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Recortar y bordes"
+    },
+    {
+     "min": 25,
+     "actividad": "Montar"
+    },
+    {
+     "min": 40,
+     "actividad": "Coser el contorno"
+    },
+    {
+     "min": 15,
+     "actividad": "Terminar"
+    },
+    {
+     "min": 15,
+     "actividad": "Puntuar"
+    }
+   ],
+   "claves": [
+    "El panel puede ser un cuadro o la tapa de otra pieza: decidilo antes de recortar.",
+    "Se recorta recién cuando está seco y plano.",
+    "Si va cosido, dejá 4 mm libres alrededor del dibujo."
+   ],
+   "pasos": [
+    "Recortá.",
+    "Terminá los bordes.",
+    "Pegalo a su base.",
+    "Cosé el contorno.",
+    "Puntualo al día siguiente."
+   ],
+   "errores": [
+    {
+     "error": "Se despega una esquina",
+     "arreglo": "Lijá la carne y volvé a pegar."
+    },
+    {
+     "error": "Se curvó",
+     "arreglo": "Peso una noche con un papel suave arriba."
+    }
+   ],
+   "videos": [
+    "cin1",
+    "doble"
+   ],
+   "tarea": "Dibujá un motivo propio para un segundo panel.",
+   "tareaMinutos": 60,
+   "listo": "Suma 15 puntos o más.",
+   "proyecto": "P1"
+  },
+  {
+   "n": 9,
+   "semana": 5,
+   "unidad": 3,
+   "titulo": "Tientos y primeras trenzas",
+   "objetivo": "Cortar tiras parejas y trenzar.",
+   "materiales": [
+    "Cuero parejo de 1,2 a 1,5 mm",
+    "Regla y cúter, o cortatientos",
+    "Cordón de colores para practicar",
+    "Pinza para sujetar"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Mirar los videos"
+    },
+    {
+     "min": 35,
+     "actividad": "Cortar tientos de 5 mm"
+    },
+    {
+     "min": 40,
+     "actividad": "Trenzar tres"
+    },
+    {
+     "min": 20,
+     "actividad": "Trenza de una sola tira"
+    }
+   ],
+   "claves": [
+    "La trenza sale tan pareja como los tientos: el corte es la mitad del trabajo.",
+    "Practicá primero con cordones de colores: se ve quién pasa por dónde.",
+    "Humedecé apenas los tientos para que asienten."
+   ],
+   "pasos": [
+    "Cortá ocho tientos de 300 mm.",
+    "Descartá los que varían más de medio milímetro.",
+    "Trenzá tres con cordón.",
+    "Repetí con cuero.",
+    "Probá la trenza de una sola tira."
+   ],
+   "errores": [
+    {
+     "error": "Queda floja",
+     "arreglo": "Ajustá en cada cruce, no al final."
+    },
+    {
+     "error": "Se da vuelta",
+     "arreglo": "Dejaste torcer un tiento: la flor siempre para afuera."
+    }
+   ],
+   "videos": [
+    "tr1",
+    "tr2",
+    "tr3",
+    "tr4"
+   ],
+   "tarea": "Cortá los tientos del llavero.",
+   "tareaMinutos": 60,
+   "listo": "Cortaste seis tientos que no varían más de medio milímetro.",
+   "proyecto": null
+  },
+  {
+   "n": 10,
+   "semana": 5,
+   "unidad": 3,
+   "titulo": "Redonda de cuatro",
+   "objetivo": "Hacer una trenza redonda y pareja.",
+   "materiales": [
+    "4 tientos de 5 mm",
+    "4 cordones de colores",
+    "Gancho o pinza fija"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Mirar los videos"
+    },
+    {
+     "min": 30,
+     "actividad": "Con cordones"
+    },
+    {
+     "min": 45,
+     "actividad": "Con cuero"
+    },
+    {
+     "min": 20,
+     "actividad": "Medir el consumo"
+    }
+   ],
+   "claves": [
+    "El tiento de afuera pasa por detrás de dos y vuelve sobre uno. Después, lo mismo del otro lado.",
+    "Siempre se trabaja alternando el lado.",
+    "Medí cuánto tiento gastaste por cada 10 cm de trenza: ese número es tuyo."
+   ],
+   "pasos": [
+    "Fijá los cuatro cordones.",
+    "Trenzá 15 cm con colores.",
+    "Repetí con cuero, tensando igual.",
+    "Hacela rodar bajo una tabla.",
+    "Calculá tu factor: tiento usado dividido trenza obtenida."
+   ],
+   "errores": [
+    {
+     "error": "Queda cuadrada",
+     "arreglo": "Rodala bajo una tabla."
+    },
+    {
+     "error": "Perdiste el orden",
+     "arreglo": "Volvé hasta la última pasada buena y mirá qué lado toca."
+    }
+   ],
+   "videos": [
+    "tr10",
+    "trayl",
+    "trart"
+   ],
+   "tarea": "Hacé 20 cm más y volvé a medir.",
+   "tareaMinutos": 60,
+   "listo": "Hacés 15 cm sin mirar el video.",
+   "proyecto": null
+  },
+  {
+   "n": 11,
+   "semana": 6,
+   "unidad": 3,
+   "titulo": "Proyecto 2: llavero trenzado",
+   "objetivo": "Terminar una trenza con sus puntas prolijas.",
+   "materiales": [
+    "4 tientos cortados con tu factor",
+    "Argolla o mosquetón",
+    "Kit de costura"
+   ],
+   "plan": [
+    {
+     "min": 15,
+     "actividad": "Mirar el video"
+    },
+    {
+     "min": 15,
+     "actividad": "Cortar a medida"
+    },
+    {
+     "min": 40,
+     "actividad": "Trenzar"
+    },
+    {
+     "min": 35,
+     "actividad": "Terminar la punta"
+    },
+    {
+     "min": 15,
+     "actividad": "Puntuar"
+    }
+   ],
+   "claves": [
+    "Largo de tiento = largo final por tu factor, más 100 mm por punta.",
+    "La terminación se ve más que la trenza.",
+    "Este proyecto no tiene molde: la medida la definís vos."
+   ],
+   "pasos": [
+    "Definí el largo.",
+    "Enganchá los tientos por la mitad en la argolla.",
+    "Trenzá.",
+    "Cubrí la punta con un tiento fino.",
+    "Emparejá y pulí."
+   ],
+   "errores": [
+    {
+     "error": "Se desarma la punta",
+     "arreglo": "Atala con hilo antes de cubrirla."
+    },
+    {
+     "error": "No alcanzó",
+     "arreglo": "Tu factor cambió con la tensión: volvé a medir."
+    }
+   ],
+   "videos": [
+    "tr17",
+    "trayl"
+   ],
+   "tarea": "Hacé uno para regalar.",
+   "tareaMinutos": 60,
+   "listo": "Aguanta un tirón fuerte y suma 15 puntos o más.",
+   "proyecto": "P2"
+  },
+  {
+   "n": 12,
+   "semana": 6,
+   "unidad": 3,
+   "titulo": "Trenza plana y examen práctico",
+   "objetivo": "Aprender una trenza de cinco y mostrar lo aprendido.",
+   "materiales": [
+    "5 tientos",
+    "Vaqueta de 100 x 100 mm",
+    "Kit de cincelado",
+    "Rúbrica"
+   ],
+   "plan": [
+    {
+     "min": 15,
+     "actividad": "Mirar el video"
+    },
+    {
+     "min": 40,
+     "actividad": "Trenza de cinco"
+    },
+    {
+     "min": 45,
+     "actividad": "Muestra cincelada sin ayuda"
+    },
+    {
+     "min": 20,
+     "actividad": "Puntuar"
+    }
+   ],
+   "claves": [
+    "La trenza plana cerrada en las dos puntas sirve para asas y correas.",
+    "La muestra se hace sin videos.",
+    "Elegí un solo punto para mejorar."
+   ],
+   "pasos": [
+    "Cortá cinco ranuras en una tira, sin llegar a las puntas.",
+    "Trenzá siguiendo el video.",
+    "Cincelá un motivo de memoria.",
+    "Puntuá al día siguiente.",
+    "Anotá qué repetir."
+   ],
+   "errores": [
+    {
+     "error": "La trenza cerrada se enreda",
+     "arreglo": "Es normal: a medida que trenzás arriba, desenredá abajo."
+    },
+    {
+     "error": "Menos de 15 puntos",
+     "arreglo": "Repetí esa semana antes de seguir."
+    }
+   ],
+   "videos": [
+    "tr5",
+    "tr4"
+   ],
+   "tarea": "Repetí tu punto más flojo.",
+   "tareaMinutos": 60,
+   "listo": "Sumás 15 puntos o sabés qué repetir.",
+   "proyecto": null
+  },
+  {
+   "n": 13,
+   "semana": 7,
+   "unidad": 4,
+   "titulo": "Refuerzos y estructura",
+   "objetivo": "Elegir qué poner adentro para que una pieza se sostenga.",
+   "materiales": [
+    "5 retazos iguales de 150 x 100 mm",
+    "Salpa, cartón, espuma fina y entretela",
+    "Cemento de contacto"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Mirar el video"
+    },
+    {
+     "min": 20,
+     "actividad": "Cortar refuerzos"
+    },
+    {
+     "min": 40,
+     "actividad": "Pegar muestras"
+    },
+    {
+     "min": 25,
+     "actividad": "Doblar y comparar"
+    },
+    {
+     "min": 15,
+     "actividad": "Anotar"
+    }
+   ],
+   "claves": [
+    "El refuerzo define si algo cae, se arquea o queda rígido.",
+    "Se corta 8 mm más chico que la pieza, para que no entre en la costura.",
+    "Donde hay doblez no va refuerzo rígido."
+   ],
+   "pasos": [
+    "Armá cinco muestras: sin nada y con cada refuerzo.",
+    "Doblalas y apoyalas paradas.",
+    "Anotá peso y rigidez.",
+    "Elegí qué querés en base, frente y tapa.",
+    "Guardalas rotuladas."
+   ],
+   "errores": [
+    {
+     "error": "Se marca el refuerzo",
+     "arreglo": "Rebajale el borde."
+    },
+    {
+     "error": "Se quiebra en el doblez",
+     "arreglo": "Cortalo en dos y dejá libre la línea."
+    }
+   ],
+   "videos": [
+    "refuerzos",
+    "pegar"
+   ],
+   "tarea": "Imprimí las 14 hojas del maletín y unilas.",
+   "tareaMinutos": 90,
+   "listo": "Elegís un refuerzo y podés explicar por qué.",
+   "proyecto": null
+  },
+  {
+   "n": 14,
+   "semana": 7,
+   "unidad": 4,
+   "titulo": "Maletín: prototipo y corte",
+   "objetivo": "Comprobar el molde grande y cortar.",
+   "materiales": [
+    "Molde de 14 hojas A4",
+    "Cartulina",
+    "2 piezas firmes de 40 x 40 cm, de 1,4 a 1,6 mm",
+    "Tus materiales de show"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Prototipo"
+    },
+    {
+     "min": 15,
+     "actividad": "Probar con tus cosas"
+    },
+    {
+     "min": 15,
+     "actividad": "Revisar el cuero"
+    },
+    {
+     "min": 50,
+     "actividad": "Cortar"
+    },
+    {
+     "min": 15,
+     "actividad": "Preparar refuerzos"
+    }
+   ],
+   "claves": [
+    "Terminado mide unos 40 x 30 cm. Es un sobre delgado: papeles, cuadernillos y placas, no cajas.",
+    "Pedí cuero de buena firmeza: el molde lo recomienda.",
+    "Medí el molde armado en las dos direcciones: 14 hojas suman errores."
+   ],
+   "pasos": [
+    "Armá el prototipo.",
+    "Metele lo que vas a llevar.",
+    "Marcá defectos del cuero.",
+    "Cortá las piezas.",
+    "Cortá los refuerzos elegidos."
+   ],
+   "errores": [
+    {
+     "error": "El molde armado mide distinto",
+     "arreglo": "Una hoja quedó corrida: despegala y volvé a unir."
+    },
+    {
+     "error": "Tus cosas no entran",
+     "arreglo": "Este modelo es fino. Buscá uno con fuelle antes de cortar."
+    }
+   ],
+   "videos": [
+    "maletin",
+    "refuerzos"
+   ],
+   "tarea": "Terminá los bordes interiores.",
+   "tareaMinutos": 60,
+   "listo": "El prototipo cierra con tus cosas adentro.",
+   "proyecto": null
+  },
+  {
+   "n": 15,
+   "semana": 8,
+   "unidad": 4,
+   "titulo": "Maletín: armado",
+   "objetivo": "Pegar refuerzos y piezas sin que se note.",
+   "materiales": [
+    "Piezas y refuerzos",
+    "Cemento de contacto",
+    "Broche de 15 mm y colocador",
+    "Rodillo"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Mirar el tramo del video"
+    },
+    {
+     "min": 30,
+     "actividad": "Pegar refuerzos"
+    },
+    {
+     "min": 20,
+     "actividad": "Colocar el broche"
+    },
+    {
+     "min": 25,
+     "actividad": "Pegar el cuerpo"
+    },
+    {
+     "min": 25,
+     "actividad": "Perforar"
+    }
+   ],
+   "claves": [
+    "El broche va antes de cerrar.",
+    "En piezas grandes se pega por tramos, con un papel en el medio que se va retirando.",
+    "Las dos patas metálicas de la base protegen el canto."
+   ],
+   "pasos": [
+    "Pegá los refuerzos centrados.",
+    "Colocá el broche.",
+    "Uní el cuerpo por tramos.",
+    "Emparejá.",
+    "Perforá todo el contorno."
+   ],
+   "errores": [
+    {
+     "error": "Se pegó torcido",
+     "arreglo": "Para eso es el papel: retiralo de a poco."
+    },
+    {
+     "error": "El broche cierra corrido",
+     "arreglo": "Se marcó vacío: marcalo con carga."
+    }
+   ],
+   "videos": [
+    "maletin",
+    "pegar"
+   ],
+   "tarea": "Cosé el primer lado.",
+   "tareaMinutos": 90,
+   "listo": "Está perforado y cierra derecho.",
+   "proyecto": null
+  },
+  {
+   "n": 16,
+   "semana": 8,
+   "unidad": 4,
+   "titulo": "Proyecto 3: maletín",
+   "objetivo": "Terminar una pieza grande y firme.",
+   "materiales": [
+    "Maletín perforado",
+    "Hilo",
+    "Patas metálicas",
+    "Lijas y tintura de bordes"
+   ],
+   "plan": [
+    {
+     "min": 50,
+     "actividad": "Coser"
+    },
+    {
+     "min": 30,
+     "actividad": "Bordes"
+    },
+    {
+     "min": 15,
+     "actividad": "Patas metálicas"
+    },
+    {
+     "min": 10,
+     "actividad": "Probar"
+    },
+    {
+     "min": 15,
+     "actividad": "Puntuar"
+    }
+   ],
+   "claves": [
+    "Las costuras largas se hacen en tramos con empalme.",
+    "En una pieza lisa, el borde es la decoración.",
+    "Probalo con el peso real de una función."
+   ],
+   "pasos": [
+    "Cosé lo que falta.",
+    "Terminá los bordes en tres pasadas.",
+    "Colocá las patas.",
+    "Cargalo.",
+    "Puntualo."
+   ],
+   "errores": [
+    {
+     "error": "Se arquea",
+     "arreglo": "Falta refuerzo arriba: en la próxima, sumalo en la boca."
+    },
+    {
+     "error": "El borde se abre",
+     "arreglo": "Volvé a pegar, prensá y repasá."
+    }
+   ],
+   "videos": [
+    "maletin",
+    "doble"
+   ],
+   "tarea": "Llevalo a una función o a una clase.",
+   "tareaMinutos": 60,
+   "listo": "Viaja cargado sin deformarse y suma 15 puntos o más.",
+   "proyecto": "P3"
+  },
+  {
+   "n": 17,
+   "semana": 9,
+   "unidad": 5,
+   "titulo": "Conocer la máquina",
+   "objetivo": "Preparar una máquina y coser recto sin hilo y en papel.",
+   "materiales": [
+    "Una máquina propia, prestada o de taller",
+    "Su manual",
+    "Agujas para cuero",
+    "Papel rayado"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Mirar el video"
+    },
+    {
+     "min": 25,
+     "actividad": "Partes y enhebrado"
+    },
+    {
+     "min": 20,
+     "actividad": "Coser papel sin hilo"
+    },
+    {
+     "min": 40,
+     "actividad": "Coser retazos"
+    },
+    {
+     "min": 10,
+     "actividad": "Limpiar"
+    }
+   ],
+   "claves": [
+    "Una máquina hogareña cose cuero fino y pocas capas. No la fuerces: se rompe ella, no el cuero.",
+    "Para bolsos se usa una de triple arrastre. No la compres para este curso: buscala en un taller o alquilá horas.",
+    "Sin máquina, esta unidad se lee y todo lo demás se cose a mano."
+   ],
+   "pasos": [
+    "Leé el manual y enhebrá tres veces.",
+    "Cosé papel siguiendo las líneas.",
+    "Pasá a retazos finos.",
+    "Marcá cuántas capas acepta.",
+    "Bajá la aguja a mano en la primera y la última puntada."
+   ],
+   "errores": [
+    {
+     "error": "No avanza",
+     "arreglo": "Prensatelas que se pega: probá uno de teflón o de rodillo."
+    },
+    {
+     "error": "Saltea puntadas",
+     "arreglo": "Aguja gastada, mal puesta o que no es para cuero."
+    }
+   ],
+   "videos": [
+    "casera"
+   ],
+   "tarea": "Coseles 2 metros a retazos.",
+   "tareaMinutos": 45,
+   "listo": "Seguís una línea recta a menos de 1 mm.",
+   "proyecto": null
+  },
+  {
+   "n": 18,
+   "semana": 9,
+   "unidad": 5,
+   "titulo": "Tensión, aguja e hilo",
+   "objetivo": "Lograr una puntada igual de los dos lados.",
+   "materiales": [
+    "Máquina",
+    "Agujas de dos gruesos",
+    "Hilo de poliéster o nylon",
+    "Retazos de 2 y 4 capas"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Mirar el video"
+    },
+    {
+     "min": 40,
+     "actividad": "Tabla de tensiones"
+    },
+    {
+     "min": 30,
+     "actividad": "Largo de puntada"
+    },
+    {
+     "min": 20,
+     "actividad": "Elegir y anotar"
+    },
+    {
+     "min": 10,
+     "actividad": "Limpiar"
+    }
+   ],
+   "claves": [
+    "El nudo tiene que quedar en el medio del espesor, ni arriba ni abajo.",
+    "Se cambia una sola cosa por vez y se anota.",
+    "Una puntada muy corta corta el cuero como si fuera una estampilla."
+   ],
+   "pasos": [
+    "Cosé una línea y mirá el dorso.",
+    "Ajustá la tensión de arriba.",
+    "Repetí con cuatro capas.",
+    "Probá tres largos de puntada.",
+    "Escribí tu receta en el cuadernillo."
+   ],
+   "errores": [
+    {
+     "error": "Bucles abajo",
+     "arreglo": "Falta tensión arriba o está mal enhebrada."
+    },
+    {
+     "error": "El hilo se corta",
+     "arreglo": "Aguja fina para ese hilo, o demasiada tensión."
+    }
+   ],
+   "videos": [
+    "tension",
+    "casera"
+   ],
+   "tarea": "Completá la tabla de tensiones.",
+   "tareaMinutos": 45,
+   "listo": "El dorso se ve igual que el frente.",
+   "proyecto": null
+  },
+  {
+   "n": 19,
+   "semana": 10,
+   "unidad": 5,
+   "titulo": "Curvas, esquinas y remates",
+   "objetivo": "Coser formas sin perder el margen.",
+   "materiales": [
+    "Máquina",
+    "Retazos con curvas y esquinas",
+    "Marcador plateado",
+    "Pinzas"
+   ],
+   "plan": [
+    {
+     "min": 15,
+     "actividad": "Marcar"
+    },
+    {
+     "min": 30,
+     "actividad": "Esquinas"
+    },
+    {
+     "min": 35,
+     "actividad": "Curvas"
+    },
+    {
+     "min": 25,
+     "actividad": "Remates"
+    },
+    {
+     "min": 15,
+     "actividad": "Evaluar"
+    }
+   ],
+   "claves": [
+    "En la esquina se frena con la aguja adentro, se levanta el prensatelas y se gira.",
+    "La vuelta al comienzo pisa los mismos agujeros.",
+    "Los alfileres dejan marca: se usan pinzas o cinta."
+   ],
+   "pasos": [
+    "Marcá la línea de costura.",
+    "Cosé tres cuadrados.",
+    "Cosé tres círculos.",
+    "Rematá pasando los hilos a la carne y atándolos.",
+    "Compará con una muestra a mano."
+   ],
+   "errores": [
+    {
+     "error": "La esquina queda redonda",
+     "arreglo": "Te pasaste o no llegaste: bajá la aguja a mano en la última."
+    },
+    {
+     "error": "El remate rompe el cuero",
+     "arreglo": "Demasiadas puntadas en el mismo agujero."
+    }
+   ],
+   "videos": [
+    "casera",
+    "tension"
+   ],
+   "tarea": "Cosé un posavasos doble a máquina y otro a mano.",
+   "tareaMinutos": 60,
+   "listo": "Las esquinas quedan en punto y el margen no varía.",
+   "proyecto": null
+  },
+  {
+   "n": 20,
+   "semana": 10,
+   "unidad": 5,
+   "titulo": "A mano o a máquina",
+   "objetivo": "Decidir con datos qué método usar en cada pieza.",
+   "materiales": [
+    "Los dos posavasos",
+    "Cronómetro",
+    "Rúbrica",
+    "Molde del bolso mensajero"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Comparar"
+    },
+    {
+     "min": 25,
+     "actividad": "Prueba de rotura"
+    },
+    {
+     "min": 25,
+     "actividad": "Mirar el video de armado"
+    },
+    {
+     "min": 35,
+     "actividad": "Unir el molde"
+    },
+    {
+     "min": 15,
+     "actividad": "Decidir"
+    }
+   ],
+   "claves": [
+    "Si se corta un hilo, la costura de dos agujas se sostiene mejor que la de máquina.",
+    "La máquina gana en tiempo y en costuras largas.",
+    "Se puede combinar: costura larga a máquina y puntos de fuerza a mano."
+   ],
+   "pasos": [
+    "Anotá tiempo y puntaje de cada posavasos.",
+    "Cortá una puntada de cada uno y tirá.",
+    "Mirá cómo se une el molde.",
+    "Armalo.",
+    "Escribí qué parte del bolso va a cada método."
+   ],
+   "errores": [
+    {
+     "error": "No tenés máquina",
+     "arreglo": "Va todo a mano. Sumá el doble de horas a la unidad 6."
+    }
+   ],
+   "videos": [
+    "mess1",
+    "casera"
+   ],
+   "tarea": "Armá el prototipo del bolso en cartulina.",
+   "tareaMinutos": 90,
+   "listo": "Tenés una lista de costuras con su método.",
+   "proyecto": null
+  },
+  {
+   "n": 21,
+   "semana": 11,
+   "unidad": 6,
+   "titulo": "Bolso: planificar y cortar",
+   "objetivo": "Organizar una pieza de muchas partes.",
+   "materiales": [
+    "Molde del bolso mensajero unido",
+    "Cuero de 1,6 a 2 mm",
+    "Tiza",
+    "Cartulina"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Repasar el video"
+    },
+    {
+     "min": 20,
+     "actividad": "Medir el molde"
+    },
+    {
+     "min": 15,
+     "actividad": "Lista de piezas"
+    },
+    {
+     "min": 50,
+     "actividad": "Cortar"
+    },
+    {
+     "min": 10,
+     "actividad": "Rotular"
+    }
+   ],
+   "claves": [
+    "La página muestra dos cueros, de unos 1,8 y 2,6 mm, y no indica un espesor: el fino es más manejable a mano.",
+    "El molde se imprime en partes. Medilo armado.",
+    "Calculá la superficie sumando rectángulos y agregá el desperdicio."
+   ],
+   "pasos": [
+    "Hacé la lista de piezas con cantidad.",
+    "Calculá la superficie.",
+    "Ubicá todo antes de cortar.",
+    "Cortá de mayor a menor.",
+    "Rotulá."
+   ],
+   "errores": [
+    {
+     "error": "No alcanza",
+     "arreglo": "Hacé el dorso o el bolsillo de otro color."
+    },
+    {
+     "error": "Una marca quedó en la tapa",
+     "arreglo": "Mové la pieza ahora, no después."
+    }
+   ],
+   "videos": [
+    "mess1",
+    "mess2"
+   ],
+   "tarea": "Terminá los bordes que quedan encerrados.",
+   "tareaMinutos": 90,
+   "listo": "Todas las piezas están cortadas y tildadas.",
+   "proyecto": null
+  },
+  {
+   "n": 22,
+   "semana": 11,
+   "unidad": 6,
+   "titulo": "Bolso: herrajes y correa",
+   "objetivo": "Montar todo lo que va antes de cerrar.",
+   "materiales": [
+    "2 medias argollas y 2 mosquetones de 25 mm",
+    "Hebillas de 25 y de 19 mm",
+    "Remaches de cobre o de doble cabeza",
+    "Piezas de correa"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Mirar el tramo"
+    },
+    {
+     "min": 30,
+     "actividad": "Perforar"
+    },
+    {
+     "min": 40,
+     "actividad": "Colocar"
+    },
+    {
+     "min": 20,
+     "actividad": "Correa"
+    },
+    {
+     "min": 10,
+     "actividad": "Tirón"
+    }
+   ],
+   "claves": [
+    "Las medidas de los herrajes salen de la lista del molde.",
+    "Los remaches de cobre se cortan y se golpean: practicá tres antes.",
+    "Todo lo que carga peso va remachado y cosido."
+   ],
+   "pasos": [
+    "Marcá posiciones con el prototipo.",
+    "Perforá.",
+    "Colocá hebillas y argollas.",
+    "Armá la correa.",
+    "Colgale 5 kg."
+   ],
+   "errores": [
+    {
+     "error": "El remache de cobre queda flojo",
+     "arreglo": "Cortaste muy corto: dejá 2 mm para golpear."
+    },
+    {
+     "error": "La argolla se inclina",
+     "arreglo": "Falta el segundo punto de sujeción."
+    }
+   ],
+   "videos": [
+    "mess2",
+    "remjavi"
+   ],
+   "tarea": "Terminá la correa.",
+   "tareaMinutos": 60,
+   "listo": "Aguanta 5 kg sin moverse.",
+   "proyecto": null
+  },
+  {
+   "n": 23,
+   "semana": 12,
+   "unidad": 6,
+   "titulo": "Bolso: armado",
+   "objetivo": "Dar volumen y dejarlo listo para la costura final.",
+   "materiales": [
+    "Piezas con herrajes",
+    "Cemento de contacto",
+    "Pinzas",
+    "Sacabocados o máquina"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Presentar"
+    },
+    {
+     "min": 35,
+     "actividad": "Pegar"
+    },
+    {
+     "min": 35,
+     "actividad": "Costuras interiores"
+    },
+    {
+     "min": 20,
+     "actividad": "Controlar"
+    },
+    {
+     "min": 10,
+     "actividad": "Anotar"
+    }
+   ],
+   "claves": [
+    "Se cose de adentro hacia afuera: bolsillos, cuerpo y contorno.",
+    "Presentá todo con pinzas antes de pegar.",
+    "Mirá de frente: la tapa y la base tienen que ser paralelas."
+   ],
+   "pasos": [
+    "Cosé los bolsillos.",
+    "Marcá centros.",
+    "Presentá.",
+    "Pegá.",
+    "Controlá con una escuadra."
+   ],
+   "errores": [
+    {
+     "error": "Quedó girado",
+     "arreglo": "Un lado no salió del centro. Despegalo ahora."
+    },
+    {
+     "error": "No entra la máquina",
+     "arreglo": "Ese tramo va a mano."
+    }
+   ],
+   "videos": [
+    "mess2",
+    "doble"
+   ],
+   "tarea": "Cosé la mitad del contorno.",
+   "tareaMinutos": 120,
+   "listo": "Se para derecho sobre la mesa.",
+   "proyecto": null
+  },
+  {
+   "n": 24,
+   "semana": 12,
+   "unidad": 6,
+   "titulo": "Proyecto 4: bolso grande",
+   "objetivo": "Terminar un bolso para usar todos los días.",
+   "materiales": [
+    "Bolso armado",
+    "Hilo",
+    "Lijas y tintura de bordes",
+    "Rúbrica"
+   ],
+   "plan": [
+    {
+     "min": 50,
+     "actividad": "Coser"
+    },
+    {
+     "min": 30,
+     "actividad": "Bordes"
+    },
+    {
+     "min": 15,
+     "actividad": "Cierre de la tapa"
+    },
+    {
+     "min": 10,
+     "actividad": "Cargar"
+    },
+    {
+     "min": 15,
+     "actividad": "Puntuar"
+    }
+   ],
+   "claves": [
+    "Los bordes unidos se lijan juntos hasta que no se ven las capas.",
+    "El cierre se marca con el bolso cargado.",
+    "Lo que cambiarías se escribe hoy, mientras lo tenés fresco."
+   ],
+   "pasos": [
+    "Terminá la costura.",
+    "Emparejá y pulí.",
+    "Colocá el cierre.",
+    "Cargalo y caminá.",
+    "Puntualo."
+   ],
+   "errores": [
+    {
+     "error": "Pesa mucho vacío",
+     "arreglo": "El cuero era grueso: anotalo para la mochila."
+    },
+    {
+     "error": "La correa se corre",
+     "arreglo": "Falta un agujero o un pasador."
+    }
+   ],
+   "videos": [
+    "mess2",
+    "cantos"
+   ],
+   "tarea": "Usalo dos semanas.",
+   "tareaMinutos": 60,
+   "listo": "Lo usás a diario y suma 15 puntos o más.",
+   "proyecto": "P4"
+  },
+  {
+   "n": 25,
+   "semana": 13,
+   "unidad": 7,
+   "titulo": "Mochila: molde y plan",
+   "objetivo": "Preparar el proyecto más grande del curso.",
+   "materiales": [
+    "Molde de mochila en A4",
+    "Cartulina o tela barata",
+    "Cinta",
+    "Tus cosas"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Mirar el video"
+    },
+    {
+     "min": 40,
+     "actividad": "Unir el molde"
+    },
+    {
+     "min": 35,
+     "actividad": "Prototipo"
+    },
+    {
+     "min": 20,
+     "actividad": "Lista de compra"
+    }
+   ],
+   "claves": [
+    "El molde viene en A4 y en una lámina grande para gráfica: si podés, pagá la lámina.",
+    "La página no indica espesor ni herrajes: sacalos del video antes de comprar.",
+    "Un prototipo en tela te muestra cómo cae y dónde tiran las correas."
+   ],
+   "pasos": [
+    "Mirá el video completo y anotá herrajes.",
+    "Uní y medí el molde.",
+    "Armá el prototipo.",
+    "Probátelo con peso.",
+    "Escribí la lista de compra."
+   ],
+   "errores": [
+    {
+     "error": "Te queda alta o baja",
+     "arreglo": "Cambiá el largo de las correas en el prototipo."
+    },
+    {
+     "error": "No sabés qué espesor usar",
+     "arreglo": "De 1,4 a 1,8 mm es una zona segura para una mochila."
+    }
+   ],
+   "videos": [
+    "mochila",
+    "medidas"
+   ],
+   "tarea": "Comprá el cuero con el molde en la mano.",
+   "tareaMinutos": 90,
+   "listo": "Probaste el prototipo con peso en la espalda.",
+   "proyecto": null
+  },
+  {
+   "n": 26,
+   "semana": 13,
+   "unidad": 7,
+   "titulo": "Mochila: corte y correas",
+   "objetivo": "Cortar y resolver las piezas que más trabajan.",
+   "materiales": [
+    "Cuero",
+    "Refuerzo para correas",
+    "Hebillas",
+    "Remaches"
+   ],
+   "plan": [
+    {
+     "min": 15,
+     "actividad": "Ubicar"
+    },
+    {
+     "min": 45,
+     "actividad": "Cortar"
+    },
+    {
+     "min": 30,
+     "actividad": "Armar correas"
+    },
+    {
+     "min": 20,
+     "actividad": "Herrajes"
+    },
+    {
+     "min": 10,
+     "actividad": "Rotular"
+    }
+   ],
+   "claves": [
+    "Las correas llevan refuerzo que no estire por dentro.",
+    "La unión de arriba soporta casi todo el peso: costura en cuadrado con cruz y remaches.",
+    "Las dos correas se cortan juntas, en el mismo sentido."
+   ],
+   "pasos": [
+    "Ubicá y cortá.",
+    "Pegá el refuerzo en las correas.",
+    "Cosé el contorno.",
+    "Colocá las hebillas.",
+    "Medí que las dos sean iguales."
+   ],
+   "errores": [
+    {
+     "error": "Una se estira más",
+     "arreglo": "No tienen el mismo sentido: cortá otra."
+    },
+    {
+     "error": "Molesta en el hombro",
+     "arreglo": "Rebajá y pulí más el borde interior."
+    }
+   ],
+   "videos": [
+    "mochila",
+    "rebajar"
+   ],
+   "tarea": "Terminá las correas.",
+   "tareaMinutos": 120,
+   "listo": "Las dos correas miden lo mismo con 5 kg colgados.",
+   "proyecto": null
+  },
+  {
+   "n": 27,
+   "semana": 14,
+   "unidad": 7,
+   "titulo": "Mochila: cuerpo",
+   "objetivo": "Unir la espalda, el frente y la base.",
+   "materiales": [
+    "Piezas",
+    "Cemento de contacto",
+    "Pinzas",
+    "Sacabocados o máquina"
+   ],
+   "plan": [
+    {
+     "min": 15,
+     "actividad": "Orden de armado"
+    },
+    {
+     "min": 25,
+     "actividad": "Fijar correas a la espalda"
+    },
+    {
+     "min": 30,
+     "actividad": "Pegar"
+    },
+    {
+     "min": 40,
+     "actividad": "Coser"
+    },
+    {
+     "min": 10,
+     "actividad": "Controlar"
+    }
+   ],
+   "claves": [
+    "Las correas se fijan a la espalda antes de cerrar.",
+    "La base se refuerza o se hace doble.",
+    "Terminá cada costura antes de tapar la siguiente."
+   ],
+   "pasos": [
+    "Escribí el orden.",
+    "Fijá las correas.",
+    "Uní la base.",
+    "Cerrá los lados.",
+    "Controlá que las correas queden simétricas."
+   ],
+   "errores": [
+    {
+     "error": "Una correa quedó corrida",
+     "arreglo": "Medí desde el centro, no desde el borde."
+    },
+    {
+     "error": "La base se hunde",
+     "arreglo": "Falta refuerzo rígido."
+    }
+   ],
+   "videos": [
+    "mochila",
+    "mess2"
+   ],
+   "tarea": "Cosé lo que falte del cuerpo.",
+   "tareaMinutos": 120,
+   "listo": "Está cerrada y las correas quedan simétricas.",
+   "proyecto": null
+  },
+  {
+   "n": 28,
+   "semana": 14,
+   "unidad": 7,
+   "titulo": "Proyecto 5: mochila",
+   "objetivo": "Terminar y probar con peso real.",
+   "materiales": [
+    "Mochila armada",
+    "Cierre",
+    "Lijas y tintura de bordes"
+   ],
+   "plan": [
+    {
+     "min": 40,
+     "actividad": "Costuras finales"
+    },
+    {
+     "min": 30,
+     "actividad": "Bordes"
+    },
+    {
+     "min": 20,
+     "actividad": "Cierre"
+    },
+    {
+     "min": 15,
+     "actividad": "Prueba con peso"
+    },
+    {
+     "min": 15,
+     "actividad": "Puntuar"
+    }
+   ],
+   "claves": [
+    "Se prueba con el doble del peso que vas a llevar, colgada y no puesta.",
+    "El cierre enrollado necesita cuero que doble fácil: rebajalo si hace falta.",
+    "La lluvia mancha el vegetal: sellalo."
+   ],
+   "pasos": [
+    "Terminá las costuras.",
+    "Pulí los bordes.",
+    "Colocá el cierre.",
+    "Colgala cargada una hora.",
+    "Puntuala."
+   ],
+   "errores": [
+    {
+     "error": "Se estiró una costura",
+     "arreglo": "Reforzala con un remache."
+    },
+    {
+     "error": "No enrolla",
+     "arreglo": "Rebajá la zona o cortá el refuerzo."
+    }
+   ],
+   "videos": [
+    "mochila",
+    "cantos"
+   ],
+   "tarea": "Usala una semana.",
+   "tareaMinutos": 60,
+   "listo": "Aguanta la prueba y suma 15 puntos o más.",
+   "proyecto": "P5"
+  },
+  {
+   "n": 29,
+   "semana": 15,
+   "unidad": 8,
+   "titulo": "Ficha técnica y costos",
+   "objetivo": "Saber cuánto cuesta de verdad una pieza.",
+   "materiales": [
+    "Tu mejor pieza chica",
+    "Balanza o regla",
+    "Tickets de compra",
+    "Calculadora"
+   ],
+   "plan": [
+    {
+     "min": 30,
+     "actividad": "Mirar los videos"
+    },
+    {
+     "min": 30,
+     "actividad": "Ficha técnica"
+    },
+    {
+     "min": 35,
+     "actividad": "Costos"
+    },
+    {
+     "min": 15,
+     "actividad": "Precio"
+    },
+    {
+     "min": 10,
+     "actividad": "Anotar"
+    }
+   ],
+   "claves": [
+    "El costo tiene cuatro partes: cuero con desperdicio, herrajes e insumos, horas y gastos fijos.",
+    "Tu hora tiene precio aunque sea un hobby.",
+    "Costo no es precio: arriba va la ganancia, y se compara con lo que se vende parecido."
+   ],
+   "pasos": [
+    "Elegí una pieza chica que te salga bien, por ejemplo el tarjetero.",
+    "Escribí piezas, medidas, herrajes y orden.",
+    "Calculá la superficie y sumá el desperdicio.",
+    "Anotá los minutos de cada paso.",
+    "Calculá costo y precio."
+   ],
+   "errores": [
+    {
+     "error": "El precio da altísimo",
+     "arreglo": "Mirá qué paso se lleva más tiempo antes de bajar tu hora."
+    },
+    {
+     "error": "No sabés cuánto desperdicio poner",
+     "arreglo": "Empezá con 25 % y corregilo con tus datos."
+    }
+   ],
+   "videos": [
+    "costos",
+    "precio",
+    "calc"
+   ],
+   "tarea": "Buscá tres precios de piezas parecidas.",
+   "tareaMinutos": 45,
+   "listo": "Podés decir el costo de tu pieza y de dónde sale.",
+   "proyecto": null
+  },
+  {
+   "n": 30,
+   "semana": 15,
+   "unidad": 8,
+   "titulo": "Serie: plantillas y corte",
+   "objetivo": "Preparar cinco piezas a la vez.",
+   "materiales": [
+    "Plantillas de acrílico, cartón duro o MDF",
+    "Cuero para 5 piezas",
+    "Cronómetro"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Hacer plantillas"
+    },
+    {
+     "min": 15,
+     "actividad": "Probar una"
+    },
+    {
+     "min": 50,
+     "actividad": "Cortar las cinco"
+    },
+    {
+     "min": 20,
+     "actividad": "Clasificar"
+    },
+    {
+     "min": 10,
+     "actividad": "Tiempo"
+    }
+   ],
+   "claves": [
+    "Una plantilla rígida con los agujeros marcados vale más que cualquier molde de papel.",
+    "Se hace el mismo paso cinco veces, no una pieza cinco veces.",
+    "Medí con la plantilla, no con la pieza anterior: si copiás la anterior, sumás errores."
+   ],
+   "pasos": [
+    "Hacé las plantillas.",
+    "Cortá una pieza y armala con cinta.",
+    "Corregí.",
+    "Cortá las cinco.",
+    "Juntá las piezas por color y dirección."
+   ],
+   "errores": [
+    {
+     "error": "No son iguales",
+     "arreglo": "La hoja se inclina: cortá en dos pasadas."
+    },
+    {
+     "error": "Una tiene una marca",
+     "arreglo": "Descartala ahora: después es una pieza menos."
+    }
+   ],
+   "videos": [
+    "calc"
+   ],
+   "tarea": "Terminá los bordes interiores de las cinco.",
+   "tareaMinutos": 90,
+   "listo": "Apiladas, las piezas coinciden a 1 mm.",
+   "proyecto": null
+  },
+  {
+   "n": 31,
+   "semana": 16,
+   "unidad": 8,
+   "titulo": "Serie: armado en tanda",
+   "objetivo": "Repetir sin perder calidad.",
+   "materiales": [
+    "Piezas cortadas",
+    "Cemento de contacto",
+    "Kit de costura o máquina",
+    "Cronómetro"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Pegar todas"
+    },
+    {
+     "min": 25,
+     "actividad": "Perforar todas"
+    },
+    {
+     "min": 55,
+     "actividad": "Coser"
+    },
+    {
+     "min": 15,
+     "actividad": "Comparar"
+    }
+   ],
+   "claves": [
+    "La calidad baja en la tercera: hacé una pausa ahí.",
+    "Cortá todos los hilos juntos, al mismo largo.",
+    "La primera es la muestra: las otras se comparan con esa."
+   ],
+   "pasos": [
+    "Pegá las cinco.",
+    "Perforá las cinco.",
+    "Cosé dos.",
+    "Pausa.",
+    "Cosé las otras tres."
+   ],
+   "errores": [
+    {
+     "error": "Cada una sale distinta",
+     "arreglo": "Falta una guía: marcá el margen con la plantilla."
+    },
+    {
+     "error": "Te aburriste y apuraste",
+     "arreglo": "Partí la tanda en dos días."
+    }
+   ],
+   "videos": [
+    "doble"
+   ],
+   "tarea": "Terminá las costuras.",
+   "tareaMinutos": 120,
+   "listo": "No distinguís cuál hiciste primero.",
+   "proyecto": null
+  },
+  {
+   "n": 32,
+   "semana": 16,
+   "unidad": 8,
+   "titulo": "Proyecto 6 y evaluación final",
+   "objetivo": "Cerrar la serie, el portfolio y los tres cursos.",
+   "materiales": [
+    "Las 5 piezas",
+    "Rúbrica",
+    "Tus 6 proyectos",
+    "Celular para fotos"
+   ],
+   "plan": [
+    {
+     "min": 35,
+     "actividad": "Bordes y terminación"
+    },
+    {
+     "min": 20,
+     "actividad": "Control de calidad"
+    },
+    {
+     "min": 20,
+     "actividad": "Costo real"
+    },
+    {
+     "min": 25,
+     "actividad": "Fotos y portfolio"
+    },
+    {
+     "min": 20,
+     "actividad": "Evaluar"
+    }
+   ],
+   "claves": [
+    "Control de calidad es decidir qué no sale a la venta.",
+    "Compará el tiempo real con el que estimaste.",
+    "Si vas a vender, averiguá antes qué te pide el organismo impositivo."
+   ],
+   "pasos": [
+    "Terminá las cinco.",
+    "Ponelas en fila y elegí la peor: esa fija tu nivel.",
+    "Recalculá el costo.",
+    "Sacá fotos con luz natural.",
+    "Puntuá y calculá el promedio de los seis proyectos."
+   ],
+   "errores": [
+    {
+     "error": "Una quedó mal",
+     "arreglo": "No la vendas: regalala o usala de muestra."
+    },
+    {
+     "error": "El costo real duplica al estimado",
+     "arreglo": "Es lo habitual la primera vez. Corregí la ficha."
+    }
+   ],
+   "videos": [
+    "costos",
+    "precio"
+   ],
+   "tarea": "Mostrale la serie a alguien del oficio y pedile críticas.",
+   "tareaMinutos": 60,
+   "listo": "Las cinco pasan el control y la serie suma 15 puntos o más.",
+   "proyecto": "P6"
+  }
+ ],
+ "proyectos": [
+  {
+   "id": "P1",
+   "titulo": "Panel cincelado",
+   "clase": 8,
+   "cuero": "Vaqueta de 2,5 a 3,5 mm",
+   "molde": {
+    "titulo": "Butterfly Leather Carving Pattern",
+    "autor": "MAKESUPPLY",
+    "url": "https://projects.makesupply.co/leather-carving-patterns/9-simple-free-leather-carving-patterns/",
+    "video": "cin1",
+    "cuero": "Curtido vegetal",
+    "nota": "El más fácil de los nueve, según el autor. El video es de técnica, no del dibujo.",
+    "papel": "A4 y carta, en dos tamaños"
+   }
+  },
+  {
+   "id": "P2",
+   "titulo": "Llavero trenzado",
+   "clase": 11,
+   "cuero": "1,2 a 1,5 mm",
+   "molde": null
+  },
+  {
+   "id": "P3",
+   "titulo": "Maletín para materiales",
+   "clase": 16,
+   "cuero": "1,4 a 1,6 mm, firme",
+   "molde": {
+    "titulo": "Slim Envelope Briefcase",
+    "autor": "Dear Antler",
+    "url": "https://www.leathercompass.com/en/p/dear-antler/slim-envelope-briefcase/",
+    "video": "maletin",
+    "cuero": "2 piezas de 40 x 40 cm, de 1,4 a 1,6 mm",
+    "nota": "Mide unos 40 x 30 cm. Broche de 15 mm y dos patas. El PDF está en la descripción del video.",
+    "papel": "A4, 14 hojas"
+   }
+  },
+  {
+   "id": "P4",
+   "titulo": "Bolso grande",
+   "clase": 24,
+   "cuero": "1,6 a 2 mm",
+   "molde": {
+    "titulo": "Leather Messenger Bag Pattern",
+    "autor": "MAKESUPPLY",
+    "url": "https://projects.makesupply.co/templates/free-leather-messenger-bag-pattern/",
+    "video": "mess2",
+    "cuero": "El autor usó cueros de unos 1,8 y 2,6 mm",
+    "nota": "Se imprime en partes y se une. A mano o a máquina.",
+    "papel": "Hay que comprobarlo al bajarlo"
+   }
+  },
+  {
+   "id": "P5",
+   "titulo": "Mochila",
+   "clase": 28,
+   "cuero": "1,4 a 1,8 mm",
+   "molde": {
+    "titulo": "Rolltop Rucksack PDF Pattern",
+    "autor": "Claridge Leather",
+    "url": "https://claridgeleather.com/products/rolltop-rucksack-pdf-pattern",
+    "video": "mochila",
+    "cuero": "La página no lo indica: verificalo en el video",
+    "nota": "Gratis, pero se pide como una compra de $0. Los herrajes salen del video.",
+    "papel": "A4, carta y lámina grande"
+   }
+  },
+  {
+   "id": "P6",
+   "titulo": "Serie de 5 piezas iguales",
+   "clase": 32,
+   "cuero": "El de la pieza que elijas",
+   "molde": null
+  }
+ ],
+ "rubrica": [
+  {
+   "criterio": "Estructura",
+   "niveles": [
+    "Se deforma sola",
+    "Se tuerce con peso",
+    "Firme, con detalles",
+    "Firme, derecha y simétrica"
+   ]
+  },
+  {
+   "criterio": "Costura",
+   "niveles": [
+    "Floja o con saltos",
+    "Pareja solo adelante",
+    "Pareja, con algún detalle",
+    "Pareja en las dos caras y en todo el largo"
+   ]
+  },
+  {
+   "criterio": "Terminación",
+   "niveles": [
+    "Bordes sin terminar",
+    "Bordes lijados, con pelusa",
+    "Prolija, con algún detalle",
+    "Bordes, color y puntas impecables"
+   ]
+  },
+  {
+   "criterio": "Técnica nueva",
+   "niveles": [
+    "No funciona",
+    "Se nota el error a simple vista",
+    "Prolija, con detalles",
+    "Prolija y repetible"
+   ]
+  },
+  {
+   "criterio": "Uso y repetición",
+   "niveles": [
+    "No se puede usar",
+    "Funciona forzando",
+    "Funciona bien",
+    "Funciona, resiste y podrías repetirla igual"
+   ]
+  }
+ ],
+ "kit": [
+  {
+   "item": "Kits de los cursos 1 y 2",
+   "etapa": 1,
+   "estado": "lo tengo",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Cuchilla giratoria",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": "Es la herramienta que más importa en la unidad 1. No compres la más barata."
+  },
+  {
+   "item": "Cinceles básicos: biselador, sombreador, fondo y modelador",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": "Con cuatro alcanza para todo el curso."
+  },
+  {
+   "item": "Vaqueta de 2,5 a 3,5 mm, 30 x 60 cm",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": "Sin terminación."
+  },
+  {
+   "item": "Papel vegetal y punta sin filo",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Pasta de antigüedad o tintura diluida",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Cuero de 1,2 a 1,5 mm para tientos",
+   "etapa": 2,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": "Parejo y sin zonas blandas."
+  },
+  {
+   "item": "Cordones de colores",
+   "etapa": 2,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Refuerzos: salpa, cartón, espuma y entretela",
+   "etapa": 2,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "2 piezas firmes de 40 x 40 cm, de 1,4 a 1,6 mm",
+   "etapa": 2,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Broche de 15 mm y dos patas para maletín",
+   "etapa": 2,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Acceso a una máquina para cuero",
+   "etapa": 3,
+   "estado": "buscar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": "Prestada, de un taller o por hora. No la compres para este curso."
+  },
+  {
+   "item": "Agujas para cuero e hilo de poliéster o nylon",
+   "etapa": 3,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Cuero para el bolso grande",
+   "etapa": 3,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": "Calculá la superficie con el molde armado."
+  },
+  {
+   "item": "Herrajes del bolso: 2 medias argollas y 2 mosquetones de 25 mm, hebillas de 25 y 19 mm, remaches",
+   "etapa": 3,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Cuero y herrajes de la mochila",
+   "etapa": 4,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": "Es el gasto más grande. Comprá recién con el prototipo aprobado."
+  },
+  {
+   "item": "Material para plantillas rígidas",
+   "etapa": 4,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Cuero para 5 piezas chicas",
+   "etapa": 4,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  }
+ ],
+ "seguridad": [
+  "La cuchilla giratoria se trae hacia vos en pasadas cortas; la chifla se aleja. En los dos casos, nunca hay una mano en el camino de la hoja.",
+  "Máquina: dedos a los costados del prensatelas, pelo atado y sin mangas sueltas ni cordones.",
+  "Desenchufá la máquina para cambiar la aguja, enhebrar cerca de ella o limpiarla.",
+  "Anteojos al coser a máquina, al remachar y al golpear cinceles.",
+  "Protección para los oídos en las sesiones largas de golpe, y horario razonable para los vecinos.",
+  "Tinturas, selladores y adhesivos: ventana abierta, guantes y ninguna llama cerca.",
+  "Los trapos con tintura o aceite se secan extendidos afuera, nunca hechos un bollo.",
+  "Cuchillas, agujas, herrajes chicos y la máquina enchufada quedan fuera del alcance de los chicos.",
+  "Probá las correas colgadas y con peso antes de ponértelas."
+ ],
+ "quiz": [
+  {
+   "unidad": 1,
+   "preguntas": [
+    {
+     "pregunta": "¿Hasta dónde corta la cuchilla giratoria?",
+     "opciones": [
+      "Un tercio o la mitad del espesor",
+      "Todo el espesor",
+      "Solo raya"
+     ],
+     "correcta": 0,
+     "explicacion": "Más profundo debilita la pieza."
+    },
+    {
+     "pregunta": "¿Qué lado baja el biselador?",
+     "opciones": [
+      "El de adelante",
+      "El que queda atrás",
+      "Los dos"
+     ],
+     "correcta": 1,
+     "explicacion": "Al hundirlo, lo de adelante parece levantado."
+    },
+    {
+     "pregunta": "¿Qué va al final?",
+     "opciones": [
+      "El fondo",
+      "El corte",
+      "El bisel"
+     ],
+     "correcta": 0,
+     "explicacion": "Hunde todo lo que rodea al dibujo."
+    }
+   ]
+  },
+  {
+   "unidad": 2,
+   "preguntas": [
+    {
+     "pregunta": "¿Qué se corta primero?",
+     "opciones": [
+      "Lo de adelante",
+      "Lo de atrás",
+      "El borde"
+     ],
+     "correcta": 0,
+     "explicacion": "Así sabés dónde frenan las otras líneas."
+    },
+    {
+     "pregunta": "¿Para qué sirve sellar antes de la pasta?",
+     "opciones": [
+      "Para que brille",
+      "Para que no tiña todo",
+      "Para pegar"
+     ],
+     "correcta": 1,
+     "explicacion": "La pasta queda solo en los huecos."
+    },
+    {
+     "pregunta": "¿Con qué luz se revisa?",
+     "opciones": [
+      "De frente",
+      "De costado",
+      "A oscuras"
+     ],
+     "correcta": 1,
+     "explicacion": "De costado se ven los escalones."
+    }
+   ]
+  },
+  {
+   "unidad": 3,
+   "preguntas": [
+    {
+     "pregunta": "¿Qué define una trenza pareja?",
+     "opciones": [
+      "El color",
+      "El ancho de los tientos",
+      "El largo"
+     ],
+     "correcta": 1,
+     "explicacion": "El corte es la mitad del trabajo."
+    },
+    {
+     "pregunta": "Tu factor es 1,4 y querés 100 mm. Sin contar las puntas, ¿cuánto mide cada tiento?",
+     "opciones": [
+      "100 mm",
+      "140 mm",
+      "240 mm"
+     ],
+     "correcta": 1,
+     "explicacion": "100 por 1,4."
+    },
+    {
+     "pregunta": "¿Cuándo se ajusta la trenza?",
+     "opciones": [
+      "En cada cruce",
+      "Al final",
+      "Nunca"
+     ],
+     "correcta": 0,
+     "explicacion": "Al final ya no se mueve."
+    }
+   ]
+  },
+  {
+   "unidad": 4,
+   "preguntas": [
+    {
+     "pregunta": "¿Cómo se corta el refuerzo?",
+     "opciones": [
+      "Igual que la pieza",
+      "8 mm más chico",
+      "Más grande"
+     ],
+     "correcta": 1,
+     "explicacion": "No debe entrar en la costura."
+    },
+    {
+     "pregunta": "¿Dónde no va refuerzo rígido?",
+     "opciones": [
+      "En la base",
+      "En el doblez",
+      "En el frente"
+     ],
+     "correcta": 1,
+     "explicacion": "Se quiebra."
+    },
+    {
+     "pregunta": "¿Cuándo va el broche?",
+     "opciones": [
+      "Antes de cerrar",
+      "Al final",
+      "Da igual"
+     ],
+     "correcta": 0,
+     "explicacion": "Después no entra la herramienta."
+    }
+   ]
+  },
+  {
+   "unidad": 5,
+   "preguntas": [
+    {
+     "pregunta": "¿Dónde queda el nudo de una buena costura?",
+     "opciones": [
+      "Arriba",
+      "En el medio",
+      "Abajo"
+     ],
+     "correcta": 1,
+     "explicacion": "Los dos lados se ven iguales."
+    },
+    {
+     "pregunta": "¿Qué hacés en una esquina?",
+     "opciones": [
+      "Girás con la aguja adentro",
+      "Girás con la aguja afuera",
+      "Cortás"
+     ],
+     "correcta": 0,
+     "explicacion": "La aguja es el eje."
+    },
+    {
+     "pregunta": "¿Qué pasa con una puntada muy corta?",
+     "opciones": [
+      "Es más fuerte",
+      "Corta el cuero",
+      "Nada"
+     ],
+     "correcta": 1,
+     "explicacion": "Queda perforado como una estampilla."
+    }
+   ]
+  },
+  {
+   "unidad": 6,
+   "preguntas": [
+    {
+     "pregunta": "¿En qué orden se cose?",
+     "opciones": [
+      "De afuera hacia adentro",
+      "De adentro hacia afuera",
+      "Al azar"
+     ],
+     "correcta": 1,
+     "explicacion": "Lo de adentro después no se alcanza."
+    },
+    {
+     "pregunta": "¿Cómo va lo que carga peso?",
+     "opciones": [
+      "Pegado",
+      "Remachado y cosido",
+      "Con un punto"
+     ],
+     "correcta": 1,
+     "explicacion": "Dos sistemas valen más que uno."
+    },
+    {
+     "pregunta": "¿Desde dónde medís la simetría?",
+     "opciones": [
+      "Desde el borde",
+      "Desde el centro",
+      "A ojo"
+     ],
+     "correcta": 1,
+     "explicacion": "El borde puede estar torcido."
+    }
+   ]
+  },
+  {
+   "unidad": 7,
+   "preguntas": [
+    {
+     "pregunta": "¿Cuándo se fijan las correas?",
+     "opciones": [
+      "Antes de cerrar la espalda",
+      "Al final",
+      "Después de los bordes"
+     ],
+     "correcta": 0,
+     "explicacion": "Después no llegás por adentro."
+    },
+    {
+     "pregunta": "¿Cómo se prueba la mochila?",
+     "opciones": [
+      "Vacía",
+      "Colgada con el doble del peso",
+      "Con un libro"
+     ],
+     "correcta": 1,
+     "explicacion": "Si algo falla, que sea en casa."
+    },
+    {
+     "pregunta": "¿Dónde trabaja más la correa?",
+     "opciones": [
+      "Abajo",
+      "Arriba",
+      "En el medio"
+     ],
+     "correcta": 1,
+     "explicacion": "Por eso lleva costura en cruz y remaches."
+    }
+   ]
+  },
+  {
+   "unidad": 8,
+   "preguntas": [
+    {
+     "pregunta": "Materiales $10, dos horas a $5 y fijos $2. ¿Cuál es el costo?",
+     "opciones": [
+      "$12",
+      "$17",
+      "$22"
+     ],
+     "correcta": 2,
+     "explicacion": "10 más 10 más 2."
+    },
+    {
+     "pregunta": "¿Cómo se trabaja una serie?",
+     "opciones": [
+      "Una pieza entera por vez",
+      "El mismo paso en todas",
+      "Como salga"
+     ],
+     "correcta": 1,
+     "explicacion": "Es más rápido y más parejo."
+    },
+    {
+     "pregunta": "¿Contra qué se mide cada pieza?",
+     "opciones": [
+      "La anterior",
+      "La plantilla",
+      "La memoria"
+     ],
+     "correcta": 1,
+     "explicacion": "Copiar la anterior suma errores."
+    }
+   ]
+  }
+ ],
+ "glosario": [
+  {
+   "termino": "Biselar",
+   "definicion": "Hundir un lado del corte para dar relieve."
+  },
+  {
+   "termino": "Cincelado",
+   "definicion": "Relieve hecho con cortes y golpes sobre cuero húmedo."
+  },
+  {
+   "termino": "Costo fijo",
+   "definicion": "Gasto que existe aunque no produzcas."
+  },
+  {
+   "termino": "Cuchilla giratoria",
+   "definicion": "Hoja con vástago que gira para cortar curvas."
+  },
+  {
+   "termino": "Desperdicio",
+   "definicion": "Cuero que se compra y no se usa."
+  },
+  {
+   "termino": "Factor de trenza",
+   "definicion": "Tiento usado dividido trenza obtenida."
+  },
+  {
+   "termino": "Ficha técnica",
+   "definicion": "Hoja con piezas, medidas, materiales y orden."
+  },
+  {
+   "termino": "Modelador",
+   "definicion": "Punta sin filo para redondear y levantar."
+  },
+  {
+   "termino": "Pasta de antigüedad",
+   "definicion": "Color que se deposita en los huecos."
+  },
+  {
+   "termino": "Refuerzo",
+   "definicion": "Material interno que da firmeza."
+  },
+  {
+   "termino": "Salpa",
+   "definicion": "Plancha de fibras de cuero prensadas."
+  },
+  {
+   "termino": "Tiento",
+   "definicion": "Tira fina de cuero."
+  },
+  {
+   "termino": "Triple arrastre",
+   "definicion": "Máquina que mueve el cuero desde arriba, desde abajo y con la aguja."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "hilo",
+   "nombre": "Largo de hilo",
+   "campos": [
+    "costura_mm"
+   ],
+   "formula": "costura_mm * 5 + 200",
+   "unidad": "mm",
+   "nota": "Costura a mano. Si supera 1500, sugerir dos tramos."
+  },
+  {
+   "id": "trenza",
+   "nombre": "Largo de tiento",
+   "campos": [
+    "largo_mm",
+    "factor",
+    "puntas"
+   ],
+   "formula": "largo_mm * factor + 100 * puntas",
+   "unidad": "mm",
+   "nota": "El factor lo mide el alumno en la clase 10. No proponer un valor por defecto."
+  },
+  {
+   "id": "superficie",
+   "nombre": "Cuero a comprar",
+   "campos": [
+    "superficie_dm2",
+    "desperdicio_pct"
+   ],
+   "formula": "superficie_dm2 * (1 + desperdicio_pct / 100)",
+   "unidad": "dm²",
+   "nota": "Un rectángulo de 100 x 100 mm es 1 dm². Mostrar también en m²: dividir por 100."
+  },
+  {
+   "id": "costo",
+   "nombre": "Costo de una pieza",
+   "campos": [
+    "cuero",
+    "insumos",
+    "horas",
+    "valor_hora",
+    "fijos"
+   ],
+   "formula": "cuero + insumos + horas * valor_hora + fijos",
+   "unidad": "$",
+   "nota": "El cuero ya incluye el desperdicio."
+  },
+  {
+   "id": "precio",
+   "nombre": "Precio",
+   "campos": [
+    "costo",
+    "margen_pct"
+   ],
+   "formula": "costo / (1 - margen_pct / 100)",
+   "unidad": "$",
+   "nota": "Margen sobre el precio de venta. Rechazar 100 o más. Comparar con el mercado."
+  }
+ ],
+ "videos": {
+  "remjavi": {
+   "id": "z20xpNRCAZ4",
+   "titulo": "Remaches para cuero",
+   "canal": "losconsejosdejavi",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=z20xpNRCAZ4",
+   "nota": ""
+  },
+  "sellar": {
+   "id": "O5A6PhFWD_8",
+   "titulo": "Cómo sellar el tinte para cuero",
+   "canal": "losconsejosdejavi",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=O5A6PhFWD_8",
+   "nota": ""
+  },
+  "cantos": {
+   "id": "tAT2Kyq7BkI",
+   "titulo": "Qué pinturas o tintes van en los bordes",
+   "canal": "Curtidos Cabezas Tutoriales",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=tAT2Kyq7BkI",
+   "nota": ""
+  },
+  "rebajar": {
+   "id": "0K09l95WK4g",
+   "titulo": "Tres formas de rebajar: chifla, chaveta o cúter",
+   "canal": "Curtidos Cabezas Tutoriales",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=0K09l95WK4g",
+   "nota": ""
+  },
+  "medidas": {
+   "id": "qCuBx1qS9XQ",
+   "titulo": "Hacer mi propio bolso, paso 1: medidas",
+   "canal": "Patricia Campelo",
+   "duracion": "6:51",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=qCuBx1qS9XQ",
+   "nota": ""
+  },
+  "pegar": {
+   "id": "R0U45zQLEdc",
+   "titulo": "7 técnicas para aplicar pegamento en cuero",
+   "canal": "Patricia Campelo",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=R0U45zQLEdc",
+   "nota": ""
+  },
+  "doble": {
+   "id": "dPLxjJNOM74",
+   "titulo": "Unir dos piezas con costura doble a mano",
+   "canal": "Tutoriales de cuero",
+   "duracion": "9:27",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=dPLxjJNOM74",
+   "nota": ""
+  },
+  "cin1": {
+   "id": "qu6XL772dUc",
+   "titulo": "A golpe de cincel 1: cuchilla giratoria y biselador",
+   "canal": "Entre cueros",
+   "duracion": "14:44",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=qu6XL772dUc",
+   "nota": ""
+  },
+  "cin2": {
+   "id": "clFzz_g2KB8",
+   "titulo": "A golpe de cincel 2: levantapétalos y sombreador",
+   "canal": "Entre cueros",
+   "duracion": "20:08",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=clFzz_g2KB8",
+   "nota": ""
+  },
+  "cin3": {
+   "id": "bGttwKgE_Zk",
+   "titulo": "A golpe de cincel 3: centro de flor y thumbprint",
+   "canal": "Entre cueros",
+   "duracion": "13:29",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=bGttwKgE_Zk",
+   "nota": ""
+  },
+  "cuchilla": {
+   "id": "9d4xtzI6E34",
+   "titulo": "Cómo usar la cuchilla giratoria",
+   "canal": "Centro del Cuero JOMAN",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=9d4xtzI6E34",
+   "nota": ""
+  },
+  "volumen": {
+   "id": "DVADpqZLkro",
+   "titulo": "Tallar cuero y dar volumen con herramientas chinas",
+   "canal": "Detalles Creativos en Cuero",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=DVADpqZLkro",
+   "nota": ""
+  },
+  "tr1": {
+   "id": "-nqJR-vsFsQ",
+   "titulo": "Trenzado, clase 1: presentación",
+   "canal": "Patricia Campelo",
+   "duracion": "4:10",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=-nqJR-vsFsQ",
+   "nota": ""
+  },
+  "tr2": {
+   "id": "vg8jj5-A1eA",
+   "titulo": "Trenzado, clase 2: materiales",
+   "canal": "Patricia Campelo",
+   "duracion": "8:18",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=vg8jj5-A1eA",
+   "nota": ""
+  },
+  "tr3": {
+   "id": "3Ak12obY0DM",
+   "titulo": "Trenzado, clase 3: una sola tira",
+   "canal": "Patricia Campelo",
+   "duracion": "7:33",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=3Ak12obY0DM",
+   "nota": ""
+  },
+  "tr4": {
+   "id": "Lp1A35hMVuE",
+   "titulo": "Trenzado, clase 4: tres tientos, cerrada",
+   "canal": "Patricia Campelo",
+   "duracion": "5:07",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=Lp1A35hMVuE",
+   "nota": ""
+  },
+  "tr5": {
+   "id": "7muVBhHfD2k",
+   "titulo": "Trenzado, clase 5: cinco tientos, cerrada",
+   "canal": "Patricia Campelo",
+   "duracion": "4:38",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=7muVBhHfD2k",
+   "nota": ""
+  },
+  "tr10": {
+   "id": "amdWknPNp_w",
+   "titulo": "Trenzado, clase 10: redonda de cuatro",
+   "canal": "Patricia Campelo",
+   "duracion": "5:22",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=amdWknPNp_w",
+   "nota": ""
+  },
+  "tr17": {
+   "id": "CKkzJWdTSJE",
+   "titulo": "Trenzado, clase 17: terminar la punta",
+   "canal": "Patricia Campelo",
+   "duracion": "2:43",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=CKkzJWdTSJE",
+   "nota": ""
+  },
+  "trayl": {
+   "id": "fM9dek5RdX0",
+   "titulo": "Pulsera redonda de cuatro tientos",
+   "canal": "ayllonartesano",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=fM9dek5RdX0",
+   "nota": ""
+  },
+  "trart": {
+   "id": "lMPSuY_Ecqg",
+   "titulo": "Trucos para trenzar: redonda de 4 y de 10",
+   "canal": "Artcuero",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=lMPSuY_Ecqg",
+   "nota": ""
+  },
+  "refuerzos": {
+   "id": "WYX44S7Ti0w",
+   "titulo": "Los 7 refuerzos para darle cuerpo a un bolso",
+   "canal": "Patricia Campelo",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=WYX44S7Ti0w",
+   "nota": ""
+  },
+  "maletin": {
+   "id": "Gh47h129MOU",
+   "titulo": "Maletín sobre, delgado (molde gratis)",
+   "canal": "Dear Antler",
+   "duracion": null,
+   "idioma": "en",
+   "url": "https://www.youtube.com/watch?v=Gh47h129MOU",
+   "nota": "El PDF está en la descripción del video."
+  },
+  "tension": {
+   "id": "1mmtufxsfk4",
+   "titulo": "Cómo ajustar la tensión de la máquina recta",
+   "canal": "Amigos de la Costura",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=1mmtufxsfk4",
+   "nota": ""
+  },
+  "casera": {
+   "id": "IbrBhMasKDE",
+   "titulo": "Cómo coser cuero en máquina casera",
+   "canal": "Escuela Virtual de Marroquinería Pauline Caro",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=IbrBhMasKDE",
+   "nota": ""
+  },
+  "mess1": {
+   "id": "Ddr0bjce2HM",
+   "titulo": "Bolso mensajero: armar el PDF y herramientas",
+   "canal": "MAKESUPPLY",
+   "duracion": null,
+   "idioma": "en",
+   "url": "https://www.youtube.com/watch?v=Ddr0bjce2HM",
+   "nota": ""
+  },
+  "mess2": {
+   "id": "fuAH_r8IWvY",
+   "titulo": "Bolso mensajero: construcción (molde gratis)",
+   "canal": "MAKESUPPLY",
+   "duracion": null,
+   "idioma": "en",
+   "url": "https://www.youtube.com/watch?v=fuAH_r8IWvY",
+   "nota": ""
+  },
+  "mochila": {
+   "id": "ChNcpZmAK9s",
+   "titulo": "Mochila enrollable (molde gratis)",
+   "canal": "Claridge Leather",
+   "duracion": null,
+   "idioma": "en",
+   "url": "https://www.youtube.com/watch?v=ChNcpZmAK9s",
+   "nota": ""
+  },
+  "costos": {
+   "id": "UxoL9JsxNqQ",
+   "titulo": "Cómo sacar costos de cuero y telas",
+   "canal": "Patricia Campelo",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=UxoL9JsxNqQ",
+   "nota": ""
+  },
+  "precio": {
+   "id": "6XBgzXEL_sw",
+   "titulo": "Cómo poner precio a tus productos artesanales",
+   "canal": "Ojo de Gato Creativo",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=6XBgzXEL_sw",
+   "nota": ""
+  },
+  "calc": {
+   "id": "s2VonVhSD28",
+   "titulo": "Calculadora de costos de carteras y bolsos",
+   "canal": "Mil Moldes",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=s2VonVhSD28",
+   "nota": ""
+  }
+ },
+ "paginas": [
+  {
+   "titulo": "Curso completo de trenzado artesanal",
+   "sitio": "Patricia Campelo (Argentina)",
+   "url": "https://www.youtube.com/playlist?list=PL0Zoo8EVRITqwPhvZz5ML8VoT4VtOj07z",
+   "para": "Columna de la unidad 3. La lista tiene dos videos ajenos: salteá los que no son de trenzado."
+  },
+  {
+   "titulo": "Trenzados con cuero",
+   "sitio": "Folklore del Norte",
+   "url": "https://www.folkloredelnorte.com.ar/trenzas.htm",
+   "para": "Trenzas criollas con dibujos."
+  },
+  {
+   "titulo": "Nueve diseños para cincelar",
+   "sitio": "MAKESUPPLY",
+   "url": "https://projects.makesupply.co/leather-carving-patterns/9-simple-free-leather-carving-patterns/",
+   "para": "Más dibujos para después del panel."
+  },
+  {
+   "titulo": "Cuánto cobrar por un producto de cuero",
+   "sitio": "TL San Martín",
+   "url": "https://tlsanmartin.com/leather-doctor/cuanto-cobrar-producto-cuero-artesanal/",
+   "para": "Otra forma de calcular el precio."
+  },
+  {
+   "titulo": "Calculadora de precio en cuero",
+   "sitio": "Fayondi",
+   "url": "https://fayondi.com/calculadora-precio-cuero",
+   "para": "Qué costos se suelen olvidar."
+  },
+  {
+   "titulo": "Maletines gratis",
+   "sitio": "Leather Compass",
+   "url": "https://www.leathercompass.com/en/c/briefcases/",
+   "para": "Modelos con fuelle, más difíciles."
+  },
+  {
+   "titulo": "Mochilas gratis",
+   "sitio": "Leather Compass",
+   "url": "https://www.leathercompass.com/en/c/backpacks/",
+   "para": "Otros modelos con video."
+  }
+ ]
+}

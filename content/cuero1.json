@@ -1,0 +1,2572 @@
+{
+ "titulo": "Marroquinería inicial",
+ "subtitulo": "Curso de cuero hecho a mano, en 12 semanas",
+ "datos": {
+  "semanas": 12,
+  "clases": 24,
+  "horasClase": 48,
+  "horasPractica": 16.8,
+  "proyectos": 7,
+  "costoCurso": 0,
+  "fechaPrecios": "2026-12-30"
+ },
+ "aprobacion": "Cada proyecto se puntúa sobre 20 y se aprueba con 12. Se aprueba el curso con los 7 proyectos hechos y un promedio de 12 o más.",
+ "unidades": [
+  {
+   "n": 1,
+   "titulo": "El cuero y el corte",
+   "semanas": "1 y 2",
+   "resultado": "Cortás recto y perforás en línea."
+  },
+  {
+   "n": 2,
+   "titulo": "Coser, pegar y terminar",
+   "semanas": "3 y 4",
+   "resultado": "Terminás un llavero prolijo."
+  },
+  {
+   "n": 3,
+   "titulo": "Tu primer molde",
+   "semanas": "5 y 6",
+   "resultado": "Usás un molde real y hacés un tarjetero."
+  },
+  {
+   "n": 4,
+   "titulo": "Estuches y fundas",
+   "semanas": "7 y 8",
+   "resultado": "Hacés un estuche para mazo y una funda de libreta."
+  },
+  {
+   "n": 5,
+   "titulo": "Billetera y cinturón",
+   "semanas": "9 y 10",
+   "resultado": "Hacés las dos piezas clásicas del oficio."
+  },
+  {
+   "n": 6,
+   "titulo": "Tu pieza",
+   "semanas": "11 y 12",
+   "resultado": "Diseñás y construís algo tuyo, por ejemplo para tus shows."
+  }
+ ],
+ "clases": [
+  {
+   "n": 1,
+   "semana": 1,
+   "unidad": 1,
+   "titulo": "Conocer el cuero y armar la mesa",
+   "objetivo": "Distinguir flor y carne, curtido vegetal y al cromo, y elegir qué retazo sirve para cada cosa.",
+   "materiales": [
+    "Retazos",
+    "Regla",
+    "Lápiz",
+    "Un vaso con agua"
+   ],
+   "plan": [
+    {
+     "min": 15,
+     "actividad": "Mirar los dos videos"
+    },
+    {
+     "min": 20,
+     "actividad": "Armar la mesa: luz, base de corte, basurero, ventana cerca"
+    },
+    {
+     "min": 45,
+     "actividad": "Clasificar los retazos y llenar el muestrario del cuadernillo"
+    },
+    {
+     "min": 25,
+     "actividad": "Pruebas de agua, doblez y estiramiento"
+    },
+    {
+     "min": 15,
+     "actividad": "Anotar conclusiones"
+    }
+   ],
+   "claves": [
+    "La flor es el lado liso, el que se ve. La carne es el lado peludo, el de adentro.",
+    "El curtido vegetal es firme, se oscurece con el agua, toma forma y sus bordes se pulen. El curtido al cromo es blando, resiste mejor el agua y sus bordes casi no se pulen.",
+    "Espesores guía: 1 a 1,2 mm para billeteras; 1,5 a 2 mm para estuches y fundas; 3 a 3,5 mm para cinturones.",
+    "Todo cuero estira más para un lado que para el otro. Las piezas largas van en el sentido que menos estira."
+   ],
+   "pasos": [
+    "Separá los retazos en firmes y blandos.",
+    "Medí el espesor: apilá 5 capas, medí y dividí por 5.",
+    "Poné una gota de agua en la flor. Si oscurece enseguida, probablemente sea vegetal o sin terminación.",
+    "Doblá una punta con la flor para afuera y mirá si se marca o se agrieta.",
+    "Estirá cada retazo en las dos direcciones y marcá con una flecha, del lado de la carne, la que menos cede."
+   ],
+   "errores": [
+    {
+     "error": "Elegir por el color",
+     "arreglo": "Elegí primero por firmeza y espesor."
+    },
+    {
+     "error": "Marcar con birome en la flor",
+     "arreglo": "Marcá siempre del lado de la carne; en la flor, con un punzón sin apretar."
+    }
+   ],
+   "videos": [
+    "tc1",
+    "tipos"
+   ],
+   "tarea": "Etiquetá 6 retazos: firme o blando, espesor, curtido probable y para qué lo usarías.",
+   "tareaMinutos": 30,
+   "listo": "Podés explicar con tus palabras por qué un retazo sirve para un estuche y otro no.",
+   "proyecto": null
+  },
+  {
+   "n": 2,
+   "semana": 1,
+   "unidad": 1,
+   "titulo": "Cortar recto",
+   "objetivo": "Cortar tiras rectas, a medida y con el canto vertical.",
+   "materiales": [
+    "Trincheta con hoja nueva",
+    "Regla metálica",
+    "Base de corte",
+    "Retazos firmes",
+    "Lápiz"
+   ],
+   "plan": [
+    {
+     "min": 10,
+     "actividad": "Cambiar o partir la hoja y repasar seguridad"
+    },
+    {
+     "min": 15,
+     "actividad": "Demostración: tres cortes lentos en cartulina"
+    },
+    {
+     "min": 60,
+     "actividad": "Diez tiras de 150 x 40 mm"
+    },
+    {
+     "min": 20,
+     "actividad": "Medir las diez y anotar la diferencia"
+    },
+    {
+     "min": 15,
+     "actividad": "Repetir las dos peores"
+    }
+   ],
+   "claves": [
+    "Una hoja sin filo te obliga a hacer fuerza, y ahí es cuando resbala.",
+    "La regla va apoyada sobre la pieza que te sirve. Si te desviás, arruinás el sobrante.",
+    "En cuero fino, una pasada firme. En cuero grueso, dos o tres livianas por el mismo surco.",
+    "La mano que sostiene la regla va detrás del filo, con los dedos lejos del borde."
+   ],
+   "pasos": [
+    "Marcá la tira del lado de la carne.",
+    "Apoyá la regla y apretala con la mano abierta.",
+    "Poné la hoja vertical contra la regla.",
+    "Tirá hacia vos con todo el brazo, corriendo el cuerpo a un costado de la línea.",
+    "Sin levantar la regla, comprobá si cortó. Si no, repetí la pasada."
+   ],
+   "errores": [
+    {
+     "error": "Canto inclinado",
+     "arreglo": "Estás volcando la mano: mirá la hoja de frente y ponela a 90 grados."
+    },
+    {
+     "error": "El cuero se frunce",
+     "arreglo": "La hoja no tiene filo o el cuero es muy blando: hoja nueva y pasadas más livianas."
+    },
+    {
+     "error": "La regla se corre",
+     "arreglo": "Pegale una tira de lija fina abajo."
+    }
+   ],
+   "videos": [
+    "tc1"
+   ],
+   "tarea": "Cortá 10 tiras más de 150 x 40 mm. Guardá 6: las usás en las clases 4 a 8.",
+   "tareaMinutos": 40,
+   "listo": "Ocho de diez tiras miden 40 mm con 1 mm de tolerancia de punta a punta.",
+   "proyecto": null
+  },
+  {
+   "n": 3,
+   "semana": 2,
+   "unidad": 1,
+   "titulo": "Curvas, esquinas y primer molde",
+   "objetivo": "Pasar un molde al cuero y cortar esquinas redondeadas y curvas parejas.",
+   "materiales": [
+    "Cartulina",
+    "Trincheta",
+    "Moneda",
+    "Regla",
+    "Retazos firmes",
+    "Lija 220"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Hacer moldes en cartulina: rectángulo, esquina redondeada y media luna"
+    },
+    {
+     "min": 20,
+     "actividad": "Practicar curvas en cartulina"
+    },
+    {
+     "min": 55,
+     "actividad": "Cortar cada forma tres veces en cuero"
+    },
+    {
+     "min": 15,
+     "actividad": "Emparejar curvas con lija"
+    },
+    {
+     "min": 10,
+     "actividad": "Comparar con el molde"
+    }
+   ],
+   "claves": [
+    "El molde se corta tan prolijo como el cuero: cualquier error se copia.",
+    "Las rectas se cortan primero y las esquinas al final.",
+    "En una curva se gira la pieza, no la muñeca.",
+    "Una esquina de 5 a 8 mm de radio dura más que una en punta, que se despega y se gasta."
+   ],
+   "pasos": [
+    "Dibujá el molde con regla y redondeá con una moneda.",
+    "Recortalo y comprobá las medidas.",
+    "Apoyalo sobre la carne y marcá el contorno.",
+    "Cortá las rectas y dejá las esquinas en punta.",
+    "Cortá cada esquina con varios cortecitos, sacando la punta de a poco.",
+    "Emparejá con lija 220 apoyada en un taco."
+   ],
+   "errores": [
+    {
+     "error": "Curva con dientes",
+     "arreglo": "Hacé más cortes, más chicos, y terminá con lija."
+    },
+    {
+     "error": "La pieza sale más grande que el molde",
+     "arreglo": "Estás cortando por fuera del trazo: cortá justo por el medio."
+    }
+   ],
+   "videos": [
+    "tc5"
+   ],
+   "tarea": "Hacé un posavasos: un cuadrado de 90 x 90 mm con las cuatro esquinas iguales.",
+   "tareaMinutos": 30,
+   "listo": "Las cuatro esquinas coinciden cuando las comparás con el mismo molde.",
+   "proyecto": null
+  },
+  {
+   "n": 4,
+   "semana": 2,
+   "unidad": 1,
+   "titulo": "Perforar en línea",
+   "objetivo": "Marcar la línea de costura y perforar agujeros derechos y a la misma distancia.",
+   "materiales": [
+    "Sacabocados de 4 mm",
+    "Martillo y taquito de madera dura",
+    "Base firme",
+    "Regla",
+    "6 tiras de la clase 2",
+    "Anteojos"
+   ],
+   "plan": [
+    {
+     "min": 15,
+     "actividad": "Mirar los videos"
+    },
+    {
+     "min": 15,
+     "actividad": "Preparar el puesto de golpe, sobre la pata de la mesa"
+    },
+    {
+     "min": 20,
+     "actividad": "Prueba: una sola marca con 2, 4 y 6 dientes"
+    },
+    {
+     "min": 50,
+     "actividad": "Perforar 4 tiras simples y 2 dobles"
+    },
+    {
+     "min": 20,
+     "actividad": "Mirar la cara de atrás y corregir"
+    }
+   ],
+   "claves": [
+    "La línea va a 4 mm del borde. Entre 3 y 5 mm es lo normal.",
+    "Para seguir la línea, poné el primer diente dentro del último agujero que hiciste.",
+    "La herramienta va vertical. Si se inclina, atrás los agujeros salen torcidos.",
+    "Nunca metal contra metal: poné un taquito de madera entre el martillo y el sacabocados."
+   ],
+   "pasos": [
+    "Marcá una línea finita a 4 mm del borde.",
+    "Apoyá los dientes sobre la línea sin golpear y mirá que estén derechos.",
+    "Dá un golpe seco, o dos. Sacá la herramienta tirando derecho para arriba.",
+    "Corré la herramienta con un diente dentro del último agujero y seguí.",
+    "En las curvas y al llegar a una esquina, usá el de 2 dientes.",
+    "Dá vuelta la pieza y mirá si todos pasaron."
+   ],
+   "errores": [
+    {
+     "error": "Agujeros torcidos atrás",
+     "arreglo": "Mirá la herramienta de frente y de costado antes de golpear."
+    },
+    {
+     "error": "Se traba al salir",
+     "arreglo": "Frotá los dientes con una vela y tirá derecho."
+    },
+    {
+     "error": "La última distancia no da",
+     "arreglo": "Ajustá uno o dos agujeros antes de llegar, con el de 1 o 2 dientes."
+    }
+   ],
+   "videos": [
+    "tenedor",
+    "agujerear"
+   ],
+   "tarea": "Perforá dos tiras dobles, unidas con broches, de 120 mm de costura.",
+   "tareaMinutos": 30,
+   "listo": "Visto de atrás, ningún agujero se sale más de 1 mm de la línea.",
+   "proyecto": null
+  },
+  {
+   "n": 5,
+   "semana": 3,
+   "unidad": 2,
+   "titulo": "Costura a dos agujas",
+   "objetivo": "Coser a dos agujas repitiendo siempre el mismo orden.",
+   "materiales": [
+    "2 agujas de punta roma",
+    "Hilo encerado",
+    "Tiras dobles perforadas",
+    "Tijera"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Mirar los videos con el hilo en la mano, pausando"
+    },
+    {
+     "min": 10,
+     "actividad": "Cortar y enhebrar"
+    },
+    {
+     "min": 60,
+     "actividad": "Coser dos tiras"
+    },
+    {
+     "min": 15,
+     "actividad": "Deshacer y repetir los tramos feos"
+    },
+    {
+     "min": 10,
+     "actividad": "Fotos de adelante y de atrás"
+    }
+   ],
+   "claves": [
+    "Un solo hilo con una aguja en cada punta. Las dos pasan por todos los agujeros.",
+    "Largo de hilo: 5 veces la costura más 20 cm. Si da más de 1,5 m, hacelo en dos tramos.",
+    "Siempre entra primero la misma aguja y siempre desde el mismo lado. Ese orden hace la costura pareja.",
+    "Si pinchás el hilo que ya pasó, no podés ajustar la puntada: apartalo antes de meter la segunda aguja."
+   ],
+   "pasos": [
+    "Enhebrá una aguja en cada punta y trabá el hilo pinchándolo a 3 cm del extremo.",
+    "Pasá una aguja por el primer agujero y emparejá las dos mitades.",
+    "Pasá la aguja de atrás hacia adelante por el agujero siguiente.",
+    "Apartá ese hilo y pasá la otra aguja por el mismo agujero, en sentido contrario.",
+    "Tirá de los dos hilos a la vez, con la misma fuerza.",
+    "Repetí el mismo orden hasta el final."
+   ],
+   "errores": [
+    {
+     "error": "Puntadas de atrás desparejas",
+     "arreglo": "Cambiaste el orden de las agujas en algún momento: marcá una con cinta."
+    },
+    {
+     "error": "El hilo no corre",
+     "arreglo": "Lo pinchaste: retrocedé esa puntada."
+    },
+    {
+     "error": "El cuero se frunce",
+     "arreglo": "Tirás demasiado: la puntada apoya, no estrangula."
+    }
+   ],
+   "videos": [
+    "tc2",
+    "dosagujas",
+    "guarni"
+   ],
+   "tarea": "Cosé 30 cm de costura recta, en dos o tres tiras.",
+   "tareaMinutos": 45,
+   "listo": "Veinte puntadas seguidas iguales del lado de adelante.",
+   "proyecto": null
+  },
+  {
+   "n": 6,
+   "semana": 3,
+   "unidad": 2,
+   "titulo": "Costura pareja, esquinas y remate",
+   "objetivo": "Lograr una costura pareja de los dos lados, doblar esquinas y rematar sin nudo.",
+   "materiales": [
+    "Agujas e hilo",
+    "Dos cuadrados de 80 x 80 mm perforados en tres lados",
+    "Encendedor, si el hilo es de poliéster"
+   ],
+   "plan": [
+    {
+     "min": 35,
+     "actividad": "Video: costura en vivo, cosiendo a la par"
+    },
+    {
+     "min": 55,
+     "actividad": "Coser el cuadrado en U"
+    },
+    {
+     "min": 15,
+     "actividad": "Rematar y sellar"
+    },
+    {
+     "min": 15,
+     "actividad": "Comparar con tu primera tira"
+    }
+   ],
+   "claves": [
+    "El remate se hace volviendo 2 o 3 puntadas para atrás: no lleva nudo.",
+    "En la esquina, el mismo agujero sirve para los dos lados. Ajustá bien ahí.",
+    "Para empezar firme, arrancá en el tercer agujero, volvé al primero y seguí: el comienzo queda doble.",
+    "Solo el poliéster se sella con calor. El algodón y el lino, con una gota de adhesivo."
+   ],
+   "pasos": [
+    "Uní los cuadrados con broches y alineá los agujeros.",
+    "Empezá en el tercer agujero y cosé hacia atrás hasta el primero.",
+    "Seguí hacia adelante por los tres lados.",
+    "En cada esquina, frená y ajustá.",
+    "Al final, volvé 3 puntadas.",
+    "Cortá dejando 2 mm y sellá apenas, con el adhesivo guardado y lejos."
+   ],
+   "errores": [
+    {
+     "error": "Hueco en la esquina",
+     "arreglo": "Falta un agujero justo en el vértice: agregalo con el de 1 diente."
+    },
+    {
+     "error": "El remate queda gordo",
+     "arreglo": "Volvé solo 2 puntadas y usá hilo más fino."
+    }
+   ],
+   "videos": [
+    "vivo",
+    "tc2"
+   ],
+   "tarea": "Cosé otro cuadrado en U y ponele una moneda adentro: es tu primer bolsillo.",
+   "tareaMinutos": 50,
+   "listo": "Mostrás la costura del lado de atrás sin que te dé vergüenza.",
+   "proyecto": null
+  },
+  {
+   "n": 7,
+   "semana": 4,
+   "unidad": 2,
+   "titulo": "Pegar con cemento de contacto",
+   "objetivo": "Unir dos piezas alineadas antes de perforarlas y coserlas.",
+   "materiales": [
+    "Cemento de contacto",
+    "Espátula o tarjeta vieja",
+    "Lija 120",
+    "Broches",
+    "Retazos",
+    "Ventana abierta"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Mirar los videos"
+    },
+    {
+     "min": 10,
+     "actividad": "Ventilar y sacar todo lo que haga llama o chispa"
+    },
+    {
+     "min": 45,
+     "actividad": "Pegar tres muestras: sin lijar, lijada y alineada con guía"
+    },
+    {
+     "min": 25,
+     "actividad": "Orear, unir y presionar"
+    },
+    {
+     "min": 15,
+     "actividad": "Guardar, limpiar y anotar la hora"
+    }
+   ],
+   "claves": [
+    "Capa fina en las dos caras. Mucho adhesivo pega peor y mancha.",
+    "Se une cuando ya no se pega al dedo: suele tardar de 5 a 15 minutos.",
+    "Agarra al primer contacto. Alineá antes de apoyar.",
+    "El adhesivo solo sostiene: lo que aguanta el uso es la costura. No tires para probarlo hasta el día siguiente."
+   ],
+   "pasos": [
+    "Lijá suave la zona a pegar, solo 6 a 8 mm desde el borde.",
+    "Limpiá el polvo.",
+    "Extendé una capa fina en las dos piezas.",
+    "Esperá a que esté seco al tacto.",
+    "Alineá con un papel en el medio y sacalo de a poco.",
+    "Presioná fuerte con un taco o un rodillo.",
+    "Recién ahí emparejá el borde y perforá."
+   ],
+   "errores": [
+    {
+     "error": "Se despega",
+     "arreglo": "Faltó lijar, esperar o presionar."
+    },
+    {
+     "error": "Quedó torcido",
+     "arreglo": "Usá el truco del papel y empezá por una esquina."
+    },
+    {
+     "error": "Mancha en la flor",
+     "arreglo": "Menos cantidad y cinta de papel para proteger."
+    }
+   ],
+   "videos": [
+    "pegar",
+    "pegar2"
+   ],
+   "tarea": "Al día siguiente, probá cada muestra tirando con la mano y anotá cuál ganó.",
+   "tareaMinutos": 20,
+   "listo": "Dos piezas quedan alineadas con menos de 1 mm de diferencia en todo el borde.",
+   "proyecto": null
+  },
+  {
+   "n": 8,
+   "semana": 4,
+   "unidad": 2,
+   "titulo": "Bordes y proyecto 1: llavero",
+   "objetivo": "Terminar un borde liso y hacer la primera pieza completa.",
+   "materiales": [
+    "Molde de llavero cosido, impreso",
+    "Cuero firme de hasta 2 mm, mejor vaqueta",
+    "Argolla de 26 mm",
+    "Lijas 220 y 400",
+    "Trapo de lona o palito liso",
+    "Agua",
+    "Todo lo de costura"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Mirar los videos"
+    },
+    {
+     "min": 20,
+     "actividad": "Cortar, pegar y perforar"
+    },
+    {
+     "min": 35,
+     "actividad": "Coser"
+    },
+    {
+     "min": 35,
+     "actividad": "Lijar, humedecer y frotar el borde"
+    },
+    {
+     "min": 10,
+     "actividad": "Evaluar con la rúbrica"
+    }
+   ],
+   "claves": [
+    "El orden es: emparejar, lijar 220, lijar 400, humedecer apenas y frotar.",
+    "El agua y el calor de la fricción pegan las fibras. Sirve en curtido vegetal.",
+    "En cuero al cromo no brilla por más que frotes: dejalo lijado y parejo.",
+    "El borde se termina después de coser, cuando las capas ya son una sola."
+   ],
+   "pasos": [
+    "Imprimí el molde al 100 % y comprobá la escala.",
+    "Pasá la versión cosida al cuero y cortala.",
+    "Pasá la argolla y pegá las dos caras, sin llegar a la argolla.",
+    "Emparejá los bordes: ahora son una sola pieza.",
+    "Marcá a 4 mm, perforá y cosé.",
+    "Lijá, humedecé con el dedo y frotá hasta que quede liso."
+   ],
+   "errores": [
+    {
+     "error": "Borde peludo",
+     "arreglo": "Volvé a la lija 400 y usá menos agua."
+    },
+    {
+     "error": "Borde ondulado",
+     "arreglo": "Emparejá con la trincheta y regla antes de lijar."
+    }
+   ],
+   "videos": [
+    "mllav",
+    "tc4",
+    "brunir"
+   ],
+   "tarea": "Terminá el llavero y hacé un segundo, corrigiendo el error más visible del primero.",
+   "tareaMinutos": 60,
+   "listo": "El llavero suma 12 puntos o más sobre 20 en la rúbrica.",
+   "proyecto": "P1"
+  },
+  {
+   "n": 9,
+   "semana": 5,
+   "unidad": 3,
+   "titulo": "Usar un molde real: el tarjetero",
+   "objetivo": "Imprimir, comprobar y pasar un molde probado, y armar el prototipo.",
+   "materiales": [
+    "Molde de tarjetero de 3 bolsillos, impreso",
+    "Cartulina",
+    "Regla",
+    "Dos tarjetas",
+    "Trincheta",
+    "Cinta"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Mirar el video con el molde en la mano"
+    },
+    {
+     "min": 20,
+     "actividad": "Imprimir y comprobar la escala"
+    },
+    {
+     "min": 40,
+     "actividad": "Pegarlo en cartulina y cortar las piezas"
+    },
+    {
+     "min": 30,
+     "actividad": "Armar el prototipo con cinta y probarlo"
+    },
+    {
+     "min": 10,
+     "actividad": "Anotar dudas"
+    }
+   ],
+   "claves": [
+    "Un molde probado ya resolvió las holguras: respetalo la primera vez y cambialo recién en la segunda.",
+    "Imprimí al tamaño real y medí con regla. Un 3 % de diferencia alcanza para que no entre una tarjeta.",
+    "Los agujeros marcados en estos moldes pueden estar a otra distancia que tu sacabocados. Usá el contorno del molde y hacé tus propios agujeros, a 4 mm.",
+    "Antes de cortar cuero, tenés que poder decir en qué orden se arma."
+   ],
+   "pasos": [
+    "Bajá el molde e imprimilo al 100 %.",
+    "Medí el cuadrado de control con regla.",
+    "Pegá la hoja en cartulina y cortá.",
+    "Escribí en cada pieza su nombre y cuántas van.",
+    "Armalo con cinta siguiendo el video.",
+    "Probalo con dos tarjetas por bolsillo."
+   ],
+   "errores": [
+    {
+     "error": "La escala no da",
+     "arreglo": "Reimprimí con \"Tamaño real\", no con \"Ajustar\"."
+    },
+    {
+     "error": "No entendés el orden de armado",
+     "arreglo": "Volvé al video y numerá las piezas a medida que aparecen."
+    }
+   ],
+   "videos": [
+    "mtarj",
+    "tarj1"
+   ],
+   "tarea": "Escribí con tus palabras los pasos de armado, en orden.",
+   "tareaMinutos": 30,
+   "listo": "Las tarjetas entran y salen del prototipo, y podés armarlo sin mirar el video.",
+   "proyecto": null
+  },
+  {
+   "n": 10,
+   "semana": 5,
+   "unidad": 3,
+   "titulo": "Tarjetero: cortar y preparar",
+   "objetivo": "Cortar las piezas y dejarlas listas para armar.",
+   "materiales": [
+    "Cuero de 1 a 1,4 mm",
+    "Molde en cartulina",
+    "Lija 400",
+    "Agua"
+   ],
+   "plan": [
+    {
+     "min": 15,
+     "actividad": "Elegir la zona del cuero"
+    },
+    {
+     "min": 45,
+     "actividad": "Cortar todas las piezas"
+    },
+    {
+     "min": 30,
+     "actividad": "Terminar los bordes que después no se alcanzan"
+    },
+    {
+     "min": 30,
+     "actividad": "Presentar, pegar y prensar"
+    }
+   ],
+   "claves": [
+    "Los bordes de arriba de cada bolsillo se terminan antes de armar: después no llegás.",
+    "Usá la parte más linda del cuero para el frente.",
+    "Pegá solo costados y base, en una franja de 4 mm. Si te pasás, la tarjeta se traba."
+   ],
+   "pasos": [
+    "Marcá las piezas del lado de la carne, en la misma dirección.",
+    "Cortá.",
+    "Lijá y frotá los bordes de arriba de cada bolsillo.",
+    "Presentá sin pegar y probá con tarjetas.",
+    "Pegá en el orden del video.",
+    "Presioná y dejá descansar."
+   ],
+   "errores": [
+    {
+     "error": "Las piezas no coinciden",
+     "arreglo": "Pegá primero y emparejá los costados después, todas juntas."
+    },
+    {
+     "error": "Adhesivo adentro del bolsillo",
+     "arreglo": "Usá cinta de papel como límite."
+    }
+   ],
+   "videos": [
+    "mtarj"
+   ],
+   "tarea": "Cortá una segunda versión en otro retazo, por si la primera sale mal.",
+   "tareaMinutos": 40,
+   "listo": "Las capas están alineadas y los bordes de arriba, terminados.",
+   "proyecto": null
+  },
+  {
+   "n": 11,
+   "semana": 6,
+   "unidad": 3,
+   "titulo": "Tarjetero: coser y terminar",
+   "objetivo": "Coser varias capas y cerrar el proyecto 2.",
+   "materiales": [
+    "Tarjetero pegado",
+    "Kit de costura",
+    "Lijas",
+    "Agua"
+   ],
+   "plan": [
+    {
+     "min": 10,
+     "actividad": "Emparejar los bordes"
+    },
+    {
+     "min": 20,
+     "actividad": "Marcar y perforar"
+    },
+    {
+     "min": 50,
+     "actividad": "Coser"
+    },
+    {
+     "min": 30,
+     "actividad": "Bordes"
+    },
+    {
+     "min": 10,
+     "actividad": "Rúbrica y fotos"
+    }
+   ],
+   "claves": [
+    "Donde empieza cada bolsillo hay un escalón: corré los agujeros para que ninguno caiga justo sobre ese borde.",
+    "En los extremos, doble puntada: ahí tira la tarjeta.",
+    "Varias capas piden más golpe. Revisá que haya pasado en todas."
+   ],
+   "pasos": [
+    "Emparejá las capas juntas.",
+    "Marcá la línea a 4 mm del borde.",
+    "Apoyá el sacabocados sin golpear y comprobá cómo cae en las esquinas y los escalones.",
+    "Perforá.",
+    "Cosé con doble puntada en los dos extremos.",
+    "Terminá los bordes y probalo cargado."
+   ],
+   "errores": [
+    {
+     "error": "El sacabocados no pasa",
+     "arreglo": "Perforá sobre algo más firme y dá dos golpes; si no, perforá cada capa por separado con el mismo molde."
+    },
+    {
+     "error": "Se abre arriba",
+     "arreglo": "Doble puntada en el extremo."
+    }
+   ],
+   "videos": [
+    "mtarj",
+    "tarj2"
+   ],
+   "tarea": "Usalo toda la semana. Anotá qué cambiarías.",
+   "tareaMinutos": 20,
+   "listo": "El tarjetero suma 12 puntos o más y no se abrió después de una semana.",
+   "proyecto": "P2"
+  },
+  {
+   "n": 12,
+   "semana": 6,
+   "unidad": 3,
+   "titulo": "Leer tus errores: examen práctico",
+   "objetivo": "Diagnosticar una pieza propia y demostrar las seis técnicas en una muestra.",
+   "materiales": [
+    "Todas tus piezas",
+    "Cuadernillo",
+    "Retazo de 100 x 100 mm"
+   ],
+   "plan": [
+    {
+     "min": 30,
+     "actividad": "Revisar todo lo hecho y buscar el error que más se repite"
+    },
+    {
+     "min": 70,
+     "actividad": "Examen: muestra de 100 x 100 mm sin mirar videos"
+    },
+    {
+     "min": 20,
+     "actividad": "Puntuar y decidir qué reforzar"
+    }
+   ],
+   "claves": [
+    "El examen es para saber qué repetir, no para aprobar rápido.",
+    "Si el error es siempre el mismo, no falta talento: falta un ejercicio puntual.",
+    "Corregí de a una cosa por vez."
+   ],
+   "pasos": [
+    "Cortá dos cuadrados de 100 x 100 mm con dos esquinas redondeadas.",
+    "Pegalos alineados.",
+    "Perforá los cuatro lados.",
+    "Cosé todo el perímetro.",
+    "Terminá el borde.",
+    "Puntuá con la rúbrica y anotá tu punto más flojo."
+   ],
+   "errores": [
+    {
+     "error": "Puntaje bajo en corte",
+     "arreglo": "Repetí la clase 2."
+    },
+    {
+     "error": "Puntaje bajo en costura",
+     "arreglo": "Repetí las clases 5 y 6."
+    },
+    {
+     "error": "Puntaje bajo en bordes",
+     "arreglo": "Repetí la clase 8."
+    }
+   ],
+   "videos": [
+    "vivo"
+   ],
+   "tarea": "Repetí el ejercicio de tu punto más flojo.",
+   "tareaMinutos": 45,
+   "listo": "Sumás 12 sobre 20. Si no llegás, repetí esta semana antes de seguir.",
+   "proyecto": null
+  },
+  {
+   "n": 13,
+   "semana": 7,
+   "unidad": 4,
+   "titulo": "Dar volumen: el estuche para mazo",
+   "objetivo": "Entender un molde con espesor y ajustarlo a tu mazo.",
+   "materiales": [
+    "Molde para un mazo, impreso",
+    "Cartulina",
+    "Tu mazo",
+    "Regla",
+    "Cinta",
+    "Trincheta"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Mirar el video"
+    },
+    {
+     "min": 20,
+     "actividad": "Imprimir y comprobar la escala"
+    },
+    {
+     "min": 40,
+     "actividad": "Cortar el prototipo"
+    },
+    {
+     "min": 30,
+     "actividad": "Armar y probar con tu mazo"
+    },
+    {
+     "min": 10,
+     "actividad": "Decidir qué ajustar"
+    }
+   ],
+   "claves": [
+    "Cuando el objeto tiene espesor, el cuero lo tiene que rodear: el espesor suma al ancho.",
+    "El molde trae una versión para un mazo y otra para dos.",
+    "El cuero va fino, de 1,2 a 1,4 mm: más grueso aprieta.",
+    "Este molde cierra con broche a presión: hace falta un broche y su colocador."
+   ],
+   "pasos": [
+    "Imprimí la versión para un mazo, al 100 %.",
+    "Comprobá la escala.",
+    "Cortá las piezas en cartulina.",
+    "Armalo con cinta siguiendo el video.",
+    "Probalo con tu mazo.",
+    "Si queda justo, anotá cuánto falta y dónde."
+   ],
+   "errores": [
+    {
+     "error": "No entra",
+     "arreglo": "Probá si es la escala. Si está bien, agrandá solo el ancho, de a 2 mm."
+    },
+    {
+     "error": "Entra y se cae",
+     "arreglo": "Es normal en cartulina: el cuero ajusta más."
+    }
+   ],
+   "videos": [
+    "mazo"
+   ],
+   "tarea": "Conseguí el broche y el colocador, y practicá dos broches en un retazo.",
+   "tareaMinutos": 30,
+   "listo": "El mazo entra y sale del prototipo, y pusiste un broche que cierra bien.",
+   "proyecto": null
+  },
+  {
+   "n": 14,
+   "semana": 7,
+   "unidad": 4,
+   "titulo": "Proyecto 3: estuche para mazo",
+   "objetivo": "Construir un estuche con volumen y cierre.",
+   "materiales": [
+    "Cuero de 1,2 a 1,4 mm",
+    "Molde en cartulina",
+    "Kit completo",
+    "1 broche a presión y su colocador"
+   ],
+   "plan": [
+    {
+     "min": 35,
+     "actividad": "Cortar y terminar los bordes interiores"
+    },
+    {
+     "min": 20,
+     "actividad": "Colocar el broche y pegar"
+    },
+    {
+     "min": 20,
+     "actividad": "Perforar"
+    },
+    {
+     "min": 35,
+     "actividad": "Coser"
+    },
+    {
+     "min": 10,
+     "actividad": "Dar forma y probar"
+    }
+   ],
+   "claves": [
+    "El broche se coloca antes de coser: después no entra el colocador.",
+    "Las dos partes del broche se marcan con el mazo adentro, así cierra donde tiene que cerrar.",
+    "Los primeros días queda ajustado. Con el uso, el cuero toma la forma del mazo."
+   ],
+   "pasos": [
+    "Cortá las piezas y terminá los bordes interiores.",
+    "Presentá todo con el mazo y marcá el broche.",
+    "Colocá el broche.",
+    "Pegá en el orden del video.",
+    "Emparejá, perforá y cosé.",
+    "Terminá los bordes y dejá el mazo adentro una noche."
+   ],
+   "errores": [
+    {
+     "error": "El broche no cierra",
+     "arreglo": "Remarcá la parte de la solapa con el mazo adentro."
+    },
+    {
+     "error": "Muy ajustado",
+     "arreglo": "Humedecé apenas, si es vegetal, y dejalo secar con el mazo envuelto en plástico."
+    }
+   ],
+   "videos": [
+    "mazo",
+    "humedo"
+   ],
+   "tarea": "Terminá los bordes y usalo una semana.",
+   "tareaMinutos": 60,
+   "listo": "El mazo entra con una mano, el broche cierra y suma 12 puntos o más.",
+   "proyecto": "P3"
+  },
+  {
+   "n": 15,
+   "semana": 8,
+   "unidad": 4,
+   "titulo": "Funda de libreta: corte",
+   "objetivo": "Trabajar una pieza más grande con paneles interiores.",
+   "materiales": [
+    "Molde de funda de libreta, impreso",
+    "Libreta de bolsillo de 9 x 14 cm",
+    "Cartulina",
+    "Cuero de 1,2 a 1,4 mm",
+    "Kit de corte"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Mirar el video"
+    },
+    {
+     "min": 30,
+     "actividad": "Imprimir, comprobar y armar el prototipo"
+    },
+    {
+     "min": 50,
+     "actividad": "Cortar las piezas en cuero"
+    },
+    {
+     "min": 20,
+     "actividad": "Terminar los bordes interiores"
+    }
+   ],
+   "claves": [
+    "El molde es para libretas de 9 x 14 cm. Medí la tuya antes de imprimir.",
+    "Las piezas grandes muestran más los errores de corte: usá una regla más larga que el corte.",
+    "Probá siempre con la libreta cerrada: el lomo pide más cuero."
+   ],
+   "pasos": [
+    "Imprimí al 100 % y comprobá la escala.",
+    "Armá el prototipo y probalo con la libreta cerrada.",
+    "Cortá el exterior.",
+    "Cortá los paneles interiores.",
+    "Terminá los bordes interiores.",
+    "Presentá todo con la libreta adentro."
+   ],
+   "errores": [
+    {
+     "error": "No cierra",
+     "arreglo": "La libreta es más gruesa que la del molde: usá una más fina o sumá ancho en el lomo."
+    },
+    {
+     "error": "Sobra alto",
+     "arreglo": "Recortá el exterior y los paneles juntos."
+    }
+   ],
+   "videos": [
+    "mlib",
+    "carpeta"
+   ],
+   "tarea": "Dejá los paneles pegados al exterior.",
+   "tareaMinutos": 30,
+   "listo": "La libreta cierra dentro de la funda sin forzar.",
+   "proyecto": null
+  },
+  {
+   "n": 16,
+   "semana": 8,
+   "unidad": 4,
+   "titulo": "Proyecto 4: coser la funda",
+   "objetivo": "Sostener la calidad en una costura larga.",
+   "materiales": [
+    "Funda pegada",
+    "Kit de costura",
+    "Lijas"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Emparejar y perforar"
+    },
+    {
+     "min": 65,
+     "actividad": "Coser"
+    },
+    {
+     "min": 20,
+     "actividad": "Bordes"
+    },
+    {
+     "min": 10,
+     "actividad": "Rúbrica"
+    }
+   ],
+   "claves": [
+    "Medí la costura con hilo o cinta y calculá: costura x 5 + 20 cm. Si pasa de 1,5 m, hacela en dos tramos.",
+    "Pará cada 20 puntadas y mirá la cara de atrás. Es más fácil corregir 5 que 50.",
+    "Empezá los dos lados desde el mismo punto, para que queden iguales."
+   ],
+   "pasos": [
+    "Emparejá todo el contorno.",
+    "Marcá a 4 mm.",
+    "Perforá empezando por las esquinas.",
+    "Cosé el primer lado con doble puntada en los extremos.",
+    "Cosé el otro empezando desde el mismo punto.",
+    "Terminá todo el perímetro."
+   ],
+   "errores": [
+    {
+     "error": "El segundo lado quedó distinto",
+     "arreglo": "Empezaste por la otra punta: marcá el punto de arranque."
+    },
+    {
+     "error": "Se te acabó el hilo",
+     "arreglo": "Rematá y empalmá superponiendo 2 puntadas."
+    }
+   ],
+   "videos": [
+    "mlib",
+    "doble"
+   ],
+   "tarea": "Terminá la costura que falte y poné la libreta en uso.",
+   "tareaMinutos": 60,
+   "listo": "Los dos lados se ven iguales y suma 12 puntos o más.",
+   "proyecto": "P4"
+  },
+  {
+   "n": 17,
+   "semana": 9,
+   "unidad": 5,
+   "titulo": "Billetera: molde y prototipo",
+   "objetivo": "Entender cómo se arma una billetera por capas.",
+   "materiales": [
+    "Molde de billetera, impreso en A4",
+    "Cartulina",
+    "Un billete y dos tarjetas",
+    "Regla",
+    "Cinta",
+    "Trincheta"
+   ],
+   "plan": [
+    {
+     "min": 30,
+     "actividad": "Mirar los videos con el molde en la mano"
+    },
+    {
+     "min": 20,
+     "actividad": "Entender qué pieza es cada una"
+    },
+    {
+     "min": 40,
+     "actividad": "Cortar y armar el prototipo"
+    },
+    {
+     "min": 20,
+     "actividad": "Probar con billetes y tarjetas"
+    },
+    {
+     "min": 10,
+     "actividad": "Anotar ajustes"
+    }
+   ],
+   "claves": [
+    "Los billetes argentinos miden todos 155 x 65 mm. Probá uno en el prototipo antes de cortar cuero.",
+    "El espesor manda: el molde pide 1,2 a 1,6 mm, y para empezar conviene quedarse en 1,2.",
+    "Donde se apilan tres capas, el bulto se nota: por eso el cuero va fino."
+   ],
+   "pasos": [
+    "Abrí una billetera tuya y mirá en qué orden está armada.",
+    "Imprimí el molde y comprobá la escala.",
+    "Cortá todas las piezas en cartulina y poneles nombre.",
+    "Armala con cinta siguiendo el video.",
+    "Probá con billetes y tarjetas.",
+    "Anotá qué ajustarías."
+   ],
+   "errores": [
+    {
+     "error": "El billete no entra",
+     "arreglo": "Revisá la escala. Si está bien, alargá exterior e interior por igual."
+    },
+    {
+     "error": "No entendés una pieza",
+     "arreglo": "Buscala en el video y ponele el minuto en que aparece."
+    }
+   ],
+   "videos": [
+    "mbill",
+    "tc5",
+    "tc6"
+   ],
+   "tarea": "Moldes en cartulina de todas las piezas, con nombre y flecha de dirección.",
+   "tareaMinutos": 40,
+   "listo": "El prototipo cierra cargado con dos tarjetas y cinco billetes.",
+   "proyecto": null
+  },
+  {
+   "n": 18,
+   "semana": 9,
+   "unidad": 5,
+   "titulo": "Billetera: cortar y armar el interior",
+   "objetivo": "Preparar los bolsillos interiores.",
+   "materiales": [
+    "Cuero de 1,2 mm",
+    "Moldes",
+    "Kit completo"
+   ],
+   "plan": [
+    {
+     "min": 55,
+     "actividad": "Cortar todas las piezas"
+    },
+    {
+     "min": 25,
+     "actividad": "Terminar los bordes que quedan adentro"
+    },
+    {
+     "min": 15,
+     "actividad": "Pegar los bolsillos"
+    },
+    {
+     "min": 25,
+     "actividad": "Coser lo que después no se alcanza"
+    }
+   ],
+   "claves": [
+    "Primero se cose todo lo que después queda encerrado.",
+    "Los bordes que se ven adentro se terminan antes de armar.",
+    "Si los dos lados son espejados, armalos mirándose, o te quedan dos iguales."
+   ],
+   "pasos": [
+    "Cortá todas las piezas.",
+    "Terminá los bordes que van a quedar a la vista adentro.",
+    "Pegá los bolsillos de abajo hacia arriba, en el orden del video.",
+    "Cosé las líneas que después no se alcanzan.",
+    "Comprobá que las tarjetas entren.",
+    "Prensá y dejá descansar."
+   ],
+   "errores": [
+    {
+     "error": "Hiciste dos lados iguales",
+     "arreglo": "Descosé uno y rehacelo espejado."
+    },
+    {
+     "error": "Cuero muy grueso",
+     "arreglo": "No sigas: conseguí 1,2 mm. Coserlo igual es perder el trabajo."
+    }
+   ],
+   "videos": [
+    "mbill",
+    "tc6"
+   ],
+   "tarea": "Terminá el interior completo.",
+   "tareaMinutos": 40,
+   "listo": "El interior está armado, con las tarjetas entrando justas.",
+   "proyecto": null
+  },
+  {
+   "n": 19,
+   "semana": 10,
+   "unidad": 5,
+   "titulo": "Proyecto 5: cerrar la billetera",
+   "objetivo": "Unir interior y exterior con una sola costura.",
+   "materiales": [
+    "Paneles terminados",
+    "Exterior",
+    "Kit de costura",
+    "Lijas"
+   ],
+   "plan": [
+    {
+     "min": 20,
+     "actividad": "Pegar el interior al exterior"
+    },
+    {
+     "min": 25,
+     "actividad": "Emparejar y perforar"
+    },
+    {
+     "min": 55,
+     "actividad": "Coser el contorno"
+    },
+    {
+     "min": 20,
+     "actividad": "Bordes y rúbrica"
+    }
+   ],
+   "claves": [
+    "El borde de arriba no se pega ni se cose: por ahí entran los billetes.",
+    "Pegá con la billetera apenas doblada, para que después no se arrugue.",
+    "Es una costura larga: calculá el hilo y hacela en dos tramos si pasa de 1,5 m."
+   ],
+   "pasos": [
+    "Terminá el borde de arriba del exterior.",
+    "Pegá costados y base, nunca el borde de arriba.",
+    "Emparejá todo junto.",
+    "Marcá a 4 mm y perforá desde el centro de la base hacia los costados.",
+    "Cosé con doble puntada en los extremos.",
+    "Terminá los bordes y dejala bajo unos libros una noche."
+   ],
+   "errores": [
+    {
+     "error": "Arrugas adentro",
+     "arreglo": "Pegaste con la pieza plana: la próxima, doblala un poco."
+    },
+    {
+     "error": "No queda cerrada",
+     "arreglo": "Es normal al principio: dejala una noche con peso."
+    }
+   ],
+   "videos": [
+    "mbill",
+    "tc6"
+   ],
+   "tarea": "Usala como tu billetera de verdad durante una semana.",
+   "tareaMinutos": 45,
+   "listo": "Entra todo lo tuyo, cierra y suma 12 puntos o más.",
+   "proyecto": "P5"
+  },
+  {
+   "n": 20,
+   "semana": 10,
+   "unidad": 5,
+   "titulo": "Proyecto 6: cinturón",
+   "objetivo": "Trabajar cuero grueso y colocar una hebilla.",
+   "materiales": [
+    "Tira de cuero de 3 a 3,5 mm, del ancho de tu hebilla, cortada en la casa de cueros",
+    "Hebilla",
+    "Un cinturón tuyo que te quede bien",
+    "Tornillos para cuero o remaches",
+    "Sacabocados redondo",
+    "Lijas"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Mirar los videos"
+    },
+    {
+     "min": 15,
+     "actividad": "Medir con un cinturón que te quede bien"
+    },
+    {
+     "min": 35,
+     "actividad": "Cortar la punta y marcar los agujeros"
+    },
+    {
+     "min": 25,
+     "actividad": "Colocar la hebilla"
+    },
+    {
+     "min": 20,
+     "actividad": "Bordes"
+    }
+   ],
+   "claves": [
+    "Tu molde es un cinturón tuyo: copiá la posición de la hebilla, la forma de la punta y los agujeros.",
+    "Largo total = distancia M, del doblez al agujero que usás, + 210 mm. Es una guía: comparala con tu cinturón antes de cortar.",
+    "Lo habitual son 5 agujeros a unos 25 mm entre centros, con el del medio en M.",
+    "Pedí que te corten la tira: una recta de más de un metro a mano es difícil incluso con experiencia."
+   ],
+   "pasos": [
+    "Apoyá tu cinturón sobre la tira y marcá doblez, agujeros y punta.",
+    "Medí M y compará con la cuenta.",
+    "Hacé la ranura del pinche: dos agujeros unidos con dos cortes. Probá la hebilla.",
+    "Doblá y fijá la hebilla.",
+    "Perforá los cinco agujeros.",
+    "Cortá la punta copiando la de tu cinturón y terminá los bordes."
+   ],
+   "errores": [
+    {
+     "error": "Quedó largo",
+     "arreglo": "Acortá por el lado de la hebilla, no por la punta."
+    },
+    {
+     "error": "El doblez es muy gordo",
+     "arreglo": "Rebajá la carne con lija 120 en los últimos 60 mm."
+    }
+   ],
+   "videos": [
+    "tc7",
+    "tc8",
+    "hebilla",
+    "cinto"
+   ],
+   "tarea": "Terminá los bordes de toda la tira.",
+   "tareaMinutos": 60,
+   "listo": "Cierra en el agujero del medio y suma 12 puntos o más.",
+   "proyecto": "P6"
+  },
+  {
+   "n": 21,
+   "semana": 11,
+   "unidad": 6,
+   "titulo": "Tu pieza: idea y plano",
+   "objetivo": "Elegir una pieza propia y convertirla en un plano.",
+   "materiales": [
+    "Papel",
+    "Regla",
+    "Lo que va adentro",
+    "Cuadernillo"
+   ],
+   "plan": [
+    {
+     "min": 25,
+     "actividad": "Revisar las cuatro propuestas o traer la tuya"
+    },
+    {
+     "min": 30,
+     "actividad": "Tres bocetos rápidos"
+    },
+    {
+     "min": 45,
+     "actividad": "Plano con medidas y lista de piezas"
+    },
+    {
+     "min": 20,
+     "actividad": "Orden de armado"
+    }
+   ],
+   "claves": [
+    "Una buena primera pieza propia usa técnicas que ya hiciste, combinadas de otra forma.",
+    "Definí primero qué va adentro, dónde la usás y con qué mano la abrís.",
+    "Si es para el show, tiene que parecer un objeto común. Nada debe llamar la atención.",
+    "Ahora sí hacés tu propio molde: medida del objeto + holgura + margen de costura. Copiá las holguras de los moldes que ya usaste."
+   ],
+   "pasos": [
+    "Elegí: portapredicciones de 9 x 13 cm, rollo para materiales, tapa para tus cuadernillos o billetera con doble fondo.",
+    "Medí todo lo que tiene que entrar.",
+    "Hacé tres bocetos y elegí uno.",
+    "Dibujá cada pieza con sus medidas.",
+    "Escribí el orden de armado, empezando por lo que después no se alcanza.",
+    "Calculá cuero e hilo."
+   ],
+   "errores": [
+    {
+     "error": "Demasiado ambiciosa",
+     "arreglo": "Sacale una función. Más de 6 piezas es demasiado para esta etapa."
+    },
+    {
+     "error": "No sabés por dónde armarla",
+     "arreglo": "Pensala al revés: qué costura va última."
+    }
+   ],
+   "videos": [
+    "tc5"
+   ],
+   "tarea": "Pasá el plano en limpio y mostráselo a alguien: si no lo entiende, falta información.",
+   "tareaMinutos": 40,
+   "listo": "Otra persona podría cortar tus piezas solo con el plano.",
+   "proyecto": null
+  },
+  {
+   "n": 22,
+   "semana": 11,
+   "unidad": 6,
+   "titulo": "Tu pieza: prototipo",
+   "objetivo": "Encontrar los problemas en cartulina, no en el cuero.",
+   "materiales": [
+    "Cartulina",
+    "Cuerina o retazo feo",
+    "Cinta",
+    "Kit de corte"
+   ],
+   "plan": [
+    {
+     "min": 40,
+     "actividad": "Primer prototipo en cartulina"
+    },
+    {
+     "min": 20,
+     "actividad": "Usarlo diez veces y anotar"
+    },
+    {
+     "min": 45,
+     "actividad": "Segundo prototipo, en cuerina o retazo"
+    },
+    {
+     "min": 15,
+     "actividad": "Congelar las medidas"
+    }
+   ],
+   "claves": [
+    "El primer prototipo prueba las medidas. El segundo prueba el espesor.",
+    "Usalo como lo vas a usar de verdad: parado, apurado y sin mirar.",
+    "Cuando funciona, no lo mejores más: congelá las medidas y pasá al cuero."
+   ],
+   "pasos": [
+    "Armá el prototipo en cartulina.",
+    "Repetí el uso real diez veces.",
+    "Anotá cada traba.",
+    "Corregí el plano.",
+    "Armá el segundo en un material con espesor.",
+    "Escribí las medidas finales y la fecha."
+   ],
+   "errores": [
+    {
+     "error": "Funciona en cartulina y no en cuero",
+     "arreglo": "Faltó sumar el espesor: agregá 2 a 4 mm donde dobla."
+    }
+   ],
+   "videos": [
+    "carpeta"
+   ],
+   "tarea": "Hacé los moldes definitivos.",
+   "tareaMinutos": 45,
+   "listo": "Diez usos seguidos sin una sola traba.",
+   "proyecto": null
+  },
+  {
+   "n": 23,
+   "semana": 12,
+   "unidad": 6,
+   "titulo": "Tu pieza: construcción",
+   "objetivo": "Construirla siguiendo tu propio orden.",
+   "materiales": [
+    "Cuero elegido",
+    "Moldes definitivos",
+    "Kit completo"
+   ],
+   "plan": [
+    {
+     "min": 45,
+     "actividad": "Cortar todo"
+    },
+    {
+     "min": 20,
+     "actividad": "Terminar los bordes interiores"
+    },
+    {
+     "min": 20,
+     "actividad": "Pegar"
+    },
+    {
+     "min": 35,
+     "actividad": "Perforar y empezar a coser"
+    }
+   ],
+   "claves": [
+    "Hoy no se diseña: se ejecuta lo que decidiste.",
+    "Cortá todas las piezas antes de pegar la primera.",
+    "Si algo sale mal, frená y anotá. Apurarse en la última pieza es lo que más se arruina."
+   ],
+   "pasos": [
+    "Elegí la zona del cuero para cada pieza.",
+    "Cortá todo.",
+    "Terminá los bordes que después no se alcanzan.",
+    "Pegá en el orden del plano.",
+    "Perforá.",
+    "Empezá la costura principal."
+   ],
+   "errores": [
+    {
+     "error": "Cometiste un error de corte",
+     "arreglo": "Fijate si esa pieza sirve para otra más chica y cortá de nuevo."
+    }
+   ],
+   "videos": [
+    "vivo"
+   ],
+   "tarea": "Terminá todas las costuras.",
+   "tareaMinutos": 90,
+   "listo": "La pieza está cosida por completo.",
+   "proyecto": null
+  },
+  {
+   "n": 24,
+   "semana": 12,
+   "unidad": 6,
+   "titulo": "Proyecto final, evaluación y portfolio",
+   "objetivo": "Terminar, evaluar y decidir qué sigue.",
+   "materiales": [
+    "Pieza cosida",
+    "Lijas y agua",
+    "Cuadernillo",
+    "Celular"
+   ],
+   "plan": [
+    {
+     "min": 45,
+     "actividad": "Terminar bordes y detalles"
+    },
+    {
+     "min": 20,
+     "actividad": "Rúbrica final"
+    },
+    {
+     "min": 25,
+     "actividad": "Fotos de los siete proyectos, en orden"
+    },
+    {
+     "min": 30,
+     "actividad": "Balance y próximos pasos"
+    }
+   ],
+   "claves": [
+    "Compará el primer llavero con la última pieza: esa diferencia es el curso.",
+    "Un portfolio son siete fotos buenas con luz de ventana, no veinte.",
+    "Ahora sí tiene sentido comprar otra herramienta: la que más te faltó."
+   ],
+   "pasos": [
+    "Terminá la pieza.",
+    "Puntuala con la rúbrica.",
+    "Sacale fotos de frente, de atrás y en uso.",
+    "Completá la ficha final.",
+    "Elegí tu próximo proyecto y una sola técnica nueva."
+   ],
+   "errores": [
+    {
+     "error": "No llegaste a 12",
+     "arreglo": "Rehacé la pieza con el mismo molde. La segunda sale en la mitad del tiempo."
+    }
+   ],
+   "videos": [
+    "tc3"
+   ],
+   "tarea": "Usá la pieza en una situación real y anotá qué pasó.",
+   "tareaMinutos": 30,
+   "listo": "Aprobaste el proyecto final y el promedio general es de 12 o más.",
+   "proyecto": "P7"
+  }
+ ],
+ "proyectos": [
+  {
+   "id": "P1",
+   "titulo": "Llavero",
+   "clase": 8,
+   "cuero": "Hasta 2 mm",
+   "molde": {
+    "titulo": "Free Leather Keychain Pattern",
+    "autor": "MAKESUPPLY",
+    "url": "https://projects.makesupply.co/templates/make-simple-and-easy-leather-keychains/",
+    "video": "mllav",
+    "cuero": "Hasta 2 mm en la versión cosida",
+    "nota": "Usá la versión cosida (stitched). Argolla de 26 mm.",
+    "papel": "Hay que comprobarlo al bajarlo"
+   }
+  },
+  {
+   "id": "P2",
+   "titulo": "Tarjetero",
+   "clase": 11,
+   "cuero": "1,2 mm",
+   "molde": {
+    "titulo": "Free Leather Card Holder Pattern (3-Pocket)",
+    "autor": "MAKESUPPLY",
+    "url": "https://projects.makesupply.co/templates/make-a-leather-card-wallet-free-pattern/",
+    "video": "mtarj",
+    "cuero": "1,2 mm; no más de 1,6",
+    "nota": "Tres bolsillos, cosido a mano.",
+    "papel": "Hay que comprobarlo al bajarlo"
+   }
+  },
+  {
+   "id": "P3",
+   "titulo": "Estuche para mazo",
+   "clase": 14,
+   "cuero": "1,2 a 1,4 mm",
+   "molde": {
+    "titulo": "Leather Playing Card Case Pattern",
+    "autor": "MAKESUPPLY",
+    "url": "https://projects.makesupply.co/templates/leather-playing-card-case-pattern-free-pdf/",
+    "video": "mazo",
+    "cuero": "1,2 a 1,4 mm",
+    "nota": "Versión para uno o dos mazos. Lleva broche a presión.",
+    "papel": "Hay que comprobarlo al bajarlo"
+   }
+  },
+  {
+   "id": "P4",
+   "titulo": "Funda de libreta",
+   "clase": 16,
+   "cuero": "1,2 a 1,4 mm",
+   "molde": {
+    "titulo": "Free Leather Pocket Notebook Cover",
+    "autor": "MAKESUPPLY",
+    "url": "https://projects.makesupply.co/templates/make-a-pocket-notebook-organizer-template-set/",
+    "video": "mlib",
+    "cuero": "1,2 a 1,4 mm",
+    "nota": "Para libretas de bolsillo de 9 x 14 cm.",
+    "papel": "Hay que comprobarlo al bajarlo"
+   }
+  },
+  {
+   "id": "P5",
+   "titulo": "Billetera",
+   "clase": 19,
+   "cuero": "1,2 mm",
+   "molde": {
+    "titulo": "Free Leather Bifold Wallet Pattern",
+    "autor": "MAKESUPPLY",
+    "url": "https://projects.makesupply.co/templates/laser-cut-and-hand-stitched-leather-wallet-free-svg-pattern-download/",
+    "video": "mbill",
+    "cuero": "1,2 a 1,6 mm",
+    "nota": "Bajá el PDF, no el SVG. Trae agujeros a unos 6 mm: ignoralos y hacé los tuyos a 4 mm.",
+    "papel": "Carta o A4"
+   }
+  },
+  {
+   "id": "P6",
+   "titulo": "Cinturón",
+   "clase": 20,
+   "cuero": "3 a 3,5 mm",
+   "molde": null
+  },
+  {
+   "id": "P7",
+   "titulo": "Pieza propia",
+   "clase": 24,
+   "cuero": "Según diseño",
+   "molde": null
+  }
+ ],
+ "rubrica": [
+  {
+   "criterio": "Corte",
+   "niveles": [
+    "Torcido o fuera de medida",
+    "Desvíos de 2 mm o más",
+    "Desvíos de 1 mm",
+    "Recto, a medida y con canto vertical"
+   ]
+  },
+  {
+   "criterio": "Perforado",
+   "niveles": [
+    "Fuera de línea",
+    "Parejo adelante, torcido atrás",
+    "Casi todo en línea en las dos caras",
+    "En línea y parejo en las dos caras"
+   ]
+  },
+  {
+   "criterio": "Costura",
+   "niveles": [
+    "Floja o con saltos",
+    "Pareja solo adelante",
+    "Pareja en las dos caras, con detalles",
+    "Pareja en las dos caras y bien rematada"
+   ]
+  },
+  {
+   "criterio": "Bordes",
+   "niveles": [
+    "Sin terminar",
+    "Lijado, con pelusa",
+    "Liso, con alguna onda",
+    "Liso y continuo en todo el contorno"
+   ]
+  },
+  {
+   "criterio": "Uso",
+   "niveles": [
+    "No cumple su función",
+    "Funciona forzando",
+    "Funciona bien",
+    "Funciona bien y resiste una semana de uso"
+   ]
+  }
+ ],
+ "kit": [
+  {
+   "item": "Sacabocados de costura 4 mm, 1/2/4/6 dientes",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": 14612,
+   "donde": "Temu, HOBBYWORKER, sin importación",
+   "nota": "Acá se vio a $24.780 en El Rincón de la Costura."
+  },
+  {
+   "item": "Agujas de punta roma, 12 unidades",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": 3064,
+   "donde": "Temu, WUTA, sin importación",
+   "nota": "N.º 1 para hilo de hasta 0,8 mm."
+  },
+  {
+   "item": "Retazos de cuero vacuno, 1 kg",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": 11600,
+   "donde": "Luca Tiziano Cueros, retira por Rafael Calzada",
+   "nota": "Son napa y tapicería, blandos: sirven para cortar y coser, no para pulir bordes."
+  },
+  {
+   "item": "Recorte de vaqueta 20 x 10 cm (2 unidades)",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": 5320,
+   "donde": "Mercado Libre, $2.660 cada uno",
+   "nota": "Para bordes y llavero. Preguntá espesor y confirmá que sea curtido vegetal."
+  },
+  {
+   "item": "Cemento de contacto, pomo chico",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "Ferretería",
+   "nota": ""
+  },
+  {
+   "item": "Hojas nuevas de trincheta",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "Ferretería",
+   "nota": ""
+  },
+  {
+   "item": "Lijas 120, 220 y 400",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "Ferretería",
+   "nota": ""
+  },
+  {
+   "item": "Base de corte",
+   "etapa": 1,
+   "estado": "en carrito",
+   "precioVisto": 5360,
+   "donde": "Temu",
+   "nota": ""
+  },
+  {
+   "item": "Hilo encerado blanco",
+   "etapa": 1,
+   "estado": "lo tengo",
+   "precioVisto": null,
+   "donde": "",
+   "nota": "Revisá grosor y si es poliéster."
+  },
+  {
+   "item": "Regla metálica",
+   "etapa": 1,
+   "estado": "lo tengo",
+   "precioVisto": null,
+   "donde": "",
+   "nota": "Para la funda conviene una de 30 cm o más."
+  },
+  {
+   "item": "Martillo y taquito de madera dura",
+   "etapa": 1,
+   "estado": "buscar en casa",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Broches de ropa, cartulina, lápiz y trapo de lona",
+   "etapa": 1,
+   "estado": "buscar en casa",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Anteojos de protección",
+   "etapa": 1,
+   "estado": "buscar en casa",
+   "precioVisto": null,
+   "donde": "",
+   "nota": ""
+  },
+  {
+   "item": "Cuero de 1,2 a 1,4 mm, 30 x 60 cm",
+   "etapa": 2,
+   "estado": "semana 5",
+   "precioVisto": null,
+   "donde": "Casa de cueros",
+   "nota": "Para tarjetero, estuche y funda. Llevá los moldes impresos."
+  },
+  {
+   "item": "Broche a presión y colocador",
+   "etapa": 2,
+   "estado": "semana 6",
+   "precioVisto": null,
+   "donde": "Mercería o casa de cueros",
+   "nota": "Para el estuche."
+  },
+  {
+   "item": "Cuero de 1,2 mm, 30 x 30 cm",
+   "etapa": 2,
+   "estado": "semana 8",
+   "precioVisto": null,
+   "donde": "Casa de cueros",
+   "nota": "Para billetera."
+  },
+  {
+   "item": "Tira de cinturón, hebilla y tornillos o remaches",
+   "etapa": 2,
+   "estado": "semana 9",
+   "precioVisto": null,
+   "donde": "Casa de cueros",
+   "nota": "Pedila cortada."
+  },
+  {
+   "item": "Argolla de 26 mm",
+   "etapa": 1,
+   "estado": "comprar",
+   "precioVisto": null,
+   "donde": "Mercería o ferretería",
+   "nota": "Para el llavero."
+  },
+  {
+   "item": "Sacabocados redondo de 4 mm",
+   "etapa": 2,
+   "estado": "semana 9",
+   "precioVisto": null,
+   "donde": "Ferretería",
+   "nota": "Para los agujeros del cinturón."
+  }
+ ],
+ "seguridad": [
+  "Hoja nueva, y la mano que sostiene siempre detrás del filo.",
+  "El cuerpo va a un costado de la línea de corte, nunca enfrente.",
+  "Anteojos al golpear. Nunca metal contra metal.",
+  "El cemento de contacto se usa con la ventana abierta y sin llamas ni chispas cerca.",
+  "El encendedor se usa recién con el adhesivo seco y el pomo cerrado y guardado.",
+  "Barbijo al lijar, y barrer con trapo húmedo.",
+  "Hojas, agujas y adhesivo se guardan fuera del alcance de los chicos apenas termina la clase.",
+  "Si estás cansado, dejá para otro día el corte y el golpe."
+ ],
+ "quiz": [
+  {
+   "unidad": 1,
+   "preguntas": [
+    {
+     "pregunta": "¿Qué lado del cuero se marca con lápiz?",
+     "opciones": [
+      "La carne",
+      "La flor",
+      "Da igual"
+     ],
+     "correcta": 0,
+     "explicacion": "La flor queda a la vista."
+    },
+    {
+     "pregunta": "¿Qué cuero conviene para una billetera?",
+     "opciones": [
+      "1 a 1,2 mm",
+      "1,5 a 2 mm",
+      "3 mm"
+     ],
+     "correcta": 0,
+     "explicacion": "Se suman varias capas: más grueso no cierra."
+    },
+    {
+     "pregunta": "¿Cómo mantenés la distancia entre agujeros?",
+     "opciones": [
+      "Midiendo cada uno",
+      "Con un diente en el último agujero",
+      "A ojo"
+     ],
+     "correcta": 1,
+     "explicacion": "Así la herramienta hace de guía."
+    }
+   ]
+  },
+  {
+   "unidad": 2,
+   "preguntas": [
+    {
+     "pregunta": "¿Cuánto hilo cortás para una costura de 20 cm?",
+     "opciones": [
+      "40 cm",
+      "1,20 m",
+      "3 m"
+     ],
+     "correcta": 1,
+     "explicacion": "5 veces 20 cm más 20 cm."
+    },
+    {
+     "pregunta": "¿Cuándo se unen las piezas con cemento de contacto?",
+     "opciones": [
+      "Recién puesto",
+      "Cuando está seco al tacto",
+      "Al día siguiente"
+     ],
+     "correcta": 1,
+     "explicacion": "Suele tardar de 5 a 15 minutos."
+    },
+    {
+     "pregunta": "¿Qué cuero se pule bien en el borde?",
+     "opciones": [
+      "Curtido al cromo",
+      "Curtido vegetal",
+      "Cuerina"
+     ],
+     "correcta": 1,
+     "explicacion": "En el vegetal, el agua y la fricción compactan las fibras."
+    }
+   ]
+  },
+  {
+   "unidad": 3,
+   "preguntas": [
+    {
+     "pregunta": "Entre costuras hay 92 mm y usás 4 mm. ¿Cuántas puntadas son?",
+     "opciones": [
+      "20",
+      "23",
+      "25"
+     ],
+     "correcta": 1,
+     "explicacion": "92 dividido 4."
+    },
+    {
+     "pregunta": "¿Cuándo terminás el borde de arriba de un bolsillo?",
+     "opciones": [
+      "Antes de armar",
+      "Después de coser",
+      "Nunca"
+     ],
+     "correcta": 0,
+     "explicacion": "Después no llegás."
+    },
+    {
+     "pregunta": "¿Qué hacés apenas imprimís un molde?",
+     "opciones": [
+      "Cortarlo",
+      "Medir el cuadrado de control",
+      "Pegarlo en el cuero"
+     ],
+     "correcta": 1,
+     "explicacion": "Si la escala no da, nada va a entrar."
+    },
+    {
+     "pregunta": "¿Qué no muestra un prototipo de cartulina?",
+     "opciones": [
+      "El ancho",
+      "El espesor del cuero",
+      "El largo"
+     ],
+     "correcta": 1,
+     "explicacion": "Por eso el segundo prototipo va en cuerina o retazo."
+    }
+   ]
+  },
+  {
+   "unidad": 4,
+   "preguntas": [
+    {
+     "pregunta": "¿Cuándo se coloca el broche del estuche?",
+     "opciones": [
+      "Antes de coser",
+      "Después de coser",
+      "Al final de todo"
+     ],
+     "correcta": 0,
+     "explicacion": "Después no entra el colocador."
+    },
+    {
+     "pregunta": "¿Cómo se seca un estuche moldeado?",
+     "opciones": [
+      "Con secador",
+      "Al sol",
+      "Al aire, a la sombra"
+     ],
+     "correcta": 2,
+     "explicacion": "El calor lo endurece y lo agrieta."
+    },
+    {
+     "pregunta": "¿Cómo se prueba una funda de libreta?",
+     "opciones": [
+      "Con la libreta cerrada",
+      "Con la libreta abierta",
+      "Vacía"
+     ],
+     "correcta": 0,
+     "explicacion": "Cerrada, el lomo pide más cuero."
+    }
+   ]
+  },
+  {
+   "unidad": 5,
+   "preguntas": [
+    {
+     "pregunta": "¿Qué se cose primero en la billetera?",
+     "opciones": [
+      "El contorno",
+      "Lo que después queda encerrado",
+      "El doblez"
+     ],
+     "correcta": 1,
+     "explicacion": "Después de cerrarla no se alcanza."
+    },
+    {
+     "pregunta": "Si M es 900 mm, ¿cuánto mide la tira del cinturón?",
+     "opciones": [
+      "960 mm",
+      "1.110 mm",
+      "1.300 mm"
+     ],
+     "correcta": 1,
+     "explicacion": "900 + 210."
+    },
+    {
+     "pregunta": "¿Dónde nunca va adhesivo en la billetera?",
+     "opciones": [
+      "En los costados",
+      "En la base",
+      "En el borde de arriba"
+     ],
+     "correcta": 2,
+     "explicacion": "Por ahí entran los billetes."
+    }
+   ]
+  },
+  {
+   "unidad": 6,
+   "preguntas": [
+    {
+     "pregunta": "¿Qué define primero una pieza propia?",
+     "opciones": [
+      "El color",
+      "Lo que va adentro",
+      "La costura"
+     ],
+     "correcta": 1,
+     "explicacion": "El objeto manda sobre la medida."
+    },
+    {
+     "pregunta": "¿Cuándo congelás las medidas?",
+     "opciones": [
+      "Cuando el prototipo funciona diez veces",
+      "Cuando queda lindo",
+      "Nunca"
+     ],
+     "correcta": 0,
+     "explicacion": "Seguir ajustando es no terminar."
+    },
+    {
+     "pregunta": "¿Qué se corta antes de pegar la primera pieza?",
+     "opciones": [
+      "Solo el frente",
+      "Todas las piezas",
+      "Nada"
+     ],
+     "correcta": 1,
+     "explicacion": "Así descubrís faltantes a tiempo."
+    }
+   ]
+  }
+ ],
+ "glosario": [
+  {
+   "termino": "Aparado",
+   "definicion": "Unión y costura de las piezas."
+  },
+  {
+   "termino": "Bruñir",
+   "definicion": "Frotar el borde húmedo hasta que queda liso."
+  },
+  {
+   "termino": "Canto",
+   "definicion": "El borde del cuero."
+  },
+  {
+   "termino": "Carne",
+   "definicion": "Lado de adentro, peludo."
+  },
+  {
+   "termino": "Curtido al cromo",
+   "definicion": "Curtido con sales de cromo: blando y resistente al agua."
+  },
+  {
+   "termino": "Curtido vegetal",
+   "definicion": "Curtido con taninos: firme, moldeable y pulible."
+  },
+  {
+   "termino": "Descarne",
+   "definicion": "Capa de abajo del cuero, sin flor. Más débil."
+  },
+  {
+   "termino": "Flor",
+   "definicion": "Lado de afuera, liso."
+  },
+  {
+   "termino": "Holgura",
+   "definicion": "Espacio extra para que el objeto entre."
+  },
+  {
+   "termino": "Margen de costura",
+   "definicion": "Distancia entre la costura y el borde."
+  },
+  {
+   "termino": "Rebajar",
+   "definicion": "Afinar el cuero en una zona."
+  },
+  {
+   "termino": "Sacabocados o tenedor",
+   "definicion": "Herramienta con dientes que abre los agujeros de costura."
+  },
+  {
+   "termino": "Solapa",
+   "definicion": "Parte que cierra doblándose."
+  },
+  {
+   "termino": "Vaqueta",
+   "definicion": "Cuero vacuno firme, habitualmente de curtido vegetal."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "hilo",
+   "nombre": "Largo de hilo",
+   "campos": [
+    "costura_mm"
+   ],
+   "formula": "costura_mm * 5 + 200",
+   "unidad": "mm",
+   "nota": "Si supera 1500, sugerir dos tramos."
+  },
+  {
+   "id": "puntadas",
+   "nombre": "Puntadas",
+   "campos": [
+    "costura_mm"
+   ],
+   "formula": "costura_mm / 4",
+   "unidad": "puntadas",
+   "nota": "Si no es entero, proponer el múltiplo de 4 más cercano."
+  },
+  {
+   "id": "cinturon",
+   "nombre": "Cinturón",
+   "campos": [
+    "M_mm"
+   ],
+   "formula": "largo = M_mm + 210; agujeros = M-50, M-25, M, M+25, M+50 medidos desde el doblez",
+   "unidad": "mm",
+   "nota": "Guía. Comparar siempre con un cinturón propio antes de cortar."
+  }
+ ],
+ "videos": {
+  "tc1": {
+   "id": "ojEs4s8X8Tk",
+   "titulo": "Clase 1: curso básico para trabajar el cuero",
+   "canal": "Tutoriales de cuero",
+   "duracion": "7:22",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=ojEs4s8X8Tk",
+   "nota": ""
+  },
+  "tc2": {
+   "id": "NeDsWV3UlY0",
+   "titulo": "Clase 2: curso básico para trabajar el cuero",
+   "canal": "Tutoriales de cuero",
+   "duracion": "12:43",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=NeDsWV3UlY0",
+   "nota": ""
+  },
+  "tc3": {
+   "id": "2Q1tCdxch5A",
+   "titulo": "Clase 3: curso básico para trabajar el cuero",
+   "canal": "Tutoriales de cuero",
+   "duracion": "9:57",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=2Q1tCdxch5A",
+   "nota": ""
+  },
+  "tc4": {
+   "id": "TLycopPnhcY",
+   "titulo": "Clase 4: curso básico para trabajar el cuero (bordes)",
+   "canal": "Tutoriales de cuero",
+   "duracion": "10:12",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=TLycopPnhcY",
+   "nota": ""
+  },
+  "tc5": {
+   "id": "6HJtE6YZT_c",
+   "titulo": "Clase 5: curso básico para trabajar el cuero (moldes)",
+   "canal": "Tutoriales de cuero",
+   "duracion": "10:27",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=6HJtE6YZT_c",
+   "nota": ""
+  },
+  "tc6": {
+   "id": "dqkAzjoe5Ww",
+   "titulo": "Clase 6: curso básico para trabajar el cuero (billetera)",
+   "canal": "Tutoriales de cuero",
+   "duracion": "15:41",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=dqkAzjoe5Ww",
+   "nota": ""
+  },
+  "tc7": {
+   "id": "Wsjscpe-1og",
+   "titulo": "Clase 7: curso básico para trabajar el cuero (preparar un cinturón)",
+   "canal": "Tutoriales de cuero",
+   "duracion": "8:39",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=Wsjscpe-1og",
+   "nota": ""
+  },
+  "tc8": {
+   "id": "RmdVvpaBisg",
+   "titulo": "Clase 8: curso básico para trabajar el cuero (cinturón)",
+   "canal": "Tutoriales de cuero",
+   "duracion": "16:22",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=RmdVvpaBisg",
+   "nota": ""
+  },
+  "tipos": {
+   "id": "uC0gF4rOo_s",
+   "titulo": "Tipos de cuero: ¿cuál es el mejor para marroquinería?",
+   "canal": "Fabros Ec",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=uC0gF4rOo_s",
+   "nota": ""
+  },
+  "tenedor": {
+   "id": "YQmbaAaIHNA",
+   "titulo": "Herramienta para perforar y poder coser el cuero: tenedor",
+   "canal": "Curtidos Cabezas Tutoriales",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=YQmbaAaIHNA",
+   "nota": ""
+  },
+  "agujerear": {
+   "id": "Eqyl_WN5pVY",
+   "titulo": "Cómo utilizar las herramientas para agujerear el cuero antes de coserlo",
+   "canal": "May Iglesias",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=Eqyl_WN5pVY",
+   "nota": ""
+  },
+  "guarni": {
+   "id": "fgkHSQ0u4sA",
+   "titulo": "Cómo coser cuero a mano, parte 2: costura guarnicionero",
+   "canal": "Centro del Cuero JOMAN",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=fgkHSQ0u4sA",
+   "nota": ""
+  },
+  "dosagujas": {
+   "id": "waZQf824_HQ",
+   "titulo": "Cómo coser cuero a mano con dos agujas",
+   "canal": "Saiserk",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=waZQf824_HQ",
+   "nota": ""
+  },
+  "vivo": {
+   "id": "pGp1_wntZvM",
+   "titulo": "Costura de cuero en vivo",
+   "canal": "Tutoriales de cuero",
+   "duracion": "34:30",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=pGp1_wntZvM",
+   "nota": ""
+  },
+  "doble": {
+   "id": "dPLxjJNOM74",
+   "titulo": "Unir dos piezas de cuero con costura doble a mano",
+   "canal": "Tutoriales de cuero",
+   "duracion": "9:27",
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=dPLxjJNOM74",
+   "nota": ""
+  },
+  "pegar": {
+   "id": "R0U45zQLEdc",
+   "titulo": "7 técnicas para aplicar pegamento en cuero y cómo guardarlo",
+   "canal": "Patricia Campelo",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=R0U45zQLEdc",
+   "nota": ""
+  },
+  "pegar2": {
+   "id": "IhmSa82Im9w",
+   "titulo": "Aprendemos a pegar con adhesivo o cemento de contacto",
+   "canal": "Juana Saldaña",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=IhmSa82Im9w",
+   "nota": ""
+  },
+  "brunir": {
+   "id": "fqFbgfwQZh8",
+   "titulo": "Cómo bruñir cantos de cuero sin herramientas ni productos especiales",
+   "canal": "May Iglesias",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=fqFbgfwQZh8",
+   "nota": ""
+  },
+  "brunir7": {
+   "id": "u-PM4kWtt6Q",
+   "titulo": "Bruñir cantos de cuero en 7 pasos",
+   "canal": "Obradoiro do Coiro",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=u-PM4kWtt6Q",
+   "nota": ""
+  },
+  "tarj1": {
+   "id": "_N8YTIYpovU",
+   "titulo": "Cómo hacer un tarjetero moderno",
+   "canal": "Marko Coronel",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=_N8YTIYpovU",
+   "nota": ""
+  },
+  "tarj2": {
+   "id": "clJOgDg8kr8",
+   "titulo": "Cómo hacer un tarjetero simple de cuero, con plantilla en PDF",
+   "canal": "Penguin Leather Goods",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=clJOgDg8kr8",
+   "nota": ""
+  },
+  "mazo": {
+   "id": "SbFL9uy_d4s",
+   "titulo": "Make a leather playing cards case (molde gratis)",
+   "canal": "MAKESUPPLY",
+   "duracion": null,
+   "idioma": "en",
+   "url": "https://www.youtube.com/watch?v=SbFL9uy_d4s",
+   "nota": "En inglés. Mirá las manos; el molde gratis se baja de su página."
+  },
+  "humedo": {
+   "id": "JvofcU0h-8c",
+   "titulo": "Funda de cuero para navaja, moldeada en húmedo",
+   "canal": "cazadordeconciencia",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=JvofcU0h-8c",
+   "nota": ""
+  },
+  "carpeta": {
+   "id": "0BRQZMobMe8",
+   "titulo": "Cómo hacer una funda o carpeta de cuero paso a paso",
+   "canal": "Te Cuero Tanto",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=0BRQZMobMe8",
+   "nota": ""
+  },
+  "mllav": {
+   "id": "sSyZ8zLk550",
+   "titulo": "Llaveros de cuero simples (molde gratis)",
+   "canal": "MAKESUPPLY",
+   "duracion": null,
+   "idioma": "en",
+   "url": "https://www.youtube.com/watch?v=sSyZ8zLk550",
+   "nota": "En inglés. Mirá las manos."
+  },
+  "mtarj": {
+   "id": "MFDBR_lLNKM",
+   "titulo": "Tarjetero de 3 bolsillos (molde gratis)",
+   "canal": "MAKESUPPLY",
+   "duracion": null,
+   "idioma": "en",
+   "url": "https://www.youtube.com/watch?v=MFDBR_lLNKM",
+   "nota": "En inglés. Es un video viejo con el mismo proceso."
+  },
+  "mbill": {
+   "id": "h9V1hgj_R2Q",
+   "titulo": "Billetera plegable (molde gratis)",
+   "canal": "MAKESUPPLY",
+   "duracion": null,
+   "idioma": "en",
+   "url": "https://www.youtube.com/watch?v=h9V1hgj_R2Q",
+   "nota": "En inglés. En el video cortan con láser; vos cortás a mano."
+  },
+  "mlib": {
+   "id": "Qj1Y1_24Of8",
+   "titulo": "Funda para libreta de bolsillo (molde gratis)",
+   "canal": "MAKESUPPLY",
+   "duracion": null,
+   "idioma": "en",
+   "url": "https://www.youtube.com/watch?v=Qj1Y1_24Of8",
+   "nota": "En inglés. Mirá las manos."
+  },
+  "hebilla": {
+   "id": "BFIm6UJV_hc",
+   "titulo": "Cómo poner una hebilla a un cinturón de cuero",
+   "canal": "Centro del Cuero JOMAN",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=BFIm6UJV_hc",
+   "nota": ""
+  },
+  "cinto": {
+   "id": "4dUMC7HJbu0",
+   "titulo": "Cómo hacer un cinturón de cuero, paso a paso",
+   "canal": "Canal Artesano",
+   "duracion": null,
+   "idioma": "es",
+   "url": "https://www.youtube.com/watch?v=4dUMC7HJbu0",
+   "nota": ""
+  }
+ },
+ "paginas": [
+  {
+   "titulo": "Lista completa: Aprende a trabajar el cuero desde cero",
+   "sitio": "Tutoriales de cuero (YouTube)",
+   "url": "https://www.youtube.com/playlist?list=PLnJy-0Ly8gI-mPim-5-TYjQ8cJ59dZZrV",
+   "para": "Es la columna de videos del curso. La lista está desordenada: seguí el número de cada clase."
+  },
+  {
+   "titulo": "Lista: Unión de piezas de cuero, tejido y costura a mano",
+   "sitio": "Tutoriales de cuero (YouTube)",
+   "url": "https://www.youtube.com/playlist?list=PLnJy-0Ly8gI_WXsr2oJ5Af5bscNFRHLcE",
+   "para": "Seis costuras y uniones para practicar."
+  },
+  {
+   "titulo": "Lista: Cómo hacer billeteras de cuero",
+   "sitio": "YouTube",
+   "url": "https://www.youtube.com/playlist?list=PLXLIWcuxglEsx3GXucWQUqeY6NKVFoPwo",
+   "para": "Más modelos de billetera."
+  },
+  {
+   "titulo": "Punto silla: cómo coser cuero a mano",
+   "sitio": "Tenería Díaz",
+   "url": "https://teneriadiazcl.com/blog/punto-silla-como-coser-cuero-a-mano/",
+   "para": "Referencia de costura: hilo, espaciado y errores."
+  },
+  {
+   "titulo": "Cómo coser cuero a mano",
+   "sitio": "Tanten Moda (Argentina)",
+   "url": "https://tantenmoda.com/blog/como-coser-cuero-a-mano-saddle-stitch/",
+   "para": "La misma costura explicada con palabras de acá."
+  },
+  {
+   "titulo": "Tipos de cuero para bolsos",
+   "sitio": "Tanten Moda (Argentina)",
+   "url": "https://tantenmoda.com/blog/tipos-de-cuero-para-bolsos/",
+   "para": "Qué cuero pedir."
+  },
+  {
+   "titulo": "Mejor pegamento para cuero",
+   "sitio": "TL San Martín",
+   "url": "https://tlsanmartin.com/leather-doctor/mejor-pegamento-para-cuero/",
+   "para": "Preparación, oreo y prensado."
+  },
+  {
+   "titulo": "Acabado de cantos",
+   "sitio": "TL San Martín",
+   "url": "https://tlsanmartin.com/leather-doctor/acabado-de-cantos-profesional/",
+   "para": "Cuándo bruñir y cuándo pintar."
+  },
+  {
+   "titulo": "Todos los moldes gratis para principiantes",
+   "sitio": "MAKESUPPLY",
+   "url": "https://projects.makesupply.co/templates/free-beginner-leather-templates/",
+   "para": "Más de 30 moldes en PDF. Se pueden usar y vender las piezas, pero no compartir el molde."
+  },
+  {
+   "titulo": "Funda para libreta A5 o A6",
+   "sitio": "Deco Cuir",
+   "url": "https://www.decocuir.com/es/blogs/blog-tutoriel-patron-cuir/travel-book-carnet-voyage-tuto",
+   "para": "Otro modelo de funda, con elástico."
+  },
+  {
+   "titulo": "Medida oficial de los billetes: 155 x 65 mm",
+   "sitio": "Banco Central",
+   "url": "https://www.bcra.gob.ar/billetes-y-monedas-en-vigencia/",
+   "para": "Para probar la billetera antes de cortar."
+  }
+ ]
+}
