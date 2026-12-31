@@ -25,8 +25,11 @@ const mm = (id: string, texto: string, min = 1, max = 10000): Campo => ({ id, te
 const plata = (id: string, texto: string): Campo => ({ id, texto, unidad: "$", min: 0, max: 1e9 });
 const redondo = (x: number) => Math.round(x * 100) / 100;
 
-/** Una sola tarjeta: se escribe, el resultado sale ahí mismo y al lado queda el dibujo. */
-function Calculadora({ prefijo, def, iniciales = {} }: { prefijo: string; def: Def; iniciales?: Record<string, string> }) {
+/**
+ * Una sola tarjeta: se escribe, el resultado sale ahí mismo y al lado queda el dibujo.
+ * `dentro`: cuando ya está metida en un recuadro, va sin recuadro propio.
+ */
+function Calculadora({ prefijo, def, iniciales = {}, dentro = false }: { prefijo: string; def: Def; iniciales?: Record<string, string>; dentro?: boolean }) {
   const [textos, setTextos] = useState(iniciales);
   const [u, setU] = useState<F.Unidad>("mm");
   // Los largos se pueden escribir en mm, cm o m: se validan en la unidad elegida y se calculan en mm.
@@ -46,14 +49,14 @@ function Calculadora({ prefijo, def, iniciales = {} }: { prefijo: string; def: D
     def.alCambiar?.(id, valor);
   };
   return (
-    <div className="panel grid gap-5 md:grid-cols-2 md:gap-8">
+    <div className={`grid gap-5 md:grid-cols-2 md:gap-8 ${dentro ? "lg:h-full" : "panel"}`}>
       <div>
         <div className={`grid content-start gap-3 ${def.campos.length > 2 ? "sm:grid-cols-2" : ""}`}>
           {lecturas.map(({ c, t, r }) => {
             const mal = t.trim() !== "" && !r.ok;
             const id = `${prefijo}-${c.id}`;
             return (
-              <div key={c.id}>
+              <div key={c.id} className={c.id === primerLargo ? "sm:col-span-2" : ""}>
                 <label htmlFor={id} className="block text-sm font-bold">
                   {c.texto}
                 </label>
@@ -63,7 +66,7 @@ function Calculadora({ prefijo, def, iniciales = {} }: { prefijo: string; def: D
                   </p>
                 )}
                 <div className="mt-1 flex items-center gap-2">
-                  <input id={id} className="campo max-w-48 min-w-0 text-xl font-bold tabular-nums" inputMode="decimal" autoComplete="off" placeholder={c.ejemplo === undefined ? "0" : `Ej.: ${c.unidad === "mm" ? F.en(c.ejemplo, u).split(" ")[0] : numero(c.ejemplo)}`} value={t} onChange={(e) => poner(c.id, e.target.value)} aria-invalid={mal} aria-describedby={[c.ayuda && `${id}-ayuda`, mal && `${id}-error`].filter(Boolean).join(" ") || undefined} />
+                  <input id={id} className="campo max-w-48 min-w-24 flex-1 text-xl font-bold tabular-nums" inputMode="decimal" autoComplete="off" placeholder={c.ejemplo === undefined ? "0" : `Ej.: ${c.unidad === "mm" ? F.en(c.ejemplo, u).split(" ")[0] : numero(c.ejemplo)}`} value={t} onChange={(e) => poner(c.id, e.target.value)} aria-invalid={mal} aria-describedby={[c.ayuda && `${id}-ayuda`, mal && `${id}-error`].filter(Boolean).join(" ") || undefined} />
                   {c.id === primerLargo ? (
                     <fieldset className="flex gap-0.5 rounded-xl bg-papel p-1">
                       <legend className="sr-only">Unidad de las medidas</legend>
@@ -403,17 +406,18 @@ function useDefinicion(id: string, alPrecio: (costo: number) => void): Def {
   return defs[id]();
 }
 
-function Panel({ id, iniciales, alPrecio = () => {} }: { id: string; iniciales?: Record<string, string>; alPrecio?: (c: number) => void }) {
+function Panel({ id, iniciales, dentro, alPrecio = () => {} }: { id: string; iniciales?: Record<string, string>; dentro?: boolean; alPrecio?: (c: number) => void }) {
   const def = useDefinicion(id, alPrecio);
-  return <Calculadora prefijo={id} def={def} iniciales={iniciales} />;
+  return <Calculadora prefijo={id} def={def} iniciales={iniciales} dentro={dentro} />;
 }
 
-export const CalculadoraCinturon = () => <Panel id="cinturon" />;
+// Estas dos van en las páginas de proyecto, ya dentro de un recuadro.
+export const CalculadoraCinturon = () => <Panel id="cinturon" dentro />;
 
 export function CalculadoraTrenza() {
   const factor = useProgreso()?.factor;
   if (factor === undefined) return <p className="min-h-80">Cargando tu factor…</p>;
-  return <Panel id="trenza" iniciales={{ factor, puntas: "4" }} />;
+  return <Panel id="trenza" iniciales={{ factor, puntas: "4" }} dentro />;
 }
 
 const PESTANAS: Record<string, [string, string]> = {
