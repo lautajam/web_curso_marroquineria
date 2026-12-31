@@ -1,4 +1,4 @@
-// Solo servidor: PDF de moldes que el usuario guardó en public/moldes (no se redistribuyen).
+// Solo servidor: PDF de moldes en public/moldes, de MAKESUPPLY, incluidos con permiso del autor.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 

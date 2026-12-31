@@ -14,10 +14,8 @@ npm test && npm run lint
 
 ## Moldes
 
-Los PDF de MAKESUPPLY van en `public/moldes/`, solo para uso propio; este repositorio no los incluye. El autor permite usarlos y vender las piezas,
-pero **no redistribuir el molde**. Antes de subir la web a un hosting público, borrá esa carpeta y volvé a correr
-`npm run build`: cada proyecto queda solo con el enlace al autor. La carpeta está en `.gitignore`: en una copia nueva, cada
-proyecto muestra solo el enlace al autor hasta que copies los PDF ahí.
+Los PDF de `public/moldes/` son de MAKESUPPLY y se incluyen con permiso del autor para este proyecto.
+El permiso no se extiende a quien copie el repositorio: para otro uso, bajalos desde la página del autor.
 
 ## Tu avance
 
