@@ -17,6 +17,8 @@ const archivos = readdirSync(salida, { recursive: true, withFileTypes: true })
   .filter((d) => d.isFile())
   .map((d) => join(d.parentPath, d.name))
   .filter((f) => !f.endsWith("sw.js"))
+  // Los moldes pesados (unos 40 MB) se guardan recién cuando se abren.
+  .filter((f) => !/moldes[\\/](intermedio|avanzado)[\\/]/.test(f))
   .sort();
 
 const hash = createHash("sha256");

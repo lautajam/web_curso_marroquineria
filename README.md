@@ -14,8 +14,9 @@ npm test && npm run lint
 
 ## Moldes
 
-Los PDF de `public/moldes/` son de MAKESUPPLY y se incluyen con permiso del autor para este proyecto.
-El permiso no se extiende a quien copie el repositorio: para otro uso, bajalos desde la página del autor.
+Los PDF de `public/moldes/` son de MAKESUPPLY, Claridge Leather, Artemis Antler y FavoreLeather, y se incluyen con
+permiso de cada autor. Ese permiso no se extiende a quien copie el repositorio: para otro uso, bajalos desde la página
+del autor.
 
 ## Tu avance
 
@@ -24,5 +25,6 @@ otro dominio. Para pasarlo, usá Ajustes → Exportar e Importar.
 
 ## Sin conexión
 
-Con la web construida (no en `npm run dev`), las páginas, los cuadernillos y los moldes funcionan sin conexión.
+Con la web construida (no en `npm run dev`), las páginas, los cuadernillos y los moldes del curso inicial funcionan sin conexión.
+Los moldes del intermedio y del avanzado, una vez que los abriste.
 Los videos no. En el celular hace falta abrirla desde una dirección `https://` para instalarla.
