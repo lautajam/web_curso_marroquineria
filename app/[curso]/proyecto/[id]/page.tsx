@@ -45,7 +45,8 @@ export default async function Pagina({ params }: Props) {
       <div className="contenedor space-y-10 pt-10">
         {m && (
           <>
-            <section aria-labelledby="molde" className="panel">
+            <section aria-labelledby="molde" className="panel grid items-start gap-6 lg:grid-cols-2">
+              <div>
               <h2 id="molde">Molde</h2>
               <p className="mt-2 font-bold">
                 {m.titulo}, de {m.autor}
@@ -63,11 +64,8 @@ export default async function Pagina({ params }: Props) {
                   Abrir la página del autor
                 </a>
               </div>
-              {curso.videos[m.video] && (
-                <div className="mt-5">
-                  <VideoYoutube video={curso.videos[m.video]} />
-                </div>
-              )}
+              </div>
+              {curso.videos[m.video] && <VideoYoutube video={curso.videos[m.video]} />}
             </section>
             <ListaDeControl id={x.id} />
           </>

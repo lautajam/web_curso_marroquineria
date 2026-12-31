@@ -18,13 +18,12 @@ import { useCronometro } from "@/lib/useCronometro";
 
 function Seccion({ titulo, abierta = false, children }: { titulo: string; abierta?: boolean; children: React.ReactNode }) {
   return (
-    <details open={abierta} className="group rounded-2xl border-2 border-linea bg-fondo open:border-cuero-texto">
-      <summary className="flex min-h-14 list-none items-center gap-3 rounded-2xl px-3 py-2 sm:min-h-18 sm:gap-4 sm:px-4 sm:py-3 [&::-webkit-details-marker]:hidden">
-        <Remache className="group-open:hidden">+</Remache>
-        <Remache className="hidden! group-open:inline-grid!">−</Remache>
+    <details open={abierta} className="group rounded-xl border border-linea bg-superficie">
+      <summary className="flex min-h-14 list-none items-center justify-between gap-3 rounded-xl px-4 py-2 sm:px-5 [&::-webkit-details-marker]:hidden">
         <h2>{titulo}</h2>
+        <span aria-hidden="true" className="text-2xl leading-none text-suave group-open:rotate-45">+</span>
       </summary>
-      <div className="px-3 pb-4 sm:px-6 sm:pb-5">{children}</div>
+      <div className="px-4 pb-4 sm:px-5 sm:pb-5">{children}</div>
     </details>
   );
 }
@@ -80,22 +79,22 @@ export function VistaClase({ n }: { n: number }) {
               </Link>
               {" · "}Semana {k.semana}
             </p>
-            <h1 className="mt-3" style={{ fontSize: "clamp(1.75rem, 7vw, 3.5rem)", lineHeight: 1.1 }}>
-              <span className="block text-lg sm:text-2xl">Clase {n}</span>
+            <h1 className="mt-1">
+              <span className="block font-sans text-sm text-cuero-texto">Clase {n}</span>
               {k.titulo}
             </h1>
-            <p className="mt-2 sm:mt-3 sm:text-xl">{k.objetivo}</p>
-            <div role="group" aria-label="Cómo ver la clase" className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:gap-3">
-              <button type="button" className={`boton boton-grande ${taller ? "boton-hueco" : "boton-sobre"}`} onClick={() => modo("taller")} disabled={!p} aria-pressed={taller}>
+            <p className="mt-2 text-suave">{k.objetivo}</p>
+            <div role="group" aria-label="Cómo ver la clase" className="mt-4 flex flex-wrap gap-2 *:flex-1 sm:*:flex-none">
+              <button type="button" className={`boton whitespace-nowrap ${taller ? "boton-hueco" : "boton-sobre"}`} onClick={() => modo("taller")} disabled={!p} aria-pressed={taller}>
                 Modo taller
               </button>
-              <button type="button" className="boton boton-grande boton-hueco" aria-pressed={!taller} onClick={() => modo("completa")} disabled={!p}>
+              <button type="button" className={`boton whitespace-nowrap ${taller ? "boton-sobre" : "boton-hueco"}`} aria-pressed={!taller} onClick={() => modo("completa")} disabled={!p}>
                 Vista completa
               </button>
             </div>
           </div>
           {proy && (
-            <Link href={ruta(`/proyecto/${proy.id}/`)} className="flex w-full items-center gap-3 rounded-2xl bg-papel p-3 text-tinta shadow-[0_6px_0_var(--cuero-hondo)] md:block md:w-64 md:rotate-2 md:p-4">
+            <Link href={ruta(`/proyecto/${proy.id}/`)} className="flex w-full items-center gap-3 rounded-xl border border-linea bg-superficie p-3 md:block md:w-52">
               <span className="block w-20 flex-none md:w-full">
                 <Ilustracion curso={slug} id={proy.id} />
               </span>
@@ -123,7 +122,7 @@ export function VistaClase({ n }: { n: number }) {
           <h2 className="mb-3">Reloj de la clase</h2>
           <BarraPlan plan={k.plan} crono={crono} />
         </aside>
-      <div className="min-w-0 space-y-4">
+      <div className="min-w-0 space-y-2">
         <Seccion titulo="Materiales" abierta>
           <ul className="grid gap-2 sm:grid-cols-2">
             {k.materiales.map((m, i) => (
@@ -161,7 +160,7 @@ export function VistaClase({ n }: { n: number }) {
         <Seccion titulo="Ideas clave">
           <ul className="space-y-3">
             {k.claves.map((x) => (
-              <li key={x} className="panel max-w-none sm:text-xl">
+              <li key={x} className="max-w-none border-l-2 border-cuero py-0.5 pl-3">
                 {x}
               </li>
             ))}
@@ -185,7 +184,7 @@ export function VistaClase({ n }: { n: number }) {
         <Seccion titulo="Pasos">
           <ol className="space-y-4">
             {k.pasos.map((x, i) => (
-              <li key={x} className="flex max-w-none items-center gap-3 sm:gap-4 sm:text-xl">
+              <li key={x} className="flex max-w-none items-center gap-3">
                 <Remache>{i + 1}</Remache>
                 {x}
               </li>
@@ -200,7 +199,7 @@ export function VistaClase({ n }: { n: number }) {
           <ul className="space-y-2">
             {k.errores.map((e) => (
               <li key={e.error}>
-                <details className="panel py-2">
+                <details className="rounded-lg border border-linea px-3 py-1">
                   <summary className="min-h-11 content-center font-bold">{e.error}</summary>
                   <p className="pt-2">{e.arreglo}</p>
                 </details>
@@ -240,7 +239,7 @@ export function VistaClase({ n }: { n: number }) {
         {a.hecha ? (
           <section className="panel" aria-label="Clase terminada">
             <h2>Clase {n} terminada</h2>
-            <div className="mt-3 flex h-10 rounded-xl bg-cuero px-2 text-sobre-cuero" role="img" aria-label={`${p ? hechas(curso, p).length : 0} de ${curso.clases.length} puntadas cosidas`}>
+            <div className="mt-3 flex h-6" role="img" aria-label={`${p ? hechas(curso, p).length : 0} de ${curso.clases.length} puntadas cosidas`}>
               {curso.clases.map((x) => (
                 <span key={x.n} className="h-full flex-1">
                   <Puntada hecha={!!p?.clases[x.n]?.hecha} nueva={recienHecha && x.n === n} />
@@ -291,15 +290,26 @@ export function VistaClase({ n }: { n: number }) {
             </div>
           </section>
         ) : (
-          <button type="button" className="boton boton-lleno boton-grande w-full" onClick={terminar} disabled={!p}>
-            Terminé la clase
-          </button>
+          <div className="panel flex flex-wrap items-center justify-between gap-3">
+            <p>Cuando termines, se cose la puntada {n}.</p>
+            <button type="button" className="boton boton-lleno boton-grande max-sm:w-full" onClick={terminar} disabled={!p}>
+              Terminé la clase
+            </button>
+          </div>
         )}
       </div>
 
-      <nav aria-label="Otras clases" className="mt-6 flex justify-between gap-3">
-        {n > 1 ? <Link className="enlace inline-flex min-h-11 items-center" href={ruta(`/clase/${n - 1}/`)}>Clase anterior</Link> : <span />}
-        {n < curso.clases.length && <Link className="enlace inline-flex min-h-11 items-center" href={ruta(`/clase/${n + 1}/`)}>Clase siguiente</Link>}
+      <nav aria-label="Otras clases" className="mt-4 grid gap-3 sm:grid-cols-2">
+        {[n - 1, n + 1].map((m) => {
+          const otra = curso.clases[m - 1];
+          if (!otra) return <span key={m} className="max-sm:hidden" />;
+          return (
+            <Link key={m} href={ruta(`/clase/${m}/`)} className={`rounded-xl border border-linea p-4 hover:border-cuero ${m > n ? "sm:text-right" : ""}`}>
+              <span className="block text-sm text-suave">{m < n ? "← Clase anterior" : "Clase siguiente →"}</span>
+              <span className="titulo-item block">{otra.titulo}</span>
+            </Link>
+          );
+        })}
       </nav>
       </div>
       </div>

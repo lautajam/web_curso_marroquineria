@@ -10,7 +10,7 @@ export default function Pagina() {
       <Portada titulo="Cuestionarios">
         <p>Tres preguntas por unidad.</p>
       </Portada>
-      <div className="contenedor max-w-3xl pt-8">
+      <div className="contenedor pt-8">
         <ListaCuestionarios />
       </div>
     </>

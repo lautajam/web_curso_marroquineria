@@ -20,7 +20,7 @@ export default async function Pagina({ params }: Props) {
   const n = Number((await params).unidad);
   return (
     <>
-      <Portada titulo={curso.unidades[n - 1].titulo}>
+      <Portada angosta titulo={curso.unidades[n - 1].titulo}>
         <p>Cuestionario de la unidad {n}</p>
       </Portada>
       <div className="contenedor max-w-3xl pt-8">

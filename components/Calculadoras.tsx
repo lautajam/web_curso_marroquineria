@@ -25,7 +25,7 @@ const mm = (id: string, texto: string, min = 1, max = 10000): Campo => ({ id, te
 const plata = (id: string, texto: string): Campo => ({ id, texto, unidad: "$", min: 0, max: 1e9 });
 const redondo = (x: number) => Math.round(x * 100) / 100;
 
-/** A la izquierda se escribe; a la derecha, la mesa con el dibujo y el resultado. */
+/** Una sola tarjeta: se escribe, el resultado sale ahí mismo y al lado queda el dibujo. */
 function Calculadora({ prefijo, def, iniciales = {} }: { prefijo: string; def: Def; iniciales?: Record<string, string> }) {
   const [textos, setTextos] = useState(iniciales);
   const lecturas = def.campos.map((c) => ({ c, t: textos[c.id] ?? "", r: F.leerNumero(textos[c.id] ?? "", c.min, c.max, c.unidad ?? "") }));
@@ -37,55 +37,58 @@ function Calculadora({ prefijo, def, iniciales = {} }: { prefijo: string; def: D
     def.alCambiar?.(id, valor);
   };
   return (
-    <div className="grid gap-4 md:grid-cols-[2fr_3fr] md:gap-6">
-      <div className="panel flex flex-col gap-4">
-        {lecturas.map(({ c, t, r }) => {
-          const mal = t.trim() !== "" && !r.ok;
-          const id = `${prefijo}-${c.id}`;
-          return (
-            <div key={c.id}>
-              <label htmlFor={id} className="block font-bold">
-                {c.texto}
-              </label>
-              <div className="mt-1 flex items-center gap-3">
-                <input id={id} className="campo min-w-0 text-center font-serif text-3xl font-bold" inputMode="decimal" autoComplete="off" placeholder="0" value={t} onChange={(e) => poner(c.id, e.target.value)} aria-invalid={mal} aria-describedby={mal ? `${id}-error` : undefined} />
-                <span className="w-10 flex-none text-xl font-bold">{c.unidad}</span>
+    <div className="panel grid gap-5 md:grid-cols-2 md:gap-8">
+      <div>
+        <div className="grid gap-3">
+          {lecturas.map(({ c, t, r }) => {
+            const mal = t.trim() !== "" && !r.ok;
+            const id = `${prefijo}-${c.id}`;
+            return (
+              <div key={c.id}>
+                <label htmlFor={id} className="block text-sm font-bold">
+                  {c.texto}
+                </label>
+                <div className="mt-1 flex items-center gap-2">
+                  <input id={id} className="campo max-w-48 min-w-0 text-xl font-bold tabular-nums" inputMode="decimal" autoComplete="off" placeholder="0" value={t} onChange={(e) => poner(c.id, e.target.value)} aria-invalid={mal} aria-describedby={mal ? `${id}-error` : undefined} />
+                  <span className="text-suave">{c.unidad}</span>
+                </div>
+                {mal && !r.ok && (
+                  <p id={`${id}-error`} role="alert" className="mt-1 text-sm font-bold">
+                    {r.error}
+                  </p>
+                )}
               </div>
-              {mal && !r.ok && (
-                <p id={`${id}-error`} role="alert" className="mt-1 font-bold">
-                  {r.error}
-                </p>
-              )}
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
         {def.ejemplos && (
-          <div className="flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-suave">
+            <span>Probar con</span>
             {def.ejemplos.map((e, i) => (
               <button key={i} type="button" className="boton" onClick={() => setTextos(Object.fromEntries(Object.entries(e).map(([k, v]) => [k, numero(v).replace(/\./g, "")])))}>
-                Probar {Object.values(e).map(numero).join(" / ")}
+                {Object.values(e).map(numero).join(" / ")}
               </button>
             ))}
           </div>
         )}
-        <p className="mt-auto border-t-2 border-dashed border-linea pt-3 font-bold">{def.regla}</p>
+        <div className="mt-5 border-t border-linea pt-4" aria-live="polite">
+          {salida?.error ? (
+            <p className="font-bold">{salida.error}</p>
+          ) : salida ? (
+            <div className="space-y-2">
+              <p className="font-serif text-[1.35rem] font-bold text-cuero-texto">{salida.titulo}</p>
+              <p className="text-suave tabular-nums">{salida.cuenta}</p>
+              {salida.extra}
+            </div>
+          ) : (
+            <>
+              <p>{def.espera}</p>
+              <p className="mt-1 text-sm text-suave">{def.regla}</p>
+            </>
+          )}
+        </div>
       </div>
-      <div className="tapete flex min-h-80 flex-col items-center justify-center gap-4 p-4 text-center sm:p-6" aria-live="polite">
-        {def.dibujo(salida && !salida.error ? valores : null)}
-        {salida?.error ? (
-          <p className="text-xl font-bold">{salida.error}</p>
-        ) : salida ? (
-          <>
-            <p className="font-serif font-bold" style={{ fontSize: "clamp(1.75rem, 5vw, 3rem)", lineHeight: 1.15 }}>
-              {salida.titulo}
-            </p>
-            <p>{salida.cuenta}</p>
-            {salida.extra}
-          </>
-        ) : (
-          <p className="text-xl">{def.espera}</p>
-        )}
-      </div>
+      <div className="tapete flex min-h-56 flex-col items-center justify-center self-stretch p-2 sm:p-5">{def.dibujo(salida && !salida.error ? valores : null)}</div>
     </div>
   );
 }
@@ -121,25 +124,44 @@ function Costurita({ cantidad }: { cantidad: number }) {
   );
 }
 
-/** Dibujo sin escala: el doblez a la izquierda y los cinco agujeros ampliados. */
-function Tira({ agujeros }: { agujeros: number[] }) {
-  const xs = [96, 156, 216, 276, 336];
+/** Plano sin escala: hebilla, pasador, doblez, los cinco agujeros y la cota M. */
+function Tira({ m, agujeros }: { m?: number; agujeros?: number[] }) {
+  const xs = [220, 260, 300, 340, 380];
   return (
-    <svg viewBox="0 0 400 130" className="h-auto w-full" role="img" aria-label={`Tira con el doblez y cinco agujeros a ${agujeros.map(numero).join(", ")} milímetros del doblez`}>
-      <path d="M20 44H365L392 65 365 86H20C8 86 8 44 20 44Z" fill="#a8622f" />
-      <path d="M20 86h38v14H24c-10 0-14-10-4-14z" fill="#74401e" />
-      <path d="M26 50v30" stroke="#fff" strokeWidth="2" strokeDasharray="5 4" />
-      <path d="M50 34l-8 62M62 34l-8 62" stroke="var(--fondo)" strokeWidth="4" />
+    <svg
+      viewBox="0 0 460 170"
+      className="h-auto w-full max-w-xl"
+      role="img"
+      aria-label={agujeros ? `Cinturón con cinco agujeros a ${agujeros.map(numero).join(", ")} milímetros del doblez` : "Plano del cinturón: hebilla, doblez y cinco agujeros"}
+    >
+      <rect x="62" y="56" width="340" height="42" fill="#a8622f" />
+      <path d="M402 56l40 21-40 21z" fill="#a8622f" />
+      <path d="M118 63H398L424 77 398 91H118" fill="none" stroke="#f4e3d0" strokeWidth="1.5" strokeDasharray="6 5" />
+      <rect x="28" y="44" width="50" height="66" rx="12" fill="none" stroke="#b9b2a8" strokeWidth="8" />
+      <path d="M76 77H36" stroke="#d8d2c8" strokeWidth="6" strokeLinecap="round" />
+      <rect x="98" y="50" width="16" height="54" rx="5" fill="#74401e" />
       {xs.map((x, i) => (
         <g key={x}>
-          <circle cx={x} cy="65" r={i === 2 ? 7 : 5} fill="var(--fondo)" />
-          <text x={x} y={i % 2 ? 112 : 32} textAnchor="middle" fontSize="16" fontWeight={i === 2 ? 700 : 400} fill="currentColor">
-            {numero(agujeros[i])}
-          </text>
+          <circle cx={x} cy="77" r={i === 2 ? 7 : 5} fill="#1c1210" />
+          {agujeros && (
+            <text x={x} y="38" textAnchor="middle" fontSize="19" fontWeight={i === 2 ? 700 : 400} fill="currentColor">
+              {numero(agujeros[i])}
+            </text>
+          )}
         </g>
       ))}
-      <text x="4" y="126" fontSize="15" fill="currentColor">
+      <g stroke="currentColor" strokeWidth="1.2" opacity="0.7">
+        <path d="M78 110v34M300 90v54" strokeDasharray="4 4" />
+        <path d="M78 136H300M84 131l-6 5 6 5M294 131l6 5-6 5" fill="none" />
+      </g>
+      <text x="189" y="128" textAnchor="middle" fontSize="18" fill="currentColor">
+        {m === undefined ? "M" : `M = ${numero(m)} mm`}
+      </text>
+      <text x="78" y="162" textAnchor="middle" fontSize="18" fill="currentColor">
         doblez
+      </text>
+      <text x="300" y="162" textAnchor="middle" fontSize="18" fill="currentColor">
+        agujero que usás
       </text>
     </svg>
   );
@@ -229,7 +251,7 @@ function useDefinicion(id: string, alPrecio: (costo: number) => void): Def {
       espera: "Acá aparece cuánto hilo cortar.",
       calcular: (v) => {
         const r = F.hilo(v.largo);
-        return { titulo: `Cortá ${F.medida(r.largo)} de hilo`, cuenta: r.cuenta, extra: r.dosTramos && <p className="panel">Pasa de 150 cm: cosé en dos tramos.</p> };
+        return { titulo: `Cortá ${F.medida(r.largo)} de hilo`, cuenta: r.cuenta, extra: r.dosTramos && <p className="rounded-lg bg-papel px-3 py-2 text-sm">Pasa de 150 cm: cosé en dos tramos.</p> };
       },
       dibujo: (v) => <Carretel dos={!!v && F.hilo(v.largo).dosTramos} />,
     }),
@@ -244,9 +266,9 @@ function useDefinicion(id: string, alPrecio: (costo: number) => void): Def {
           titulo: r.exacto ? `${numero(r.cantidad)} puntadas` : "No da un número entero",
           cuenta: r.cuenta,
           extra: !r.exacto && (
-            <ul className="space-y-2">
+            <ul className="space-y-1">
               {r.opciones.map((o) => (
-                <li key={o.costura} className="panel">
+                <li key={o.costura} className="rounded-lg bg-papel px-3 py-2 text-sm">
                   Con {numero(o.costura)} mm son {o.puntadas} puntadas ({o.costura} ÷ 4)
                 </li>
               ))}
@@ -274,14 +296,7 @@ function useDefinicion(id: string, alPrecio: (costo: number) => void): Def {
           ),
         };
       },
-      dibujo: (v) =>
-        v ? (
-          <Tira agujeros={F.cinturon(v.m).agujeros} />
-        ) : (
-          <span className="block w-full max-w-sm">
-            <Ilustracion curso="cuero1" id="P6" />
-          </span>
-        ),
+      dibujo: (v) => <Tira m={v?.m} agujeros={v ? F.cinturon(v.m).agujeros : undefined} />,
     }),
     tachas: () => ({
       campos: [mm("largo", "De la primera a la última tacha", 1, 3000), mm("sep", "Separación que querés", 1, 3000)],
@@ -421,7 +436,7 @@ function Pestanas({ busqueda }: { busqueda: string }) {
 
   return (
     <>
-      <div role="tablist" aria-label="Calculadoras" className="mb-5 grid grid-cols-3 gap-2 sm:flex sm:gap-3">
+      <div role="tablist" aria-label="Calculadoras" className="mb-4 flex flex-wrap gap-2">
         {ids.map((id, i) => (
           <button
             key={id}
@@ -431,7 +446,7 @@ function Pestanas({ busqueda }: { busqueda: string }) {
             aria-selected={i === activa}
             aria-controls={`panel-${id}`}
             tabIndex={i === activa ? 0 : -1}
-            className={`boton flex-1 flex-col gap-0! py-3! ${i === activa ? "boton-lleno" : ""}`}
+            className={`boton ${i === activa ? "boton-lleno" : ""}`}
             onClick={() => setActiva(i)}
             onKeyDown={(e) => {
               const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -442,8 +457,8 @@ function Pestanas({ busqueda }: { busqueda: string }) {
               document.getElementById(`tab-${ids[j]}`)?.focus();
             }}
           >
-            <span className="font-serif sm:text-2xl">{PESTANAS[id][0]}</span>
-            <span className="text-sm font-normal max-sm:sr-only">{PESTANAS[id][1]}</span>
+            {PESTANAS[id][0]}
+            <span className="sr-only">: {PESTANAS[id][1]}</span>
           </button>
         ))}
       </div>

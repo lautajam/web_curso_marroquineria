@@ -9,7 +9,7 @@ export function BarraPlan({ plan, crono, compacta = false }: { plan: Clase["plan
   const usado = crono.ms > 0 || crono.corriendo;
   return (
     <div>
-      <div className="flex h-4 gap-0.5" aria-hidden="true">
+      <div className="flex h-1.5 gap-1" aria-hidden="true">
         {plan.map((b, i) => {
           const avance = Math.min(1, Math.max(0, (crono.ms - previo(plan, i)) / (b.min * 60000)));
           return (
@@ -20,14 +20,14 @@ export function BarraPlan({ plan, crono, compacta = false }: { plan: Clase["plan
         })}
       </div>
       <p className={compacta ? "mt-2" : "mt-3"}>
-        <span className="font-bold tabular-nums" style={{ fontSize: compacta ? "2rem" : "1.75rem" }} role="timer">
+        <span className="block font-serif text-3xl font-bold tabular-nums" role="timer">
           {crono.terminado ? "Tiempo cumplido" : reloj(crono.resta)}
-        </span>{" "}
-        <span aria-live="polite" className="max-sm:block">
+        </span>
+        <span aria-live="polite" className="block text-sm text-suave">
           Bloque {crono.bloque + 1} de {plan.length}: {actual.actividad} ({actual.min} min)
         </span>
       </p>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2 *:flex-1">
         <button type="button" className="boton" onClick={crono.alternar} disabled={crono.terminado}>
           {crono.corriendo ? "Pausar reloj" : usado ? "Seguir reloj" : "Iniciar reloj"}
         </button>

@@ -5,27 +5,24 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useCurso } from "@/lib/contexto";
 
-/** Una puntada sobre el cuero: dos agujeros y, si la clase está hecha, el hilo. */
+/** Una puntada: inclinada y llena si la clase está hecha, apenas marcada si no. */
 export function Puntada({ hecha, nueva = false }: { hecha: boolean; nueva?: boolean }) {
   const quieto = useReducedMotion();
   return (
     <svg viewBox="0 0 24 24" className="h-full w-full" aria-hidden="true">
-      <circle cx="5" cy="17" r="2.6" fill="#000" opacity="0.42" />
-      <circle cx="19" cy="7" r="2.6" fill="#000" opacity="0.42" />
-      {!hecha && <path d="M7.5 15.2 L16.5 8.8" stroke="currentColor" strokeWidth="1.6" strokeDasharray="1.5 2.5" opacity="0.55" />}
-      {hecha && (
-        <>
-          <motion.path
-            d="M5 17 L19 7"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="4.6"
-            strokeLinecap="round"
-            initial={nueva && !quieto ? { pathLength: 0 } : false}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-          />
-        </>
+      {hecha ? (
+        <motion.path
+          d="M6 17 L18 7"
+          fill="none"
+          stroke="var(--cuero)"
+          strokeWidth="4"
+          strokeLinecap="round"
+          initial={nueva && !quieto ? { pathLength: 0 } : false}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.6, ease: "easeInOut" }}
+        />
+      ) : (
+        <path d="M6 17 L18 7" stroke="var(--linea-fuerte)" strokeWidth="3" strokeLinecap="round" />
       )}
     </svg>
   );
@@ -34,7 +31,7 @@ export function Puntada({ hecha, nueva = false }: { hecha: boolean; nueva?: bool
 export function CosturaChica({ hechas }: { hechas: number[] }) {
   const { curso } = useCurso();
   return (
-    <span className="flex h-4 w-full max-w-64 items-center rounded-full bg-cuero px-1.5 text-sobre-cuero" aria-hidden="true">
+    <span className="flex h-3 w-full max-w-64 items-center" aria-hidden="true">
       {curso.clases.map((c) => (
         <span key={c.n} className="h-full flex-1">
           <Puntada hecha={hechas.includes(c.n)} />
@@ -53,18 +50,18 @@ export function CosturaGrande({ hechas }: { hechas: number[] | null }) {
   return (
     <section aria-labelledby="costura">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 id="costura">Tu costura</h2>
-        <p className="font-bold">{hechas ? `${hechas.length} de ${total} clases hechas` : " "}</p>
+        <h2 id="costura">Tu avance</h2>
+        <p className="text-suave">{hechas ? `${hechas.length} de ${total} clases hechas` : " "}</p>
       </div>
-      <ol className="mt-3 grid grid-cols-6 gap-y-1.5 text-sobre-cuero sm:grid-cols-8 lg:grid-cols-[repeat(var(--puntadas),minmax(0,1fr))]" style={{ "--puntadas": total > 24 ? Math.ceil(total / 2) : total } as React.CSSProperties}>
+      <ol
+        className="mt-3 grid grid-cols-[repeat(var(--angosto),minmax(0,1fr))] rounded-xl border border-linea bg-superficie p-2 lg:grid-cols-[repeat(var(--ancho),minmax(0,1fr))]"
+        style={{ "--angosto": total === 28 ? 7 : 8, "--ancho": total > 24 ? Math.ceil(total / 2) : total } as React.CSSProperties}
+      >
         {curso.clases.map((k) => (
-          <li
-            key={k.n}
-            className="border-y-2 sm:border-y-4 border-cuero-hondo bg-cuero max-sm:[&:nth-child(6n)]:rounded-r-xl max-sm:[&:nth-child(6n+1)]:rounded-l-xl sm:max-lg:[&:nth-child(8n)]:rounded-r-2xl sm:max-lg:[&:nth-child(8n+1)]:rounded-l-2xl lg:first:rounded-l-2xl lg:last:rounded-r-2xl"
-          >
+          <li key={k.n}>
             <Link
               href={ruta(`/clase/${k.n}/`)}
-              className="flex h-11 items-center sm:h-14 justify-center rounded-lg hover:bg-cuero-hondo focus-visible:-outline-offset-4 focus-visible:outline-sobre-cuero"
+              className="flex h-11 items-center justify-center rounded-md hover:bg-papel focus-visible:-outline-offset-2"
               aria-label={`Clase ${k.n}: ${k.titulo}${hechas?.includes(k.n) ? " (hecha)" : ""}`}
               title={`Clase ${k.n}: ${k.titulo}`}
               onMouseEnter={() => setFoco(k.n)}
@@ -72,7 +69,7 @@ export function CosturaGrande({ hechas }: { hechas: number[] | null }) {
               onFocus={() => setFoco(k.n)}
               onBlur={() => setFoco(null)}
             >
-              <span className="block h-7 w-7 sm:h-9 sm:w-9">
+              <span className="block h-6 w-6">
                 <Puntada hecha={!!hechas?.includes(k.n)} />
               </span>
             </Link>

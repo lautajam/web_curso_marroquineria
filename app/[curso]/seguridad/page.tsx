@@ -9,7 +9,7 @@ export default async function Pagina({ params }: Params) {
   return (
     <>
       <Portada titulo="Seguridad" />
-      <ol className="contenedor max-w-3xl space-y-4 pt-8 text-xl">
+      <ol className="contenedor grid gap-3 pt-6 md:grid-cols-2">
         {curso.seguridad.map((r, i) => (
           <li key={r} className="panel flex max-w-none items-center gap-4">
             <Remache>{i + 1}</Remache>

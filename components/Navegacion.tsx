@@ -33,10 +33,10 @@ export function Encabezado() {
   const p = useProgreso();
   const lista = p ? hechas(curso, p) : [];
   return (
-    <header className="no-imprimir border-b-2 border-linea bg-fondo">
+    <header className="no-imprimir border-b border-linea bg-fondo">
       <div className="contenedor flex min-h-14 items-center justify-between gap-4 py-1 sm:min-h-16 sm:py-2">
         <Link href={a("/")} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center text-hilo md:flex-none md:w-44 lg:w-64">
-          <span className="font-serif text-base font-bold sm:mb-1 sm:text-xl text-tinta md:text-base lg:text-xl">{curso.titulo}</span>
+          <span className="mb-1 font-serif text-base font-bold text-tinta">{curso.titulo}</span>
           <CosturaChica hechas={lista} />
           <span className="sr-only">
             {lista.length} de {curso.clases.length} clases hechas. Ir a Hoy
@@ -48,7 +48,7 @@ export function Encabezado() {
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex gap-1">
             <li>
-              <Link href="/" className="flex min-h-12 items-center rounded-full px-2.5 font-bold hover:bg-cuero-claro lg:px-4">
+              <Link href="/" className="flex min-h-12 items-center border-b-2 border-transparent px-2.5 text-base text-suave hover:text-tinta lg:px-3.5">
                 Cursos
               </Link>
             </li>
@@ -57,7 +57,7 @@ export function Encabezado() {
                 <Link
                   href={a(s.href)}
                   aria-current={activa(ruta, s) ? "page" : undefined}
-                  className="flex min-h-12 items-center rounded-full px-2.5 font-bold lg:px-4 hover:bg-cuero-claro aria-[current=page]:bg-cuero aria-[current=page]:text-sobre-cuero"
+                  className="flex min-h-12 items-center border-b-2 border-transparent px-2.5 text-base text-suave hover:text-tinta aria-[current=page]:border-cuero aria-[current=page]:font-bold aria-[current=page]:text-tinta lg:px-3.5"
                 >
                   {s.texto}
                 </Link>
@@ -81,9 +81,9 @@ export function BarraInferior() {
             <Link
               href={a(s.href)}
               aria-current={activa(ruta, s) ? "page" : undefined}
-              className="flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[14px] aria-[current=page]:bg-cuero aria-[current=page]:font-bold aria-[current=page]:text-sobre-cuero"
+              className="flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[13px] text-suave aria-[current=page]:font-bold aria-[current=page]:text-cuero-texto"
             >
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={s.icono} />
               </svg>
               {s.texto}

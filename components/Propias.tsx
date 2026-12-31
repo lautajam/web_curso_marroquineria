@@ -95,7 +95,7 @@ export function CartaDeColores() {
           </li>
         ))}
       </ul>
-      {!p.muestras.length && <p>Todavía no cargaste muestras.</p>}
+      {!p.muestras.length && <p className="tapete max-w-none p-10 text-center">Todavía no cargaste muestras.</p>}
     </div>
   );
 }
@@ -331,7 +331,7 @@ export function Fichas() {
           <section key={f.id} className={`panel space-y-4 ${imprimir && imprimir !== f.id ? "print:hidden" : ""}`}>
             <Texto etiqueta="Nombre del modelo" valor={f.nombre} alCambiar={(v) => cambiar(f.id, (y) => ({ ...y, nombre: v }))} />
             {f.piezas.map((z) => (
-              <div key={z.id} className="grid grid-cols-2 gap-2 border-b-2 border-dashed border-linea pb-3 sm:grid-cols-3 lg:grid-cols-7 print:grid-cols-7">
+              <div key={z.id} className="grid grid-cols-2 gap-2 border-b border-linea pb-3 sm:grid-cols-3 lg:grid-cols-7 print:grid-cols-7">
                 {CAMPOS_PIEZA.map(([campo, etiqueta]) => (
                   <Texto key={campo} etiqueta={etiqueta} valor={z[campo]} alCambiar={(v) => cambiar(f.id, (y) => ({ ...y, piezas: y.piezas.map((w) => (w.id === z.id ? { ...w, [campo]: v } : w)) }))} />
                 ))}
@@ -363,7 +363,7 @@ export function Fichas() {
           </section>
         );
       })}
-      {!p.fichas.length && <p>Todavía no hay fichas. Una ficha por modelo.</p>}
+      {!p.fichas.length && <p className="tapete max-w-none p-10 text-center">Todavía no hay fichas. Una ficha por modelo.</p>}
     </div>
   );
 }

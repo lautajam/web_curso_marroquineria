@@ -32,78 +32,79 @@ export function Ajustes() {
   }
 
   return (
-    <fieldset className="min-w-0 space-y-10" disabled={!avances}>
-      <section className="panel space-y-5">
-        <label className="block max-w-sm">
-          <span className="block font-bold">Tu nombre (para la constancia)</span>
-          <input className="campo" autoComplete="name" value={p.nombre} onChange={(e) => {
+    <fieldset className="min-w-0 space-y-5" disabled={!avances}>
+      <Grupo titulo="Preferencias">
+        <Fila titulo="Tu nombre" ayuda="Sale en la constancia." para="nombre">
+          <input id="nombre" className="campo sm:w-80" autoComplete="name" value={p.nombre} onChange={(e) => {
             const v = e.target.value;
             actualizarPreferencias((x) => {
               x.nombre = v;
             });
           }} />
-        </label>
-        <div>
-          <p className="font-bold">Días de clase</p>
-          <ElegirDias dias={p.dias} />
-        </div>
-        <fieldset>
-          <legend className="font-bold">Tema</legend>
-          {(["sistema", "claro", "oscuro"] as Tema[]).map((t) => (
-            <label key={t} className="casilla">
-              <input type="radio" name="tema" checked={p.tema === t} onChange={() => actualizarPreferencias((x) => void (x.tema = t))} />
-              {t === "sistema" ? "Como el sistema" : t === "claro" ? "Claro" : "Oscuro"}
-            </label>
-          ))}
-        </fieldset>
-        <label className="casilla">
-          <input type="checkbox" checked={p.sonido} onChange={(e) => {
+        </Fila>
+        <Fila titulo="Días de clase" ayuda="Son dos por semana.">
+          <div className="sm:w-80">
+            <ElegirDias dias={p.dias} />
+          </div>
+        </Fila>
+        <Fila titulo="Tema">
+          <fieldset className="flex rounded-xl border border-linea bg-fondo p-1 sm:w-80">
+            <legend className="sr-only">Tema</legend>
+            {(["sistema", "claro", "oscuro"] as Tema[]).map((t) => (
+              <label key={t} className="flex min-h-10 flex-1 cursor-pointer items-center justify-center rounded-lg px-3 text-suave has-checked:bg-cuero has-checked:font-bold has-checked:text-sobre-cuero has-focus-visible:outline-2 has-focus-visible:outline-hilo">
+                <input type="radio" name="tema" className="sr-only" checked={p.tema === t} onChange={() => actualizarPreferencias((x) => void (x.tema = t))} />
+                {t === "sistema" ? "Sistema" : t === "claro" ? "Claro" : "Oscuro"}
+              </label>
+            ))}
+          </fieldset>
+        </Fila>
+        <Fila titulo="Sonido" ayuda="Al cambiar de bloque en el reloj." para="sonido">
+          <input id="sonido" type="checkbox" role="switch" className="interruptor" checked={p.sonido} onChange={(e) => {
             const v = e.target.checked;
             actualizarPreferencias((x) => {
               x.sonido = v;
             });
           }} />
-          Sonido al cambiar de bloque
-        </label>
-      </section>
+        </Fila>
+      </Grupo>
 
-      <section aria-labelledby="copia" className="panel">
-        <h2 id="copia">Copia de tu avance</h2>
-        <p>Tu avance vive solo en este navegador. Exportalo cada tanto.</p>
-        <div className="mt-3 flex flex-wrap gap-3">
-          <button type="button" className="boton boton-lleno" onClick={() => void descargar()} disabled={!fotos}>
-            Exportar avance
-          </button>
-          <label className="boton has-focus-visible:outline-3 has-focus-visible:outline-hilo">
-            Importar avance
-            <input
-              type="file"
-              accept=".json,application/json"
-              className="sr-only"
-              onChange={async (e) => {
-                const archivo = e.target.files?.[0];
-                e.target.value = "";
-                if (!archivo) return;
-                setAviso("");
-                try {
-                  setPendiente(leerRespaldo(await archivo.text()));
-                } catch (error) {
-                  setPendiente(null);
-                  setAviso((error as Error).message);
-                }
-              }}
-            />
-          </label>
-        </div>
+      <Grupo titulo="Tu avance">
+        <Fila titulo="Copia de seguridad" ayuda="Tu avance vive solo en este navegador. Exportalo cada tanto.">
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="boton boton-lleno" onClick={() => void descargar()} disabled={!fotos}>
+              Exportar
+            </button>
+            <label className="boton has-focus-visible:outline-2 has-focus-visible:outline-hilo">
+              Importar
+              <input
+                type="file"
+                accept=".json,application/json"
+                className="sr-only"
+                onChange={async (e) => {
+                  const archivo = e.target.files?.[0];
+                  e.target.value = "";
+                  if (!archivo) return;
+                  setAviso("");
+                  try {
+                    setPendiente(leerRespaldo(await archivo.text()));
+                  } catch (error) {
+                    setPendiente(null);
+                    setAviso((error as Error).message);
+                  }
+                }}
+              />
+            </label>
+          </div>
+        </Fila>
         {pendiente && (
-          <div className="panel mt-4" role="alertdialog" aria-label="Confirmar importación">
+          <div className="bg-papel p-4" role="alertdialog" aria-label="Confirmar importación">
             <p>
               <strong>Vas a perder lo que hay ahora:</strong> {actual}.
             </p>
             <p>
               <strong>Lo reemplaza la copia del {fecha(pendiente.fecha)}:</strong> {resumen(pendiente.cursos, pendiente.fotos.length)}.
             </p>
-            <div className="mt-3 flex flex-wrap gap-3">
+            <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
                 className="boton boton-lleno"
@@ -125,23 +126,17 @@ export function Ajustes() {
             </div>
           </div>
         )}
-        <p className="mt-3 font-bold" role="status">
-          {aviso}
-        </p>
-      </section>
-
-      <section aria-labelledby="borrar" className="panel">
-        <h2 id="borrar">Borrar todo</h2>
-        {borrando === 0 ? (
-          <button type="button" className="boton mt-2" onClick={() => setBorrando(1)}>
-            Borrar todo
-          </button>
-        ) : (
-          <div className="panel mt-2" role="alertdialog" aria-label="Confirmar borrado">
-            <p>
-              {borrando === 1 ? `Se van a borrar ${actual}, además de tus ajustes.` : "Última confirmación: esto no se puede deshacer."}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-3">
+        <Fila titulo="Borrar todo" ayuda="Elimina el avance, las fotos y los ajustes.">
+          {borrando === 0 && (
+            <button type="button" className="boton text-[light-dark(#a3261f,#f2a099)]" onClick={() => setBorrando(1)}>
+              Borrar todo
+            </button>
+          )}
+        </Fila>
+        {borrando > 0 && (
+          <div className="bg-papel p-4" role="alertdialog" aria-label="Confirmar borrado">
+            <p>{borrando === 1 ? `Se van a borrar ${actual}, además de tus ajustes.` : "Última confirmación: esto no se puede deshacer."}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" className="boton" onClick={() => setBorrando(0)}>
                 Cancelar
               </button>
@@ -165,7 +160,35 @@ export function Ajustes() {
             </div>
           </div>
         )}
-      </section>
+      </Grupo>
+      <p className="font-bold empty:mt-0!" role="status">
+        {aviso}
+      </p>
     </fieldset>
+  );
+}
+
+function Grupo({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <section aria-label={titulo}>
+      <h2 className="mb-2">{titulo}</h2>
+      <div className="panel divide-y divide-linea overflow-hidden p-0!">{children}</div>
+    </section>
+  );
+}
+
+/** Qué es, a la izquierda; con qué se cambia, a la derecha. */
+function Fila({ titulo, ayuda, para, children }: { titulo: string; ayuda?: string; para?: string; children: React.ReactNode }) {
+  const Etiqueta = para ? "label" : "p";
+  return (
+    <div className="flex flex-col gap-2 px-4 py-2.5 sm:min-h-16 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+      <div className="min-w-0">
+        <Etiqueta htmlFor={para} className="block font-bold">
+          {titulo}
+        </Etiqueta>
+        {ayuda && <p className="text-sm text-suave">{ayuda}</p>}
+      </div>
+      <div className="flex-none">{children}</div>
+    </div>
   );
 }

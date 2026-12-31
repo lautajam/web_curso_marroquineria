@@ -87,20 +87,20 @@ export function ModoTaller({ clase, paso, crono, irA, salir, terminar }: Props) 
       }}
       className="m-0 h-dvh max-h-none w-screen max-w-none flex-col bg-fondo text-tinta open:flex"
     >
-      <div className="bg-cuero text-sobre-cuero">
+      <div className="border-b border-linea bg-superficie">
       <div className="contenedor flex items-center justify-between gap-3 py-3">
         <p className="text-xl font-bold">
           Clase {clase.n}
           {!avisando && !final && ` · Paso ${paso + 1} de ${total}`}
         </p>
-        <button type="button" className="boton boton-hueco boton-grande focus-visible:outline-sobre-cuero" onClick={salir}>
+        <button type="button" className="boton" onClick={salir}>
           Salir
         </button>
       </div>
       {!avisando && (
         <div className="contenedor flex gap-1.5 pb-3" aria-hidden="true">
           {clase.pasos.map((x, i) => (
-            <span key={x} className={`h-3 flex-1 rounded-full ${i < paso ? "bg-sobre-cuero" : "bg-cuero-hondo"}`} />
+            <span key={x} className={`h-1.5 flex-1 rounded-full ${i < paso ? "bg-cuero" : "bg-linea"}`} />
           ))}
         </div>
       )}

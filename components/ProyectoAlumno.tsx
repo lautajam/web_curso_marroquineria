@@ -12,6 +12,7 @@ export function ListaDeControl({ id }: { id: string }) {
     <fieldset className="panel">
       <legend className="sr-only">Antes de cortar</legend>
       <h3 aria-hidden="true">Antes de cortar</h3>
+      <div className="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-4">
       {CONTROL.map((texto, i) => (
         <label key={texto} className="casilla">
           <input
@@ -28,6 +29,7 @@ export function ListaDeControl({ id }: { id: string }) {
           {texto}
         </label>
       ))}
+      </div>
     </fieldset>
   );
 }

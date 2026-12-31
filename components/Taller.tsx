@@ -2,21 +2,21 @@
 
 export function Remache({ className = "", children }: { className?: string; children?: React.ReactNode }) {
   return (
-    <span className={`relative inline-grid h-9 w-9 flex-none sm:h-11 sm:w-11 place-items-center rounded-full bg-cuero font-serif font-bold text-sobre-cuero shadow-[0_3px_0_var(--cuero-hondo)] ${className}`} aria-hidden="true">
-      {children ?? <span className="h-3.5 w-3.5 rounded-full bg-[#d8d2c8] shadow-[inset_0_-3px_0_#8d867c]" />}
+    <span className={`relative inline-grid h-8 w-8 flex-none place-items-center rounded-full border border-linea-fuerte text-sm font-bold text-cuero-texto ${className}`} aria-hidden="true">
+      {children ?? <span className="h-2 w-2 rounded-full bg-cuero" />}
     </span>
   );
 }
 
-export function Portada({ titulo, children, arte }: { titulo: React.ReactNode; children?: React.ReactNode; arte?: React.ReactNode }) {
+export function Portada({ titulo, children, arte, angosta }: { titulo: React.ReactNode; children?: React.ReactNode; arte?: React.ReactNode; angosta?: boolean }) {
   return (
-    <header className="banda no-imprimir">
+    <header className={`banda no-imprimir ${angosta ? "banda-angosta" : ""}`}>
       <div className="contenedor flex items-center justify-between gap-4 sm:gap-6">
         <div className="min-w-0 flex-1">
-          <h1 style={{ fontSize: "clamp(1.75rem, 7vw, 3.5rem)" }}>{titulo}</h1>
-          {children && <div className="mt-2 sm:mt-3 sm:text-xl">{children}</div>}
+          <h1>{titulo}</h1>
+          {children && <div className="mt-2 text-suave">{children}</div>}
         </div>
-        {arte && <div className="w-28 flex-none -rotate-2 rounded-2xl bg-papel p-2 sm:p-3 text-tinta shadow-[0_10px_0_var(--cuero-hondo)] md:w-72">{arte}</div>}
+        {arte && <div className="w-28 flex-none rounded-xl bg-papel p-2 md:w-48">{arte}</div>}
       </div>
     </header>
   );

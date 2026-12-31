@@ -61,7 +61,7 @@ export function Recursos() {
       {!!glosario.length && (
         <section className="mt-6" aria-labelledby="glosario">
           <h2 id="glosario">Glosario</h2>
-          <dl className="mt-2">
+          <dl className="mt-2 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {glosario.map((g) => (
               <div key={g.termino} className="border-b border-linea py-2">
                 <dt className="font-bold">{g.termino}</dt>
@@ -74,7 +74,7 @@ export function Recursos() {
       {!!paginas.length && (
         <section className="mt-6" aria-labelledby="paginas">
           <h2 id="paginas">Páginas</h2>
-          <ul>
+          <ul className="grid gap-x-8 md:grid-cols-2 lg:grid-cols-3">
             {paginas.map((p) => (
               <li key={p.url} className="border-b border-linea py-3">
                 <a className="enlace font-bold" href={p.url} target="_blank" rel="noreferrer">
@@ -92,7 +92,7 @@ export function Recursos() {
           <summary className="min-h-11">
             <h2 className="inline">Videos ({videos.length})</h2>
           </summary>
-          <div className="mt-3 grid gap-6 md:grid-cols-2">
+          <div className="mt-3 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {videos.map(([clave, v]) => (
               <VideoYoutube key={clave} video={v} />
             ))}

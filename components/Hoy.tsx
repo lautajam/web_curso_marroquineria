@@ -31,26 +31,26 @@ function Banda({ p }: { p: Progreso | null }) {
   return (
     <section className="banda" aria-busy={!p}>
       <div className="contenedor grid items-center gap-5 sm:gap-8 lg:grid-cols-[3fr_2fr]">
-        <div className="min-h-72 sm:min-h-96">
-          <p className="font-bold sm:text-xl">{k ? `Clase ${k.n} de ${curso.clases.length} · 2 horas` : curso.titulo}</p>
-          <h1 className="mt-2" style={{ fontSize: "clamp(1.9rem, 7.5vw, 4rem)", lineHeight: 1.08 }}>
+        <div>
+          <p className="text-sm font-bold text-cuero-texto">{k ? `Clase ${k.n} de ${curso.clases.length} · 2 horas` : curso.titulo}</p>
+          <h1 className="mt-2">
             {k ? k.titulo : fin ? `Hiciste las ${curso.clases.length} clases` : "Buscando tu próxima clase"}
           </h1>
-          <p className="mt-3 sm:mt-4 sm:text-xl">{k ? k.objetivo : fin ? "Revisá tus puntajes y tu constancia." : curso.subtitulo}</p>
-          <Link href={ruta(k ? `/clase/${k.n}/` : fin ? "/portfolio/" : "/curso/")} className="boton boton-grande boton-sobre mt-4 max-sm:w-full sm:mt-6">
+          <p className="mt-3 text-suave">{k ? k.objetivo : fin ? "Revisá tus puntajes y tu constancia." : curso.subtitulo}</p>
+          <Link href={ruta(k ? `/clase/${k.n}/` : fin ? "/portfolio/" : "/curso/")} className="boton boton-grande boton-sobre mt-5 max-sm:w-full">
             {fin ? "Ver portfolio" : !p || !k ? "Ver el programa" : estadoClase(p, k.n) === "en curso" ? "Seguir clase" : "Empezar clase"}
           </Link>
           <p className="mt-3 min-h-7 font-bold sm:mt-4">{p && k ? cuando(dias) : ""}</p>
         </div>
         <Link
           href={ruta(`/proyecto/${proy.id}/`)}
-          className="flex w-full items-center gap-3 rounded-2xl bg-papel p-3 text-tinta shadow-[0_6px_0_var(--cuero-hondo)] lg:block lg:max-w-sm lg:rotate-2 lg:justify-self-center lg:rounded-3xl lg:p-5 lg:shadow-[0_14px_0_var(--cuero-hondo)]"
+          className="flex w-full items-center gap-3 rounded-xl bg-papel p-4 lg:block lg:max-w-xs lg:justify-self-end"
         >
           <span className="block w-24 flex-none sm:w-32 lg:w-full">
             <Ilustracion curso={slug} id={proy.id} />
           </span>
           <span className="block">
-            <span className="block font-serif text-xl font-bold lg:mt-2 lg:text-2xl">{proy.titulo}</span>
+            <span className="titulo-item block lg:mt-2">{proy.titulo}</span>
             <span className="block">Lo hacés en la clase {proy.clase}</span>
           </span>
         </Link>
@@ -69,8 +69,8 @@ function PlanDeHoy({ p }: { p: Progreso }) {
       <h2 id="plan-hoy">Tus dos horas</h2>
       <ol className="mt-3 flex flex-col gap-2 md:flex-row">
         {curso.clases[n - 1].plan.map((b, i) => (
-          <li key={i} style={{ flexGrow: b.min }} className="flex items-baseline gap-3 rounded-xl border-2 border-linea bg-papel p-3 md:basis-0 md:flex-col md:gap-1">
-            <span className="w-11 flex-none font-serif text-2xl font-bold text-cuero-texto md:w-auto">{b.min}′</span>
+          <li key={i} style={{ flexGrow: b.min }} className="flex items-baseline gap-3 rounded-xl border border-linea bg-superficie p-3 md:basis-0 md:flex-col md:gap-1">
+            <span className="w-11 flex-none font-serif text-lg font-bold text-cuero-texto md:w-auto">{b.min}′</span>
             <span>{b.actividad}</span>
           </li>
         ))}
@@ -129,13 +129,14 @@ function PrimerosPasos({ p }: { p: Progreso }) {
 
 export function ElegirDias({ dias }: { dias: number[] }) {
   return (
-    <fieldset className="mt-2 flex flex-wrap gap-2">
+    <fieldset className="mt-2 grid grid-cols-7 gap-1">
       <legend className="sr-only">Días de clase</legend>
       {[1, 2, 3, 4, 5, 6, 0].map((d) => (
-        <label key={d} className="boton has-checked:bg-hilo has-checked:text-sobre-hilo has-focus-visible:outline-3 has-focus-visible:outline-hilo">
+        <label key={d} className="boton min-w-0 px-0! text-sm capitalize has-checked:bg-hilo has-checked:text-sobre-hilo has-focus-visible:outline-3 has-focus-visible:outline-hilo">
           <input
             type="checkbox"
             className="sr-only"
+            aria-label={DIAS[d]}
             checked={dias.includes(d)}
             onChange={(e) => {
               const v = e.target.checked;
@@ -144,7 +145,7 @@ export function ElegirDias({ dias }: { dias: number[] }) {
               });
             }}
           />
-          {DIAS[d]}
+          <span aria-hidden="true">{DIAS[d].slice(0, 3)}</span>
         </label>
       ))}
     </fieldset>
@@ -176,31 +177,55 @@ function Pendientes({ p }: { p: Progreso }) {
           </label>
         </section>
       )}
-      {!!lista.length && (
-        <section aria-labelledby="compras">
-          <h2 id="compras">Para conseguir: etapa {lista[0].etapa}</h2>
-          <details>
-          <summary className="min-h-11 content-center">
-            {lista.length === 1 ? "Falta 1 cosa" : `Faltan ${lista.length} cosas`}
-          </summary>
-          <ul className="mt-2 list-disc pl-6">
-            {lista.map((i) => {
-              const { precio, estado } = estadoKit(p, i);
-              return (
-                <li key={i.item}>
-                  {i.item}
-                  {estado === "buscar en casa" ? " (buscar en casa)" : precio !== null ? ` · ${pesos(precio)}` : ""}
-                </li>
-              );
-            })}
-          </ul>
-          <Link className="enlace inline-flex min-h-11 items-center" href={ruta("/kit/")}>
-            Ir a materiales
-          </Link>
-          </details>
-        </section>
-      )}
+      {!!lista.length && <Compras p={p} lista={lista} enlace={ruta("/kit/")} />}
     </>
+  );
+}
+
+function Compras({ p, lista, enlace }: { p: Progreso; lista: ReturnType<typeof useCurso>["curso"]["kit"]; enlace: string }) {
+  const items = lista.map((i) => ({ nombre: i.item, ...estadoKit(p, i) }));
+  const comprar = items.filter((i) => i.estado !== "buscar en casa");
+  const casa = items.filter((i) => i.estado === "buscar en casa");
+  const total = comprar.reduce((s, i) => s + (i.precio ?? 0), 0);
+  return (
+    <section className="panel" aria-labelledby="compras">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h2 id="compras">Para conseguir: etapa {lista[0].etapa}</h2>
+        {total > 0 && (
+          <p className="text-suave">
+            Con precio: <strong className="text-tinta">{pesos(total)}</strong>
+          </p>
+        )}
+      </div>
+      {!!comprar.length && (
+        <>
+          <h3 className="mt-4 font-sans text-sm text-suave">Para comprar</h3>
+          <ul className="grid gap-x-10 md:grid-cols-2">
+            {comprar.map((i) => (
+              <li key={i.nombre} className="flex max-w-none items-baseline justify-between gap-4 border-b border-linea py-2">
+                <span>{i.nombre}</span>
+                <span className={`flex-none tabular-nums ${i.precio === null ? "text-sm text-suave" : "font-bold"}`}>{i.precio === null ? "sin precio" : pesos(i.precio)}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {!!casa.length && (
+        <>
+          <h3 className="mt-4 font-sans text-sm text-suave">Para buscar en casa</h3>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {casa.map((i) => (
+              <li key={i.nombre} className="rounded-full bg-papel px-3 py-1 text-sm">
+                {i.nombre}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <Link className="boton mt-4" href={enlace}>
+        Ir a materiales
+      </Link>
+    </section>
   );
 }
 

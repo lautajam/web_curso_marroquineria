@@ -121,7 +121,7 @@ export function ListaCuestionarios() {
   const { curso, ruta } = useCurso();
   const p = useProgreso();
   return (
-    <ul className="space-y-4">
+    <ul className="grid gap-4 md:grid-cols-2">
       {curso.quiz.map((q) => {
         const r = p?.cuestionarios[q.unidad];
         return (
@@ -129,7 +129,7 @@ export function ListaCuestionarios() {
             <Link href={ruta(`/cuestionarios/${q.unidad}/`)} className="flex items-center gap-4">
               <Remache>{q.unidad}</Remache>
               <span>
-              <span className="block font-serif text-xl font-bold">
+              <span className="titulo-item block">
                 {curso.unidades[q.unidad - 1].titulo}
               </span>
               <span className="block min-h-7">{r ? `Última vez: ${r.aciertos} de ${r.total}` : "Sin responder"}</span>

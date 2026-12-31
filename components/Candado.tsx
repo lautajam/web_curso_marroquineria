@@ -15,19 +15,37 @@ export function useAvances(): Record<Slug, Progreso> | null {
   return cuero1 && cuero2 && cuero3 ? { cuero1, cuero2, cuero3 } : null;
 }
 
-/** Lo que falta para aprobar un curso. */
+/** Lo que falta para aprobar un curso: se actualiza solo con cada clase y cada puntaje. */
 export function Falta({ slug, p }: { slug: Slug; p: Progreso }) {
   const curso = CURSOS[slug];
   const r = resumenCurso(curso, p);
-  const clases = curso.clases.length - r.clases;
-  const proyectos = curso.proyectos.length - r.puntuados;
+  const filas = [
+    { nombre: "Clases", hecho: r.clases, total: curso.clases.length },
+    { nombre: "Proyectos puntuados", hecho: r.puntuados, total: curso.proyectos.length },
+  ];
   return (
-    <ul className="list-disc pl-6">
-      {clases > 0 && <li>{clases === 1 ? "Falta 1 clase" : `Faltan ${clases} clases`}</li>}
-      {proyectos > 0 && <li>{proyectos === 1 ? "Falta puntuar 1 proyecto" : `Faltan puntuar ${proyectos} proyectos`}</li>}
-      <li>
-        Promedio mínimo {minimo(curso)}
-        {r.puntuados > 0 && ` (vas ${numeroPromedio(r.promedio)})`}
+    <ul className="space-y-3">
+      {filas.map((f) => (
+        <li key={f.nombre} className="max-w-none">
+          <div className="flex items-baseline justify-between gap-3">
+            <span>
+              {f.nombre}: {f.hecho} de {f.total}
+            </span>
+            {f.hecho === f.total && <span className="text-sm font-bold text-cuero-texto">Listo</span>}
+          </div>
+          <progress className="mt-1 block h-1.5 w-full" max={f.total} value={f.hecho} aria-label={f.nombre} />
+        </li>
+      ))}
+      <li className="max-w-none">
+        <p>Promedio: {numeroPromedio(r.promedio)} de 20</p>
+        {/* La raya marca desde dónde se aprueba. */}
+        <div className="relative mt-1 pb-6">
+          <progress className="block h-1.5 w-full" max={20} value={r.promedio} aria-label={`Promedio; se aprueba con ${minimo(curso)} de 20`} />
+          <span className="absolute -top-1 flex -translate-x-1/2 flex-col items-center" style={{ left: `${(minimo(curso) / 20) * 100}%` }}>
+            <span aria-hidden="true" className="h-3.5 w-0.5 rounded-full bg-tinta" />
+            <span className="mt-0.5 text-sm font-bold text-cuero-texto">Aprobado</span>
+          </span>
+        </div>
       </li>
     </ul>
   );
@@ -44,7 +62,7 @@ export function Candado({ children }: { children: React.ReactNode }) {
   if (!previo) return children;
   return (
     <>
-      <Portada titulo={curso.titulo}>
+      <Portada angosta titulo={curso.titulo}>
         <p>Curso cerrado</p>
       </Portada>
       <div className="contenedor max-w-3xl space-y-5 pt-8">

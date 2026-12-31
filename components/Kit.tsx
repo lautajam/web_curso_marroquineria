@@ -52,7 +52,7 @@ function Fila({ item, p, cargando }: { item: Item; p: Progreso; cargando: boolea
   const { estado, precio } = estadoKit(p, item);
   return (
     <li className={`max-w-none rounded-2xl border-2 p-4 ${estado === "lo tengo" ? "border-hilo bg-cuero-claro" : "border-linea"}`}>
-      <p className="font-serif text-xl font-bold">{item.item}</p>
+      <p className="titulo-item">{item.item}</p>
       {item.donde && <p>{item.donde}</p>}
       {item.nota && <p>{item.nota}</p>}
       {item.estado === "en carrito" && <p>Está en el carrito.</p>}

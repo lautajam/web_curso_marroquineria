@@ -5,8 +5,6 @@ export const metadata: Metadata = { title: "Portfolio" };
 
 export default function Pagina() {
   return (
-    <div className="contenedor pt-6">
-      <Portfolio />
-    </div>
+    <Portfolio />
   );
 }

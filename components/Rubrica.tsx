@@ -57,9 +57,10 @@ export function Rubrica({ id }: { id: string }) {
             setBorrador(null);
           }}
         >
+          <div className="grid gap-x-6 lg:grid-cols-2">
           {curso.rubrica.map((r, i) => (
             <fieldset key={r.criterio} className="mt-4">
-              <legend className="font-serif text-lg font-bold">{r.criterio}</legend>
+              <legend className="titulo-item">{r.criterio}</legend>
               {r.niveles.map((nivel, j) => (
                 <label key={j} className="opcion mt-2">
                   <input
@@ -79,6 +80,7 @@ export function Rubrica({ id }: { id: string }) {
               ))}
             </fieldset>
           ))}
+          </div>
           <p className="mt-4 text-xl font-bold" role="status">
             {completos ? veredicto(suma) : `Total por ahora: ${suma} de 20`}
           </p>

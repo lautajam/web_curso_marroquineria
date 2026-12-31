@@ -11,24 +11,22 @@ export function ListaProyectos() {
   const { curso, ruta, slug } = useCurso();
   const p = useProgreso();
   return (
-    <ol className="space-y-4 sm:space-y-6">
-      {curso.proyectos.map((x, i) => {
+    <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {curso.proyectos.map((x) => {
         const nota = p ? ultimoPuntaje(p, x.id) : null;
         return (
           <li key={x.id} className="max-w-none">
-            <Link href={ruta(`/proyecto/${x.id}/`)} className={`group flex items-center gap-3 sm:gap-8 ${i % 2 ? "sm:flex-row-reverse sm:text-right" : ""}`}>
-              <span className="tapete block w-2/5 flex-none p-2 group-hover:border-cuero-texto sm:w-1/2 sm:p-4">
-                <span className="mx-auto block max-w-xs">
+            <Link href={ruta(`/proyecto/${x.id}/`)} className="group flex h-full items-center gap-3 rounded-xl border border-linea bg-superficie p-3 hover:border-cuero sm:flex-col sm:items-stretch">
+              <span className="tapete block w-2/5 flex-none p-2 sm:w-full sm:p-4">
+                <span className="mx-auto block max-w-56">
                   <Ilustracion curso={slug} id={x.id} />
                 </span>
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-serif font-bold" style={{ fontSize: "clamp(1.25rem, 5vw, 2.5rem)", lineHeight: 1.15 }}>
-                  {x.titulo}
-                </span>
-                <span className="block sm:text-xl">Cuero: {x.cuero}</span>
-                <span className="block font-bold sm:min-h-7">{nota === null ? "" : `${nota} de 20`}</span>
-                <span className="enlace mt-1 block sm:mt-3">Clase {x.clase}<span className="max-sm:hidden"> · Ver proyecto</span></span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="titulo-item block">{x.titulo}</span>
+                <span className="block text-sm text-suave">Cuero: {x.cuero}</span>
+                <span className="block font-bold">{nota === null ? "" : `${nota} de 20`}</span>
+                <span className="enlace mt-auto block pt-2">Clase {x.clase}<span className="max-sm:hidden"> · Ver proyecto</span></span>
               </span>
             </Link>
           </li>

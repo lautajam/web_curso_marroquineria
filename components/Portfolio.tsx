@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Ilustracion } from "./Ilustraciones";
 import { Imagen } from "./Imagen";
+import { Portada } from "./Taller";
 
 import { fecha, numeroPromedio, resumenCurso, ultimoPuntaje } from "@/lib/estado";
 import { claveFoto, useFotos, type Foto } from "@/lib/fotos";
@@ -52,7 +53,7 @@ function Constancia({ p }: { p: Progreso }) {
         }} />
       </label>
       <div className="rounded-lg border-4 border-dashed border-cuero-texto p-8 text-center print:break-inside-avoid">
-        <h2 id="constancia" className="text-3xl">Constancia de finalización</h2>
+        <h2 id="constancia">Constancia de finalización</h2>
         <p className="mx-auto mt-6 font-serif text-3xl font-bold">{nombre.trim() || "Escribí tu nombre"}</p>
         <p className="mx-auto mt-4">
           terminó el curso {curso.titulo}: {curso.datos.clases} clases, {curso.datos.horasClase} horas y {curso.datos.proyectos} proyectos, con un promedio de {numeroPromedio(r.promedio)} sobre 20.
@@ -78,14 +79,16 @@ export function Portfolio() {
   const despues = ultima(curso.proyectos[curso.proyectos.length - 1].id);
 
   return (
-    <div className="space-y-10 pt-4">
-      <div className="no-imprimir">
-        <h1 style={{ fontSize: "clamp(2.2rem, 6vw, 3.5rem)" }}>Portfolio</h1>
-        <p className="mt-2">
+    <>
+    <Portada titulo="Portfolio">
+        <p>
           {r.clases} de {curso.clases.length} clases · {r.puntuados} de {curso.proyectos.length} proyectos puntuados
           {r.puntuados > 0 && ` · promedio ${numeroPromedio(r.promedio)}`}
         </p>
-        <ol className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+    </Portada>
+    <div className="contenedor space-y-10 pt-8">
+      <div className="no-imprimir">
+        <ol className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {curso.proyectos.map((x) => {
             const foto = ultima(x.id);
             const nota = ultimoPuntaje(p, x.id);
@@ -121,5 +124,6 @@ export function Portfolio() {
         </section>
       )}
     </div>
+    </>
   );
 }
